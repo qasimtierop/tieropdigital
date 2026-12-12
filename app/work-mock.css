@@ -310,23 +310,6 @@ img, a { -webkit-user-drag: none; }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
 
-/* Offer message shown once per visit (components/offer-popup.tsx). */
-.offer-pop { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 16px; width: min(380px, calc(100vw - 32px)); padding: 20px 20px 18px; border: 1px solid #10a37f66; border-radius: 20px; background: #101b21f2; box-shadow: 0 24px 60px #000a; color: #fff; backdrop-filter: blur(10px); animation: offer-pop-in .5s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes offer-pop-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
-.offer-pop-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #ffffff14; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-.offer-pop-close:hover { background: #ffffff2b; }
-.offer-pop-logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 7px; }
-.offer-pop-body { display: flex; flex-direction: column; gap: 3px; padding-right: 26px; }
-.offer-pop-tag { font-size: 10px; font-weight: 800; letter-spacing: .16em; color: #ffcf4a; }
-.offer-pop-body strong { font-size: 19px; line-height: 1.2; }
-.offer-pop-body strong span { color: #2ee6a6; }
-.offer-pop-was { font-size: 12px; color: #9fb3b8; }
-.offer-pop-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; border-radius: 12px; background: #10a37f; color: #fff; font-weight: 700; font-size: 15px; }
-.offer-pop-cta:hover { background: #0e8f6f; }
-.offer-pop-cta svg { width: 15px; height: 15px; }
-@media (max-width: 760px) { .offer-pop { right: 16px; bottom: 16px; padding: 16px; } .offer-pop-body strong { font-size: 17px; } }
-@media (prefers-reduced-motion: reduce) { .offer-pop { animation: none; } }
-
 /* Home hero: "We build ___ that people remember." with the changing word. */
 .hero-rotator { margin: clamp(18px, 2.4vw, 28px) 0 0; max-width: 640px; font-size: clamp(19px, 2vw, 28px); line-height: 1.35; letter-spacing: -.01em; color: #dfeaec; }
 .hero-rotator-slot { display: inline-block; vertical-align: bottom; overflow: hidden; padding-inline: 1px; }

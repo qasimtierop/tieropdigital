@@ -13,7 +13,7 @@ test('service navigation and related pages resolve to published service slugs', 
 });
 test('access packages retain the current rupee prices and billing durations', () => {
   assert.deepEqual(aiAccessPackages.map(({name,price,months,duration})=>({name,price,months,duration})), [
-    {name:'ChatGPT',price:650,months:1,duration:'1 month'},
+    {name:'ChatGPT',price:1000,months:1,duration:'1 month'},
     {name:'Gemini',price:1000,months:3,duration:'3 months'},
   ]);
 });

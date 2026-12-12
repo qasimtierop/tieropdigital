@@ -13,7 +13,6 @@ import "./shots.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Effects } from "@/components/effects";
-import { OfferPopup } from "@/components/offer-popup";
 import { SiteIntro } from "@/components/site-intro";
 import { EMAIL, SITE_URL } from "@/lib/content";
 
@@ -47,7 +46,7 @@ export default function RootLayout({
       <body id="top"><SiteIntro /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "TIEROP DIGITAL", url: SITE_URL, email: EMAIL, telephone: "+923127204408", logo: `${SITE_URL}/assets/tierop-logo-384.webp`, sameAs: ["https://www.linkedin.com/company/tierop-digital/", "https://www.instagram.com/tieropdigital/"] },
         { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Tierop Digital", alternateName: "TIEROP DIGITAL", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#organization` } },
-      ] }) }} /><Header />{children}<Footer /><Effects /><OfferPopup /></body>
+      ] }) }} /><Header />{children}<Footer /><Effects /></body>
     </html>
   );
 }

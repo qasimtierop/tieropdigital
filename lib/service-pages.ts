@@ -104,10 +104,10 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "chatgpt-gemini-services", title: "ChatGPT & Gemini access", category: "AI & automation", icon: "spark",
-    description: "ChatGPT for PKR 650 for one month (crazy offer). Gemini for PKR 1,000 for 3 months.",
+    description: "ChatGPT for PKR 1,000 for one month (crazy offer). Gemini for PKR 1,000 for 3 months.",
     keywords: ["ChatGPT Pakistan price", "ChatGPT monthly access", "Gemini 3 month package", "Gemini price Pakistan"],
     logos: [O("chatgpt", "ChatGPT"), O("gemini", "Gemini")],
-    deliverables: ["ChatGPT: single user, 1 month, PKR 650", "Gemini: 3 months, PKR 1,000", "Plan details confirmed before you pay", "Help with activation on WhatsApp"],
+    deliverables: ["ChatGPT: single user, 1 month, PKR 1,000", "Gemini: 3 months, PKR 1,000", "Plan details confirmed before you pay", "Help with activation on WhatsApp"],
     steps: ["Pick ChatGPT or Gemini.", "Message us on WhatsApp to confirm the plan.", "Pay and get activated."],
     useCases: ["Students and freelancers", "Writing and research", "Everyday work help"],
     faqs: [
@@ -210,7 +210,7 @@ export const servicePages: ServicePage[] = [
 
 
 export const aiAccessPackages = [
-  { name: "ChatGPT", price: 650, months: 1, duration: "1 month", label: "PERSONAL AI / SINGLE USER" },
+  { name: "ChatGPT", price: 1000, months: 1, duration: "1 month", label: "PERSONAL AI / SINGLE USER" },
   { name: "Gemini", price: 1000, months: 3, duration: "3 months", label: "MORE POSSIBILITIES / 3 MONTHS" },
 ] as const;
 
