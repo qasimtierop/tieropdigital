@@ -92,8 +92,10 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "unlimited-job", name: "Unlimited Job: The Last Application", tagline: "A dark story game about the one job interview nobody walks out of.",
     category: "Games", industry: "Story gaming", location: "", year: "2026", status: "playable", accent: "#e3342f",
-    cover: { src: "/assets/game/unlimited-job-title-1600.webp", alt: "Unlimited Job title screen: applicants kneeling around a table in a dim office", frame: "game" },
+    cover: { src: "/assets/game/unlimited-job-bed-1600.webp", alt: "Unlimited Job gameplay: workers with glowing eyes holding up a bed in a red-lit apartment", frame: "game" },
     gallery: [
+      { src: "/assets/game/unlimited-job-mirror-1600.webp", alt: "Unlimited Job gameplay: the man in the mirror waving next to the bed held up by people", frame: "game" },
+      { src: "/assets/game/unlimited-job-eli-1600.webp", alt: "Unlimited Job opening scene: Eli grinning into the camera while a man holds up the lamp behind him", frame: "game" },
       { src: "/assets/game/unlimited-job-table-1600.webp", alt: "Unlimited Job gameplay: fellow applicants around the table under the company logo", frame: "game" },
     ],
     summary: "Our own 3D story game with voiced characters, chapters and puzzles. Play it free in the browser right here on our site.",
