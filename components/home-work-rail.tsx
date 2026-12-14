@@ -8,7 +8,7 @@ import { Arrow } from "./icons";
 
 /** The projects on the home page, each shown with a real screenshot of its home page. */
 const picks: { slug: string; photo?: Photo }[] = [
-  { slug: "umt-life-campus-simulator" },
+  { slug: "unlimited-job" },
   { slug: "solds" },
   { slug: "gujjar-brother-transport" },
   { slug: "r-racer" },
