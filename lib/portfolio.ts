@@ -90,6 +90,20 @@ const allProjects: PortfolioProject[] = [
     url: UMT_SIMULATOR_URL, urlLabel: "Play on VIVERSE",
   },
   {
+    slug: "unlimited-job", name: "Unlimited Job: The Last Application", tagline: "A dark story game about the one job interview nobody walks out of.",
+    category: "Games", industry: "Story gaming", location: "", year: "2026", status: "playable", accent: "#e3342f",
+    cover: { src: "/assets/game/unlimited-job-title-1600.webp", alt: "Unlimited Job title screen: applicants kneeling around a table in a dim office", frame: "game" },
+    gallery: [
+      { src: "/assets/game/unlimited-job-table-1600.webp", alt: "Unlimited Job gameplay: fellow applicants around the table under the company logo", frame: "game" },
+    ],
+    summary: "Our own 3D story game with voiced characters, chapters and puzzles. Play it free in the browser right here on our site.",
+    challenge: "We wanted a game that tells a tense story in a single sitting and runs on any laptop or phone with no install.",
+    approach: "We built the game in PlayCanvas with real 3D characters, voiced dialogue and its own sound and music, then packed it to load fast straight in the browser.",
+    highlights: ["Plays free in the browser, no download", "Voiced characters and subtitles", "Chapters, save and continue", "Keyboard, mouse and touch controls"],
+    services: ["Game design", "3D characters", "Gameplay programming", "Sound and voice"], stack: ["PlayCanvas", "WebGL", "Web Audio"],
+    url: "/play/unlimited-job", urlLabel: "Play now",
+  },
+  {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
     category: "Websites", industry: "Automotive", location: "", year: "Live", status: "live", accent: "#ed453a",
     cover: screen("r-racer", "rracerltd.com", "R Racer Ltd website home page"),
