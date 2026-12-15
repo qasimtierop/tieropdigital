@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     {project.cover.frame === "site" && <section className="pf-case-screens shell" aria-label={`${project.name} on laptop and phone`}>
       <figure className="pf-case-screens-desktop"><ProjectShot image={project.cover} accent={project.accent} force="desktop" sizes="(max-width: 760px) 100vw, 70vw" /><figcaption className="mono">ON A LAPTOP</figcaption></figure>
-      <figure className="pf-case-screens-phone"><ProjectShot image={project.cover} accent={project.accent} force="mobile" sizes="(max-width: 760px) 70vw, 25vw" /><figcaption className="mono">ON A PHONE</figcaption></figure>
+      {project.cover.mobile && <figure className="pf-case-screens-phone"><ProjectShot image={project.cover} accent={project.accent} force="mobile" sizes="(max-width: 760px) 70vw, 25vw" /><figcaption className="mono">ON A PHONE</figcaption></figure>}
     </section>}
 
     {(project.gallery.length > 0 || concept) && <section className="pf-case-gallery shell" aria-label={`${project.name} gallery`}>

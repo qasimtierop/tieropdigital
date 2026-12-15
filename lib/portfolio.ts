@@ -49,12 +49,12 @@ const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://imag
 /** Real frame from UMT Life gameplay footage. */
 const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt, frame: "game" });
 /** Real HD screenshots of a live project's home page (laptop and phone layouts), captured by scripts/capture-screens.mjs. */
-const screen = (slug: string, host: string, alt: string): PortfolioImage => {
+const screen = (slug: string, host: string, alt: string, { phone = true } = {}): PortfolioImage => {
   const base = `/assets/screens/${slug}`;
   return {
     frame: "site", host,
     src: `${base}-desktop-1440.webp`, srcSet: `${base}-desktop-1440.webp 1440w, ${base}-desktop-2880.webp 2880w`,
-    mobile: `${base}-mobile-1170.webp`, mobileSrcSet: `${base}-mobile-585.webp 585w, ${base}-mobile-1170.webp 1170w`, alt,
+    ...(phone ? { mobile: `${base}-mobile-1170.webp`, mobileSrcSet: `${base}-mobile-585.webp 585w, ${base}-mobile-1170.webp 1170w` } : {}), alt,
   };
 };
 /** Sized, compressed Unsplash URL. Local assets pass through unchanged. */
@@ -146,7 +146,8 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "rahat-medical", name: "Rahat Abdul Ghaffar Medical Complex", tagline: "A hospital website that helps patients find the right department fast.",
     category: "WordPress", industry: "Healthcare", location: "Pakistan", year: "Live", status: "live", accent: "#ff8b23",
-    cover: screen("rahat-medical", "rahatabdulghaffarmc.com", "Rahat Abdul Ghaffar Medical Complex website home page"),
+    // The hospital's site does not open on phones yet, so only the laptop layout is shown.
+    cover: screen("rahat-medical", "rahatabdulghaffarmc.com", "Rahat Abdul Ghaffar Medical Complex website home page", { phone: false }),
     gallery: [],
     summary: "Website for a hospital with 14 clinical departments and round the clock facilities.",
     challenge: "Patients and families needed to find a department, a facility or a phone number quickly, often under stress.",
@@ -167,7 +168,6 @@ const allProjects: PortfolioProject[] = [
     services: ["Web design", "WordPress development"], stack: ["WordPress", "Elementor"],
     url: "https://pearllemonproperties.com/", urlLabel: "Visit live website",
   },
-  // SANA_BEARING
   {
     slug: "maison-velour", name: "Maison Velour", tagline: "A ready-to-wear label with a storefront as editorial as its lookbook.",
     category: "Shopify", industry: "Luxury fashion", location: "Paris, France", year: "2026", status: "concept", accent: "#d8b48a",

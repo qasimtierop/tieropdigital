@@ -81,6 +81,7 @@
 
 /* Case study: the same site on a laptop and on a phone, side by side. */
 .pf-case-screens { display: grid; grid-template-columns: 3fr 1fr; gap: 22px; margin-block: 10px 70px; }
+.pf-case-screens:has(> figure:only-child) { grid-template-columns: 1fr; }
 .pf-case-screens figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .pf-case-screens .shot-stage { position: relative; inset: auto; border-radius: 20px; border: 1px solid #ffffff14; }
 .pf-case-screens-desktop .shot-stage { aspect-ratio: 16 / 10.6; --shot-pad: 6%; }

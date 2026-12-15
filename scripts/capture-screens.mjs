@@ -11,13 +11,16 @@ const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "solds", url: "https://solds.co.uk/" },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
-  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 178, skipTopMobile: 284 },
+  // Rahat's site shows "Mobile Access Not Supported" on phones, so only its laptop layout is shot.
+  // It is cut just under the first heading, above text links that are not part of the hospital's content.
+  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 178, clipHeight: 805, views: ["desktop"] },
   { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
-  { slug: "sana-bearing-center", url: "https://sanabearingcenter.com/", wake: true },
+  // Sana Bearing Center (sanabearingcenter.com) answers automated browsers with a 401 verification page,
+  // so its screenshots are added by hand.
 ];
 
 // Set to a list of slugs to re-shoot only those sites; empty means all.
-const ONLY = ["rahat-medical", "sana-bearing-center"];
+const ONLY = [];
 if (ONLY.length) sites.splice(0, sites.length, ...sites.filter(site => ONLY.includes(site.slug)));
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
@@ -34,8 +37,9 @@ const views = [
 async function shoot(site, view) {
   // Sites with a plain title bar above their hero: load a taller window and cut the bar off.
   const top = view.name === "desktop" ? site.skipTop ?? 0 : site.skipTopMobile ?? 0;
-  const { width, height } = view.context.viewport;
-  const context = await browser.newContext({ locale: "en-GB", ...view.context, viewport: { width, height: height + top } });
+  const { width } = view.context.viewport;
+  const height = view.name === "desktop" && site.clipHeight ? site.clipHeight : view.context.viewport.height;
+  const context = await browser.newContext({ locale: "en-GB", ...view.context, viewport: { width, height: view.context.viewport.height + top } });
   const page = await context.newPage();
   try {
     let ready = false;
@@ -61,7 +65,7 @@ async function shoot(site, view) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
-    const png = await page.screenshot({ type: "png", ...(top ? { clip: { x: 0, y: top, width, height } } : {}) });
+    const png = await page.screenshot({ type: "png", ...(top || height !== view.context.viewport.height ? { clip: { x: 0, y: top, width, height } } : {}) });
     for (const size of view.sizes) {
       await sharp(png).resize(size).webp({ quality: 86, smartSubsample: true }).toFile(path.join(out, `${site.slug}-${view.name}-${size}.webp`));
     }
@@ -72,6 +76,6 @@ async function shoot(site, view) {
   }
   await context.close();
 }
-for (const site of sites) for (const view of views) await shoot(site, view);
+for (const site of sites) for (const view of views) if (!site.views || site.views.includes(view.name)) await shoot(site, view);
 await browser.close();
-if (failures === sites.length * views.length) process.exit(1);
+if (failures && failures >= sites.reduce((n, site) => n + (site.views?.length ?? views.length), 0)) process.exit(1);
