@@ -1,0 +1,373 @@
+npm warn deprecated eslint@9.39.4: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+> tierop-digital@0.1.0 postinstall
+> node scripts/patch-minimatch.mjs --soft
+
+minimatch 11.0.8: patched matcher and legacy lint calls are ready
+
+added 515 packages in 7s
+
+> tierop-digital@0.1.0 typecheck
+> tsc --noEmit
+
+
+> tierop-digital@0.1.0 pretest
+> node scripts/patch-minimatch.mjs
+
+minimatch 11.0.8: patched matcher and legacy lint calls are ready
+
+> tierop-digital@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: service navigation and related pages resolve to published service slugs
+ok 1 - service navigation and related pages resolve to published service slugs
+  ---
+  duration_ms: 0.802081
+  type: 'test'
+  ...
+# Subtest: access packages retain the current rupee prices and billing durations
+ok 2 - access packages retain the current rupee prices and billing durations
+  ---
+  duration_ms: 0.572764
+  type: 'test'
+  ...
+# Subtest: all service page contact links can be recognized by the inquiry form
+ok 3 - all service page contact links can be recognized by the inquiry form
+  ---
+  duration_ms: 0.165039
+  type: 'test'
+  ...
+# Subtest: team mail links belong to the correct leaders
+ok 4 - team mail links belong to the correct leaders
+  ---
+  duration_ms: 0.096485
+  type: 'test'
+  ...
+# (node:2309) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unconfigured email returns 503 without contacting a provider
+ok 5 - unconfigured email returns 503 without contacting a provider
+  ---
+  duration_ms: 77.889756
+  type: 'test'
+  ...
+# Subtest: cross-origin, missing-cookie and invalid-CSRF submissions never send an email
+ok 6 - cross-origin, missing-cookie and invalid-CSRF submissions never send an email
+  ---
+  duration_ms: 39.222877
+  type: 'test'
+  ...
+# Subtest: anonymous form setup issues a secure CSRF cookie and needs no login provider
+ok 7 - anonymous form setup issues a secure CSRF cookie and needs no login provider
+  ---
+  duration_ms: 39.531815
+  type: 'test'
+  ...
+# Subtest: rejects invalid email, malformed JSON, honeypot and extra fields
+ok 8 - rejects invalid email, malformed JSON, honeypot and extra fields
+  ---
+  duration_ms: 51.057763
+  type: 'test'
+  ...
+# Subtest: meeting request goes to the fixed inbox with the visitor as Reply-To
+ok 9 - meeting request goes to the fixed inbox with the visitor as Reply-To
+  ---
+  duration_ms: 44.93091
+  type: 'test'
+  ...
+# Subtest: project idea goes to the fixed inbox with name, need and idea
+ok 10 - project idea goes to the fixed inbox with name, need and idea
+  ---
+  duration_ms: 24.184879
+  type: 'test'
+  ...
+# Subtest: project idea that is too short is rejected without sending
+ok 11 - project idea that is too short is rejected without sending
+  ---
+  duration_ms: 22.991759
+  type: 'test'
+  ...
+# Subtest: same accepted request is idempotent; changed contents cannot reuse its ID
+ok 12 - same accepted request is idempotent; changed contents cannot reuse its ID
+  ---
+  duration_ms: 35.452969
+  type: 'test'
+  ...
+# Subtest: provider errors do not show success and retry uses the same idempotency key
+ok 13 - provider errors do not show success and retry uses the same idempotency key
+  ---
+  duration_ms: 30.997418
+  type: 'test'
+  ...
+# Subtest: timeout and missing provider receipt never claim acceptance
+ok 14 - timeout and missing provider receipt never claim acceptance
+  ---
+  duration_ms: 31.184059
+  type: 'test'
+  ...
+# Subtest: limits one sender to five attempts per hour even with fresh form cookies
+ok 15 - limits one sender to five attempts per hour even with fresh form cookies
+  ---
+  duration_ms: 26.376595
+  type: 'test'
+  ...
+# Subtest: the site-wide limit also bounds attempts with different sender addresses
+ok 16 - the site-wide limit also bounds attempts with different sender addresses
+  ---
+  duration_ms: 44.044432
+  type: 'test'
+  ...
+# Subtest: HTTPS proxy form setup uses the secure cookie prefix
+ok 17 - HTTPS proxy form setup uses the secure cookie prefix
+  ---
+  duration_ms: 10.474544
+  type: 'test'
+  ...
+# Subtest: signed delivery webhook stores metadata once, including replay protection
+ok 18 - signed delivery webhook stores metadata once, including replay protection
+  ---
+  duration_ms: 17.238117
+  type: 'test'
+  ...
+# Subtest: webhook rejects stale, unsigned and tampered events
+ok 19 - webhook rejects stale, unsigned and tampered events
+  ---
+  duration_ms: 10.582486
+  type: 'test'
+  ...
+# Subtest: email delivery webhook remains unavailable until configured
+ok 20 - email delivery webhook remains unavailable until configured
+  ---
+  duration_ms: 11.474727
+  type: 'test'
+  ...
+# (node:2310) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Node inquiry storage persists between connections and applies SQL rate limits
+ok 21 - Node inquiry storage persists between connections and applies SQL rate limits
+  ---
+  duration_ms: 412.487145
+  type: 'test'
+  ...
+# Subtest: Node inquiry storage rejects a relative path
+ok 22 - Node inquiry storage rejects a relative path
+  ---
+  duration_ms: 0.495999
+  type: 'test'
+  ...
+# Subtest: email and Gmail drafts keep the email and service in matching fields
+ok 23 - email and Gmail drafts keep the email and service in matching fields
+  ---
+  duration_ms: 0.930273
+  type: 'test'
+  ...
+# Subtest: service text cannot create extra mail headers or URL parameters
+ok 24 - service text cannot create extra mail headers or URL parameters
+  ---
+  duration_ms: 0.677943
+  type: 'test'
+  ...
+# Subtest: project idea drafts carry the name, need and idea
+ok 25 - project idea drafts carry the name, need and idea
+  ---
+  duration_ms: 0.167292
+  type: 'test'
+  ...
+# Subtest: WhatsApp uses the supplied Pakistan number in international wa.me format
+ok 26 - WhatsApp uses the supplied Pakistan number in international wa.me format
+  ---
+  duration_ms: 0.101523
+  type: 'test'
+  ...
+# Subtest: every legacy lint consumer uses the callable patched matcher
+ok 27 - every legacy lint consumer uses the callable patched matcher
+  ---
+  duration_ms: 3.38681
+  type: 'test'
+  ...
+# Subtest: repeated install and check hooks leave the patched dependency unchanged
+ok 28 - repeated install and check hooks leave the patched dependency unchanged
+  ---
+  duration_ms: 83.534658
+  type: 'test'
+  ...
+# Subtest: lint globs preserve braces, extglobs, negation, dotfiles and Windows paths
+ok 29 - lint globs preserve braces, extglobs, negation, dotfiles and Windows paths
+  ---
+  duration_ms: 4.319297
+  type: 'test'
+  ...
+# Subtest: React wildcard prop rules still run and report forbidden props
+ok 30 - React wildcard prop rules still run and report forbidden props
+  ---
+  duration_ms: 22.214245
+  type: 'test'
+  ...
+# Subtest: accessibility wildcard controls retain label association checks
+ok 31 - accessibility wildcard controls retain label association checks
+  ---
+  duration_ms: 4.720652
+  type: 'test'
+  ...
+# Subtest: import wildcard groups still enforce dependency ordering
+ok 32 - import wildcard groups still enforce dependency ordering
+  ---
+  duration_ms: 12.945511
+  type: 'test'
+  ...
+# Subtest: amplifying glob preprocessing stays bounded with the patched matcher
+ok 33 - amplifying glob preprocessing stays bounded with the patched matcher
+  ---
+  duration_ms: 34.284166
+  type: 'test'
+  ...
+# Subtest: accepts an email-only meeting request and rejects untrusted extra fields
+ok 34 - accepts an email-only meeting request and rejects untrusted extra fields
+  ---
+  duration_ms: 6.134415
+  type: 'test'
+  ...
+# Subtest: rejects header injection, honeypot, invalid email and oversized input
+ok 35 - rejects header injection, honeypot, invalid email and oversized input
+  ---
+  duration_ms: 1.7028
+  type: 'test'
+  ...
+# Subtest: only accepts matching origins for browser mutations
+ok 36 - only accepts matching origins for browser mutations
+  ---
+  duration_ms: 18.87676
+  type: 'test'
+  ...
+# Subtest: accepts the public HTTPS host behind a proxy and rejects forged forwarded hosts
+ok 37 - accepts the public HTTPS host behind a proxy and rejects forged forwarded hosts
+  ---
+  duration_ms: 0.652344
+  type: 'test'
+  ...
+# Subtest: csrf comparisons reject missing, shortened and mismatched values
+ok 38 - csrf comparisons reject missing, shortened and mismatched values
+  ---
+  duration_ms: 0.211129
+  type: 'test'
+  ...
+# Subtest: request bodies are bounded before parsing
+ok 39 - request bodies are bounded before parsing
+  ---
+  duration_ms: 2.710679
+  type: 'test'
+  ...
+# Subtest: SHA-256 produces the expected stable hash
+ok 40 - SHA-256 produces the expected stable hash
+  ---
+  duration_ms: 14.282979
+  type: 'test'
+  ...
+# Subtest: creates secure UUID v4 request IDs without depending on randomUUID support
+ok 41 - creates secure UUID v4 request IDs without depending on randomUUID support
+  ---
+  duration_ms: 0.56361
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 965.497051
+
+> tierop-digital@0.1.0 prebuild
+> node scripts/patch-minimatch.mjs --soft
+
+minimatch 11.0.8: patched matcher and legacy lint calls are ready
+
+> tierop-digital@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.5 (webpack)
+✓ Running next.config.mjs took 12ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.2s
+  Running TypeScript ...
+  Finished TypeScript in 4.0s ...
+  Collecting page data using 2 workers ...
+(node:2513) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 2 workers (0/39) ...
+  Generating static pages using 2 workers (9/39) 
+  Generating static pages using 2 workers (19/39) 
+  Generating static pages using 2 workers (29/39) 
+✓ Generating static pages using 2 workers (39/39) in 730ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/email-webhook
+├ ƒ /api/inquiry
+├ ○ /contact
+├ ○ /offers
+├ ○ /play/unlimited-job
+├ ○ /prices
+├ ○ /privacy
+├ ○ /products
+├   /products/[slug]
+│ └ ● /products/no-fly
+├ ○ /reviews
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website-development
+│ ├ ● /services/web-application-development
+│ ├ ● /services/shopify-development
+│ └ ● [+11 more paths]
+├ ○ /sitemap.xml
+├ ○ /team
+├ ○ /terms
+├ ○ /work
+└   /work/[slug]
+  ├ ● /work/umt-life-campus-simulator
+  ├ ● /work/unlimited-job
+  ├ ● /work/r-racer
+  └ ● [+4 more paths]
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+added 2 packages in 495ms
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart hosted-compute-agent.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+desktop need preselected: Game or 3D world
+desktop page errors: none
+mobile need preselected: Game or 3D world
+mobile page errors: none
