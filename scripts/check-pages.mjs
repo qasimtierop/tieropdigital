@@ -30,6 +30,10 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844
   console.log(`${name} need preselected: ${await page.locator("#idea-need").inputValue().catch(() => "missing")}`);
   await page.locator(".inquiry-panel").screenshot({ path: `${out}/contact-idea-${name}.png` });
   await page.locator(".site-footer").screenshot({ path: `${out}/footer-${name}.png` });
+  await page.goto(`${base}/offers`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${out}/offers-${name}.png`, fullPage: true });
+  await page.goto(`${base}/work/rahat-medical`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${out}/case-rahat-${name}.png`, fullPage: true });
   await page.goto(`${base}/work/r-racer`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/case-rracer-${name}.png`, fullPage: true });
   await page.goto(`${base}/`, { waitUntil: "networkidle" });
