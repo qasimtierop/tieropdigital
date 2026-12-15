@@ -11,6 +11,9 @@ const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "solds", url: "https://solds.co.uk/" },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
+  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130, skipTopMobile: 284 },
+  { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
+  { slug: "sana-bearing-center", url: "https://sanabearingcenter.com/", wake: true },
 ];
 
 await mkdir(out, { recursive: true });
@@ -45,6 +48,10 @@ async function shoot(site, view) {
     for (const label of ["Accept all", "Accept All", "Accept", "I agree", "Got it", "OK", "Close"]) {
       const button = page.getByRole("button", { name: label, exact: true }).first();
       if (await button.isVisible().catch(() => false)) { await button.click().catch(() => {}); await page.waitForTimeout(800); }
+    }
+    if (view.name === "desktop") {
+      const about = await page.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").replace(/\s+/g, " ").slice(0, 1500) })).catch(() => ({}));
+      console.log(`about ${site.slug}: ${about.title} | ${about.text}`);
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
