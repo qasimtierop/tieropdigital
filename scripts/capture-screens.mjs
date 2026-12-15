@@ -11,11 +11,14 @@ const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "solds", url: "https://solds.co.uk/" },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
-  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130, skipTopMobile: 284 },
+  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 178, skipTopMobile: 284 },
   { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
   { slug: "sana-bearing-center", url: "https://sanabearingcenter.com/", wake: true },
 ];
 
+// Set to a list of slugs to re-shoot only those sites; empty means all.
+const ONLY = ["rahat-medical", "sana-bearing-center"];
+if (ONLY.length) sites.splice(0, sites.length, ...sites.filter(site => ONLY.includes(site.slug)));
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 // Some hosts sleep and first show a "starting" page; wake them all up front.
@@ -36,12 +39,15 @@ async function shoot(site, view) {
   const page = await context.newPage();
   try {
     let ready = false;
-    for (let attempt = 0; attempt < 12 && !ready; attempt++) {
+    for (let attempt = 0; attempt < 4 && !ready; attempt++) {
       if (attempt) await page.waitForTimeout(20000);
-      await page.goto(site.url, { waitUntil: "networkidle", timeout: 120000 }).catch(() => page.waitForLoadState("load").catch(() => {}));
+      const response = await page.goto(site.url, { waitUntil: "networkidle", timeout: 120000 }).catch(error => { console.log(`goto ${site.slug}: ${error.message.split("\n")[0]}`); return null; });
+      if (!response) await page.waitForLoadState("load").catch(() => {});
+      console.log(`status ${site.slug} ${view.name}: ${response?.status() ?? "none"} at ${page.url()}`);
       await page.waitForTimeout(6000);
       const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
       ready = text.trim().length > 80 && !sleepy.test(text);
+      if (!ready) console.log(`text ${site.slug} ${view.name}: ${text.replace(/\s+/g, " ").slice(0, 400)}`);
       console.log(`${site.slug} ${view.name} attempt ${attempt + 1}: ${ready ? "ready" : "still starting"}`);
     }
     if (!ready) throw new Error("site never finished starting");

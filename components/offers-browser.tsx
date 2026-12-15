@@ -40,7 +40,7 @@ export function OffersBrowser({ offers, categories, whatsappUrl }: { offers: Off
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const order = selected ? `${whatsappUrl}?text=${encodeURIComponent(selected.message)}` : "#";
+  const order = selected ? `${whatsappUrl}?text=${encodeURIComponent(selected.outOfStock ? `Hello Tierop Digital, please tell me when ${selected.name} is back in stock.` : selected.message)}` : "#";
 
   return <>
     <div className="ob-tools">
@@ -57,8 +57,8 @@ export function OffersBrowser({ offers, categories, whatsappUrl }: { offers: Off
 
     {shown.length ? <ul className="ob-grid" aria-label="Offers">
       {shown.map(o => <li key={o.id}>
-        <button type="button" className={`ob-card ${o.hot ? "ob-card--hot" : ""}`} style={{ "--offer-accent": o.accent } as CSSProperties} onClick={() => open(o)} aria-haspopup="dialog">
-          {(o.badge || o.hot) && <span className="ob-badge">{o.badge ?? "Popular"}</span>}
+        <button type="button" className={`ob-card ${o.outOfStock ? "ob-card--out" : o.hot ? "ob-card--hot" : ""}`} style={{ "--offer-accent": o.accent } as CSSProperties} onClick={() => open(o)} aria-haspopup="dialog">
+          {o.outOfStock ? <span className="ob-badge ob-badge--out">Out of stock</span> : (o.badge || o.hot) && <span className="ob-badge">{o.badge ?? "Popular"}</span>}
           <OfferLogo icon={o.icon} logos={o.logos} mark={o.mark} label={o.name} />
           <strong className="ob-name">{o.name}</strong>
           <span className="ob-price">Rs {pkr(o.price)}</span>
@@ -72,14 +72,14 @@ export function OffersBrowser({ offers, categories, whatsappUrl }: { offers: Off
         <button type="button" className="ob-close" onClick={close} aria-label="Close">×</button>
         <OfferArt icon={selected.icon} logos={selected.logos} mark={selected.mark} label={selected.name} />
         <div className="ob-sheet-body">
-          <span className="offer-tag">{selected.badge ?? selected.tag}</span>
+          <span className={`offer-tag${selected.outOfStock ? " offer-tag--out" : ""}`}>{selected.outOfStock ? "Out of stock" : selected.badge ?? selected.tag}</span>
           <h2 id="ob-dialog-title">{selected.name}</h2>
           {selected.maker && <span className="offer-maker">{selected.maker}</span>}
           <p>{selected.description}</p>
           <ul className="offer-features">{selected.features.map(f => <li key={f}><Check />{f}</li>)}</ul>
           <div className="ob-sheet-price"><span>PKR</span><strong>{pkr(selected.price)}</strong>{selected.regularPrice && <s className="offer-was">{pkr(selected.regularPrice)}</s>}<em>{selected.unit}</em></div>
-          <a className="button ob-order" href={order} target="_blank" rel="noopener noreferrer">Order on WhatsApp <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>
-          <small>Plan and activation are confirmed on WhatsApp before you pay.</small>
+          <a className={`button ob-order${selected.outOfStock ? " ob-order--out" : ""}`} href={order} target="_blank" rel="noopener noreferrer">{selected.outOfStock ? "Tell me when it's back" : "Order on WhatsApp"} <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>
+          <small>{selected.outOfStock ? "Out of stock right now. Message us and we will tell you when it is back." : "Plan and activation are confirmed on WhatsApp before you pay."}</small>
         </div>
       </div>}
     </dialog>
