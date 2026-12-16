@@ -18,7 +18,7 @@ export default function PlayUnlimitedJob() {
     </div>
     <iframe
       className="play-frame"
-      src="/games/unlimited-job/index.html"
+      src="/games/unlimited-job/index.html?v=10"
       title="UNLIMITED JOB: The Last Application"
       allow="fullscreen; autoplay; gamepad; pointer-lock"
       allowFullScreen
