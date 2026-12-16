@@ -353,8 +353,8 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .si-top { top: 0; background: #212b31; animation: si-up .95s cubic-bezier(.76,0,.24,1) 1.35s forwards; }
 .si-bottom { bottom: 0; background: #212b31; animation: si-down .95s cubic-bezier(.76,0,.24,1) 1.35s forwards; }
 .si-line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, #00e5d0 20%, #b8fff6 50%, #00e5d0 80%, transparent); box-shadow: 0 0 24px #00e5d0, 0 0 60px #00e5d066; transform: scaleX(0); animation: si-draw .6s cubic-bezier(.65,0,.35,1) .75s forwards, si-fade .5s ease 1.45s forwards; }
-.si-center { position: absolute; left: 50%; bottom: calc(50% + 26px); display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateX(-50%); animation: si-fade .3s ease 1.15s forwards; }
-.si-center img { width: clamp(260px, 30vw, 360px); height: auto; clip-path: inset(24% 16% 22%); margin-block: -10% -8%; animation: si-logo .8s cubic-bezier(.16,1,.3,1) .1s both; }
+.si-center { position: absolute; left: 50%; bottom: calc(50% + clamp(12px, 3vh, 26px)); display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2vh, 18px); transform: translateX(-50%); animation: si-fade .3s ease 1.15s forwards; }
+.si-center img { width: min(clamp(220px, 30vw, 360px), 38vh); height: auto; clip-path: inset(24% 16% 22%); margin-block: -10% -8%; animation: si-logo .8s cubic-bezier(.16,1,.3,1) .1s both; }
 .si-tag { font-size: clamp(12px, 1.3vw, 15px); font-weight: 700; letter-spacing: .36em; white-space: nowrap; color: #9fe9e2; animation: si-tag .9s cubic-bezier(.16,1,.3,1) .35s both; }
 @keyframes si-logo { from { opacity: 0; filter: blur(14px); transform: scale(.82); } }
 @keyframes si-tag { from { opacity: 0; letter-spacing: .9em; } }
