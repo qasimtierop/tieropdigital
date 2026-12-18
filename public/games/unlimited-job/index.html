@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V23 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V24 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -90745,7 +90745,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     const L = (be.L23 = { s, ph: "wait", t: 0, k: 0, knock: [], last: 0, lastAt: -99, look: 0, warned: 0, dead: 0, cyc: 0 });
     dark19(0, 0);
     if (!e.position) {
-      s === 2 && Object.assign(p, { x: 3.3, z: 1.1, yaw: -100, pitch: -6 });
+      if (s === 2) { const o = G3(2.9, 1.0, 0.36); Object.assign(p, { x: o.x, z: o.z, yaw: -100, pitch: -6 }); }
       if (s === 3) { const o = G3(-1.6, -2.4, 0.3); Object.assign(p, { x: o.x, z: o.z, yaw: 178, pitch: -8 }); }
       T.view = { ...T.view, x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch };
     }
@@ -90938,6 +90938,11 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       p = T.player,
       c = be.c23;
     if (!L || L.dead || T.mode !== "play") return;
+    if (!T.hidden && !Ks(T, p.x, p.z)) {
+      const o = G3(p.x, p.z, 0.36);
+      p.x = o.x;
+      p.z = o.z;
+    }
     L.t -= dt;
     if (L.s === 1) {
       if (L.ph === "ring") {
