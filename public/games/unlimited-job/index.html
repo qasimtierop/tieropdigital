@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V18 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V19 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -83404,13 +83404,12 @@ void main(){
           v(x, E);
         for (let x of [-13, 4, 13]) r.lamp(-(r.w - 1.6), x, 78);
         r.sign(0, 5.45, -19.8, 9, 2.6, "UNLIMITED|NO VACANCIES", 0, "#21080b", "#ff644e", 8);
-        for (let x of [-4, 4]) (r.person(x, -19.15, 0, "idle", 1, 3.28, !1), a(x, 3.2, -19.24, 2, 0.18, 1.48, 2499622, 5));
+        for (let x of [-4, 4]) (a(x, 3.2, -19.24, 2, 0.18, 1.48, 2499622, 5));
         (r.desk(4.5, 13, "paper"),
-          r.person(-6.22, -0.48, 20, "idle", 0),
           c("streetcard", "Check the motionless man", -6.22, -0.48, "Find the resident with a brass key", "whisper", "Brass key"),
           p(r.w - 1.6, 0.35),
           p(-(r.w - 2), -17),
-          S("METRO    /    PLATFORM 09", "Reach the residential entrance"));
+          S("LIFT B    /    PAYROLL", "Reach the lift at the end of the street"));
         break;
       case 8:
         r.shell(8, 18, 4.1, "lab");
@@ -83510,7 +83509,7 @@ void main(){
           ]),
         i === 16 && A("Forgotten", -1.33, -0.88));
     }
-    if (i === 5) for (let b of [-1, 1]) for (let x = 0; x < 8; x++) r.person((r.w - 0.72) * b, r.d - 3.8 - 4.3 * x, -90 * b, "storm", x % 3, 0, !1);
+    if (i === 5 && 0) for (let b of [-1, 1]) for (let x = 0; x < 8; x++) r.person((r.w - 0.72) * b, r.d - 3.8 - 4.3 * x, -90 * b, "storm", x % 3, 0, !1);
     (e.nightmare && [4, 7, 11, 13, 14].includes(i) && A("Watcher", ...{ 4: [5.57, -6.3], 7: [4.9, 11], 11: [2.8, 11.6], 13: [0.02, 5.6], 14: [1.58, 3.09] }[i]),
       (e.width = r.w),
       (e.depth = r.d),
@@ -83932,8 +83931,8 @@ void main(){
   function kv() {
     if (!ne) return;
     let e = T.opts.quality,
-      t = [832, 1280, 1920, 2560][e],
-      i = Math.min(devicePixelRatio, 1.5, t / Math.max(innerWidth, innerHeight)) * ss;
+      t = [768, 1152, 1536, 1920][e],
+      i = Math.min(devicePixelRatio, ap ? 1 : 1.25, t / Math.max(innerWidth, innerHeight)) * ss;
     ne.dev.resizeCanvas(Math.max(1, Math.round(innerWidth * i)), Math.max(1, Math.round(innerHeight * i)));
   }
   window.addEventListener("resize", hp);
@@ -84282,7 +84281,7 @@ Thank you for remembering their names.`),
         ga[li(e.n)],
         Ne(Oe("Loading the city\u2026", "Shehar tayyar ho raha hai\u2026")) + '<div class="loader"></div>',
         [],
-        "CHAPTER    /    " + da(li(e.n) + 1) + " OF 09",
+        "CHAPTER    /    " + da(li(e.n) + 1) + " OF 08",
       ));
     try {
       if (
@@ -84647,8 +84646,8 @@ Thank you for remembering their names.`),
       let i = ss,
         s = T.opts.quality;
       (cp ?? (cp = s),
-        wn > 24 ? (ss = Math.max(0.6, ss - 0.08)) : wn < 17 && (ss = Math.min(1, ss + 0.04)),
-        ss <= 0.6 && wn > 28 && s > 0
+        wn > 21 ? (ss = Math.max(0.5, ss - 0.1)) : wn < 17 && (ss = Math.min(1, ss + 0.04)),
+        ss <= 0.5 && wn > 26 && s > 0
           ? ((T.opts.quality = s - 1), (ss = 0.9), (dp = 0))
           : ss >= 1 && wn < 13 && s < cp
             ? ++dp > 14 && ((T.opts.quality = s + 1), (ss = 0.85), (dp = 0))
@@ -86049,7 +86048,8 @@ Thank you for remembering their names.`),
     else
       for (const s of T.enemies)
         (s.state === "pursuit" || et(T.player, s) < 4.8) &&
-          ((s.state = "search"), (s.seen = 0), (s.timer = 2.52), (s.repath = 0), (s.goal = { x: T.player.x, z: T.player.z }));
+          ((s.drag19 = s.state === "pursuit" && et(T.player, s) < 2.4 && Ss(T, T.player, s, 0.05, 1.2)),
+          (s.state = "search"), (s.seen = 0), (s.timer = 14), (s.wait19 = 0), (s.waited19 = 0), (s.repath = 0), (s.goal = G3(T.player.x, T.player.z + 0.9)));
     ((T.notice = -1), ai("notice", !1), pe("hud").classList.add("inCover9"));
   }
   function Sq() {
@@ -87494,13 +87494,12 @@ Thank you for remembering their names.`),
     ustay: ["Adam", "I know. Mind if I sit here a while?"],
     ucup: ["Nora", "I saved you the chair."],
   });
-  const Hv = [17, 0, 1, 3, 5, 8, 12, 13, 15],
+  const Hv = [17, 5, 3, 1, 8, 12, 13, 15],
     ga = [
-      "Thirty One Dollars",
-      "The Weight",
+      "The Last Application",
+      "The Road Below",
+      "Payroll",
       "The Crossing",
-      "The Missing Name",
-      "Rain That Falls Up",
       "Last Service",
       "One Knock",
       "The Winding Room",
@@ -87508,7 +87507,7 @@ Thank you for remembering their names.`),
     ],
     O3 = {
       17: [],
-      18: ["hooded"],
+      18: [],
       0: ["ghosta"],
       1: ["zombie"],
       3: ["smily"],
@@ -87522,7 +87521,7 @@ Thank you for remembering their names.`),
       0: ["The Pale Woman", "She follows light. Switch it off and keep moving.", "Torch band karke aage niklo."],
       1: ["The Clock Eater", "He hears running. Crouch or hide in a blue locker.", "Jhuk kar chalo. Neelay locker mein chhupo."],
       3: ["The Grin", "He is deaf. He hunts only with his eyes. Keep a desk between you and crouch.", "Usay sunai nahi deta, sirf aankhon se dhoondta hai. Desk ke peechay jhuk jao."],
-      5: ["Churail", "Get behind a car when she drops. Stay off the pavement.", "Gaari ki aar lo. Footpath se door raho."],
+      5: ["Churail", "When the street lights die, stand still. Walk only in the light.", "Batti bujhe to bilkul ruk jao. Sirf roshni mein chalo."],
       8: ["The Antlered One", "He freezes under the flashlight. Back away.", "Us par torch daalo aur peechay hato."],
       12: ["The Borrowed Voice", "She cannot hear footsteps, but she sees any light. Torch off, use cover.", "Usay qadmon ki awaaz nahi aati, magar roshni dekh leti hai. Torch band, deewar ki aar lo."],
       13: ["The Grinder", "He is half blind. When he stops to listen, freeze. Move only while he grinds.", "Usay kam dikhta hai. Jab woh ruk kar sune, hilna mat. Sirf jab woh pees raha ho tab chalo."],
@@ -87751,7 +87750,7 @@ The first worker built a city below ours to steal one day with her. The Master k
     },
     Pq = {
       lift: [0, -2.35, 1.3],
-      stop: [1.19, -3.39, 1.34],
+      stop: [1.36, -2.45, 1.3],
       rise: [-2.51, -1.46, 1.12],
       copy: [0, -6.59, 1.25],
       taxi: [1, -2.82, 0.82],
@@ -87791,7 +87790,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       "Chapters",
       Ne(Oe("Each chapter opens when you reach it.", "Jis chapter tak pohanchoge woh khul jayega.")),
       [...e, Ui(zi)],
-      "BENEATH TOKYO   /   " + da(xp + 1) + " OF 09",
+      "BENEATH TOKYO   /   " + da(xp + 1) + " OF 08",
       "",
       zi,
     );
@@ -87799,7 +87798,7 @@ The first worker built a city below ours to steal one day with her. The Master k
   function Mq(e) {
     Rq();
     const t = Object.fromEntries(T.items.map((i) => [i.id, i]));
-    ((T.tasks = Aq[e].map(([i, s, r, a, n, o]) => {
+    ((T.tasks = aq19(e).map(([i, s, r, a, n, o]) => {
       const l = t[i] || {},
         [c, d, u] = Pq[i] || [l.x, l.z, l.y ?? 1.3];
       if (!Number.isFinite(c + d + u)) throw Error("Unbound task " + i);
@@ -87851,9 +87850,10 @@ The first worker built a city below ours to steal one day with her. The Master k
       (ni(), Ts(Oe("Checkpoint restored", "Yahin se dobara shuru karo")));
       return;
     }
-    if (T.n === 17) return pro18(Vq);
-    (T.n === 18 && q.say("ulanding"),
-      T.n === 5 && q.say("urain"),
+    if (T.n === 17) return S18.wake ? wake19() : pro18(Vq);
+    if (T.n === 5 && S18.arrive) return arrive19();
+    (T.n === 18 && !S18.wake && q.say("ulanding"),
+      T.n === 5 && street19init(),
       T.n === 13 && q.say("uwheel"),
       T.n === 15 && q.say("uking"),
       [1, 3, 5, 8, 12, 13, 15].includes(T.n) && (be.danger = 6),
@@ -87879,7 +87879,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       Oe("My notes", "Meri diary"),
       Ne(Ur()?.goal || "") + s + (T.bag.length ? Ne(T.bag.join("   \xB7   ")) : ""),
       [[Oe("Return", "Wapas"), e, "red"], ...t.map((r) => [r.label, () => bt(r.label, Ne(r.note), [Ui(() => wp(e))], "FIELD NOTES", "", () => wp(e))])],
-      da(li() + 1) + " / 09    " + ga[li()],
+      da(li() + 1) + " / 08    " + ga[li()],
       "journal",
       e,
     );
@@ -87979,11 +87979,13 @@ The first worker built a city below ours to steal one day with her. The Master k
     for (const a of [-1, 1]) t(a * 1.209, 1.38, -5.491, 0.062, 2.76, 0.16, r, 13);
     (t(0, 2.69, -5.44, 2.7, 0.28, 0.16, s, 13),
       e.sign(0, 2.69, -5.331, 1.76, 0.22, "RETURN DOORS", 0, "#191a1e", "#d2b99d"),
-      t(1.27, 1.412, -3.49, 0.358, 1.39, 0.11, 2237221, 13));
-    for (let a = 0; a < 6; a++) i(1.19 + (a % 2) * 0.144, 1.935 - Math.floor(a / 2) * 0.129, -3.402, 0.048, 0.061, 16768675, 10, 2);
-    (i(1.251, 1.324, -3.388, 0.124, 0.095, 16331284, 10, 2, 32),
-      t(1.252, 1.325, -3.332, 0.124, 0.042, 0.04, 1837319),
-      e.sign(1.242, 1.077, -3.406, 0.306, 0.128, "STOP", 0, "#650907", "#ffeeb4", 8),
+      t(1.392, 1.43, -2.45, 0.03, 1.22, 0.46, 3355443, 13),
+      t(1.375, 1.43, -2.45, 0.02, 1.12, 0.38, 10527378, 4));
+    for (let a = 0; a < 8; a++) (i(1.362, 1.72 - Math.floor(a / 2) * 0.115, -2.45 + ((a % 2) * 2 - 1) * 0.075, 0.03, 0.022, a === 7 ? 16733490 : 16768675, 10, 0, 18), t(1.369, 1.72 - Math.floor(a / 2) * 0.115, -2.45 + ((a % 2) * 2 - 1) * 0.075, 0.012, 0.072, 0.072, 2236962, 13));
+    (i(1.358, 1.18, -2.45, 0.058, 0.03, 16331284, 10, 0, 28),
+      t(1.368, 1.18, -2.45, 0.014, 0.15, 0.15, 1837319, 13),
+      e.sign(1.364, 1.94, -2.45, 0.3, 0.1, "B1  \u25BE", -90, "#080606", "#ff6a48", 8),
+      e.sign(1.364, 1.055, -2.45, 0.2, 0.065, "STOP", -90, "#650907", "#ffeeb4", 8),
       (ne.lights = [0, 2.72, -3.278, 1.72, -2, 2.6, 2.55, 1.38, 2.87, 2.55, 0.37, 0.822, 1.2, 1.85, -3.05, 0.675]),
       e.finish(),
       (be.doors = []));
@@ -88301,6 +88303,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       s = i.actor,
       r = T.player,
       a = T.n;
+    if (a === 5) return;
     const n = Ss(T, i, r, 0.061, r.crouch ? 0.74 : 1.32),
       o = et(r, i),
       l = T.opts.easy ? 0.76 : 1,
@@ -88342,23 +88345,26 @@ The first worker built a city below ours to steal one day with her. The Master k
       (t.reaper.deg = bn(t.reaper, r)),
       t.train > 5 && ((t.train = 0), q.effect("breath", -0.65))),
       a === 13 && (t.age % 6.83 < 1.91 ? (T.moving && !r.crouch && o < 14 ? (p = !0) : (m = !0)) : (p = p && o < 5.2)),
-      (T.hidden || T.grace > 0) && (p = !1),
+      i.state === "pursuit" && !m && (a === 1 ? o < 4.2 : n && o < 9.5) && (p = !0),
+    (T.hidden || T.grace > 0) && (p = !1),
       (i.timer -= e),
       (i.feet -= e),
       T.hidden
-        ? i.state !== "return" && ((i.state = "return"), (i.goal = i.targets.slice().sort((w, v) => et(r, v) - et(r, w))[0]), (i.repath = 0))
+        ? i.state === "search"
+          ? hunt19(i, s, r, e)
+          : i.state !== "return" && ((i.state = "return"), (i.goal = i.targets.slice().sort((w, v) => et(r, v) - et(r, w))[0]), (i.repath = 0))
         : p && !m
           ? (i.state !== "pursuit" &&
               ((i.repath = 0),
               (!t.growl || t.age - t.growl > 9) && ((t.growl = t.age), q.effect("breath", 0.45, 0.9), q.tone(96, 0.71, 0.169, "triangle", "fx", 0.031, 0, 39))),
             (i.state = "pursuit"),
-            (i.timer = a === 1 ? 2.14 : 3.48),
+            (i.timer = a === 1 ? 4.2 : 5.6),
             (i.goal = { x: r.x, z: r.z }))
           : ((i.state === "pursuit" && !m && i.timer <= 0) || (i.state === "return" && !T.hidden)) && ((i.state = "patrol"), (i.repath = 0)),
       i.state === "patrol" && ((i.goal = i.targets[i.index]), et(i, i.goal) < 0.54 && ((i.index = (i.index + 1) % i.targets.length), (i.repath = 0))));
     let _ = i.state === "pursuit";
-    const g = (_ ? { 0: 1.83, 1: 2.67, 3: 2.47, 5: 3.13, 8: 2.45, 12: 2.65, 13: 3.12, 15: 2.42 }[a] : T.hidden ? 1.89 : 0.967) * c * l * (i.stare18 > 0 ? 0 : 1) * surge18(a, _);
-    (m ? ((s.deg = bn(i, r)), (s.speed = 0)) : H3(i, i.goal, g, e),
+    const g = (_ ? { 0: 1.83, 1: 2.67, 3: 2.47, 5: 3.13, 8: 2.45, 12: 2.65, 13: 3.12, 15: 2.42 }[a] : T.hidden ? 1.6 : 1.12) * c * l * (_ ? 1.1 : 1) * (i.stare18 > 0 ? 0 : 1) * surge18(a, _);
+    (m || i.wait19 > 0 ? ((s.deg = bn(i, r)), (s.speed = 0)) : H3(i, i.goal, g, e),
       a === 15 && va(s, _ ? "run" : "walk"),
       (a === 0 || a === 5) && ((s.y = 0.038 + 0.069 * Math.sin(t.age * 2.588)), (s.roll = 4.6 * Math.sin(t.age * 2.33))),
       a === 1 &&
@@ -88372,7 +88378,8 @@ The first worker built a city below ours to steal one day with her. The Master k
       (T.threat = _ && !m && !T.hidden));
     creep18(i, s, r, o, _, m, e, a);
     const S = T.hidden ? 0 : Xe(1 - o / 8.623) * 0.75 + (T.threat ? 0.29 : 0);
-    if (((T.panic += (S - T.panic) * Math.min(1, e * 3.1)), o < 0.81 && !T.hidden && !m && T.grace <= 0 && Ss(T, r, i, 0.03, 0.57))) return Yv(i);
+    if (((T.panic += (S - T.panic) * Math.min(1, e * 3.1)), o < 1.05 && !T.hidden && !m && T.grace <= 0 && Ss(T, r, i, 0.03, 1.3))) return Yv(i);
+    if (i.drag19 && T.hidden && o < 1.3) return drag19(i);
   }
   function Uq(e) {
     const t = be,
@@ -88448,17 +88455,17 @@ The first worker built a city below ours to steal one day with her. The Master k
       (t.dive = 0));
     const a = Math.atan2(t.x - i.x, i.z - t.z) / Ge,
       n = a * Ge,
-      o = { 0: 1.62, 1: 1.51, 3: 0.93, 5: 1.47, 8: 1.81, 12: 1.43, 13: 1.49, 15: 2.72 }[T.n],
-      l = { 0: 0.531, 5: 0.48, 8: 1.18, 13: 1.13, 15: 1.46, 3: 1.05 }[T.n] || 0.784,
+      o = { 0: 1.62, 1: 1.55, 3: 1.02, 5: 1.5, 8: 1.5, 12: 1.45, 13: 1.62, 15: 2.2 }[T.n],
+      l = { 0: 0.531, 5: 0.5, 8: 1.4, 13: 0.85, 15: 1.9, 3: 1.22, 12: 0.75 }[T.n] || 0.784,
       c = { ...i, yaw: a + Math.atan2(Math.sin((i.yaw - a) * Ge), Math.cos((i.yaw - a) * Ge)) / Ge };
-    (T.n === 15 && va(t, "bite"),
+    (T.n === 15 && va(t, "roar"),
       Uv(q, li() % 3, 0.89 + li() * 0.027),
       q.tone(132, 0.962, 0.344, "triangle", "fx", 0, 0, 30),
       ma(
         1.934,
         (d) => {
           const u = _e(d, 0, 0.163);
-          (grab18(d, t, c, n, o, l, a, u),
+          ((T.view = T3(c, Pi(t.x - Math.sin(n) * l, o, t.z + Math.cos(n) * l, a, -2), u)),
             (T.red = 0.79),
             (T.attack = 0.43 * u),
             (t.roll = Math.sin(d * 21) * 5 * u),
@@ -88475,7 +88482,7 @@ The first worker built a city below ours to steal one day with her. The Master k
               ["Retry checkpoint", d, "red"],
               ["Main menu", zi],
             ],
-            da(li() + 1) + " / 09   \xB7   SHIFT RESTORED",
+            da(li() + 1) + " / 08   \xB7   SHIFT RESTORED",
             "death",
           );
         },
@@ -88549,7 +88556,7 @@ The first worker built a city below ours to steal one day with her. The Master k
   }
   function Gq(e) {
     const t = { ...T.view },
-      i = Pi(0, 1.57, -2.453, 50, -8);
+      i = Pi(0, 1.57, -2.453, 74, -10);
     ((t.yaw = 50 + (((((t.yaw - 50) % 360) + 540) % 360) - 180)),
       q.stop(),
       q.effect("door"),
@@ -88616,17 +88623,17 @@ The first worker built a city below ours to steal one day with her. The Master k
       q.say("ubrake"),
       q.tone(90, 8, 0.21, "sine", "fx", -0.17, 0.04, 23),
       ma(
-        16.95,
+        8.75,
         (a) => {
           if (a >= 1) {
             pe("fade").style.opacity = 1;
             return;
           }
-          const n = a * 16.95;
+          const n = a * 8.75;
           let o = 0;
           if (n < 2.08)
             (zr("STOP   /   NO RESPONSE", "B" + Math.floor(3 + n * n * 3) + "   \u25BE"),
-              (T.view = En(t, Pi(0, 1.52, -2.535, 50, -9), _e(n, 0.05, 0.76))),
+              (T.view = En(t, Pi(0, 1.52, -2.535, 76, -10), _e(n, 0.05, 0.76))),
               (T.arms = !0),
               (T.glassPose = 1 - _e(n, 1.13, 1.83)),
               (o = _e(n, 1.56, 2.08)));
@@ -88640,7 +88647,7 @@ The first worker built a city below ours to steal one day with her. The Master k
             for (const c of [2.65, 3.56, 4.41, 5.28, 5.92, 6.69, 7.27]) i(n, c, () => q.effect("door", Math.sin(c * 24) * 0.5, 0.47));
             (i(n, 8.03, () => q.effect("thunder", 0, 0.74)), (o = Math.max(1 - _e(n, 2.08, 2.44), _e(n, 8.04, 8.66))));
           } else {
-            s !== 2 && ((r = Hq()), (s = 2), (T.arms = !1));
+            return void (pe("fade").style.opacity = 1);
             const l = _e(n, 9.15, 10.58),
               c = _e(n, 10.1, 14.1),
               d = _e(n, 14.95, 15.63);
@@ -88662,7 +88669,7 @@ The first worker built a city below ours to steal one day with her. The Master k
           pe("fade").style.opacity = o;
         },
         () => {
-          ((T.arms = !1), (T.glassPose = 0), jv(e), B3());
+          ((T.arms = !1), (T.glassPose = 0), jv(e), (S18.arrive = 1), B3());
         },
       ));
   }
@@ -88768,7 +88775,7 @@ The first worker built a city below ours to steal one day with her. The Master k
               ["Credits", () => x3(a)],
               ["Chapters", N3],
             ],
-            "09 / 09   \xB7   BENEATH TOKYO   /   COMPLETE",
+            "08 / 08   \xB7   BENEATH TOKYO   /   COMPLETE",
             "note17",
             zi,
           );
@@ -88815,7 +88822,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       s = T.hidden;
     const r = T.opts.touch ? "" : "<kbd>" + Mc(T.keys.interact) + "</kbd> ",
       a = T.threat || be.danger > 0,
-      n = yp[T.n],
+      n = T.n === 5 && !S18.rule5 ? null : yp[T.n],
       o = s
         ? ""
         : be.phase === "bow" || be.phase === "dash"
@@ -88824,15 +88831,13 @@ The first worker built a city below ours to steal one day with her. The Master k
             ? T.opts.touch
               ? Oe("Tap the hand", "Haath par tap karo")
               : Oe("Press ", "Dabao ") + Mc(T.keys.interact)
-            : n && a
-              ? Oe(n[1], n[2])
-              : T.n === 17
+            : T.n === 17 && !S18.wake
                 ? Oe(
                     T.opts.touch ? "Walk with the stick. Drag to look." : "WASD to walk. Drag or click to look.",
                     T.opts.touch ? "Stick se chalo. Screen par ungli ghumao." : "WASD se chalo. Mouse se dekho.",
                   )
                 : "",
-      l = "<small>" + da(li() + 1) + "  /  09   &nbsp; " + ga[li()] + "</small>" + j3() + (o ? '<div class="miniGuide">' + o + "</div>" : "");
+      l = "<small>" + da(li() + 1) + "  /  08   &nbsp; " + ga[li()] + "</small>" + j3() + (o ? '<div class="miniGuide">' + o + "</div>" : "");
     (be.hud !== l && (kr("brief", l), (be.hud = l)),
       ai("brief", !!t),
       ai("use", !!i),
@@ -88924,8 +88929,8 @@ The first worker built a city below ours to steal one day with her. The Master k
     if (e === Ur()) {
       if (["exit", "door6", "power"].includes(t)) return B3();
       if (t === "lift") return Gq(e);
-      if (t === "stop") return Wq(e);
-      if (t === "offer6") return $q(e);
+      if (t === "stop") return S18.wake ? ride19(e) : Wq(e);
+      if (t === "offer6") return lap19(e);
       if (t === "rise") return Xq(e);
       if (t === "finish17") return be.phase === "pinned" ? qq() : void 0;
       if (t === "relay17") return Qq(e);
@@ -88948,17 +88953,9 @@ The first worker built a city below ours to steal one day with her. The Master k
       T.mode !== "play" && ni(!0);
       return;
     }
-    const i = () => {
-      ((T.grace = Math.max(T.grace, 1.53)), ni(!0));
-    };
-    bt(
-      e.title,
-      Ne(e.text) + '<p class="next17">' + (Ur()?.goal || "") + "</p>",
-      [[Oe("Continue", "Aage chalo"), i, "red"]],
-      da(li() + 1) + " / 09     " + ga[li()],
-      "note17",
-      i,
-    );
+    const fs = (e.text.split(/\n/)[0].match(/^.*?[.!?\u201D](\s|$)/) || [e.text.split(/\n/)[0]])[0].trim();
+    Ts("<b>" + e.title + "</b> &nbsp; " + fs, 4.2);
+    ((T.grace = Math.max(T.grace, 1.2)), T.mode !== "play" && ni(!0));
   }
   function $q(e) {
     const t = () => {
@@ -89200,11 +89197,10 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
   /* ================= V18: story, examine, creepy down world, portals, illusions ================= */
   const DOWN18 = [0, 1, 3, 5, 8, 12, 13, 15];
   const BEAT18 = {
-    18: ["The lift", "Lift B should go down one floor. It keeps going.", "Lift B sirf aik manzil neeche jani thi. Ye rukti hi nahi."],
-    0: ["The Weight", "You woke up beneath Tokyo, in a copy of your apartment. Ten strangers hold you up with their hands. A camera is watching. Get out.", "Aap Tokyo ke neeche jaage ho, apne ghar ki naqal mein. Das ajnabi apne haathon par aap ko uthaye hue hain. Camera dekh raha hai. Bahar niklo."],
-    1: ["The Crossing", "The city under the city. Here, every clock is a worker who asked for one day off. Free the clock keeper and reach Unlimited Job HQ.", "Shehar ke neeche aik aur shehar. Yahan har ghari aik mulazim hai jis ne aik din ki chutti maangi thi. Ghari wale ko azaad karo aur HQ pohncho."],
-    3: ["The Missing Name", "Payroll. A thousand desks, a thousand stolen names. Your record says you signed forever. Find the original.", "Payroll. Hazaar desk, hazaar chori shuda naam. Aap ke record par likha hai ke aap ne hamesha ke liye sign kiya. Asal record dhoondo."],
-    5: ["Rain That Falls Up", "Here the rain falls toward the sky and the city hangs upside down above you. Something waits on the rooftops.", "Yahan barish aasmaan ki taraf girti hai aur shehar ulta latka hua hai. Chhaton par koi intezaar kar raha hai."],
+    18: ["Lift B", "The offer said your shift starts now. The lift was already waiting on your floor.", "Offer mein likha tha shift abhi shuru hai. Lift pehle se aap ki manzil par khari thi."],
+    5: ["The Road Below", "Nine floors under Tokyo. The street where she found you. The lift to Payroll is at the far end.", "Tokyo ke nau manzil neeche. Wohi sarak jahan usne aap ko dhoond liya tha. Payroll ki lift aakhir mein hai."],
+    3: ["Payroll", "Your first day at Unlimited Job. A desk, a stamp, and an assignment with a name you know.", "Unlimited Job mein pehla din. Aik desk, aik mohar, aur aik kaam jis par jaana pehchana naam hai."],
+    1: ["The Crossing", "The record said: hold it up to a red light. The crossing attendant knows why. Every clock here is a worker who asked for a day off.", "Record par likha tha: laal roshni mein dekho. Crossing wala jaanta hai kyun. Yahan har ghari aik mulazim hai jis ne chutti maangi thi."],
     8: ["Last Service", "The last train only runs backwards. Reverse the line and board it before the antlered one finds you.", "Aakhri train sirf ulti chalti hai. Line ulti karo aur seengon wale ke dhoondne se pehle sawar ho jao."],
     12: ["One Knock", "Nora is calling from somewhere in this ward. Something with her voice is calling too. Only one of them is real.", "Nora is ward mein kahin se call kar rahi hai. Uski awaaz mein koi aur bhi bula raha hai. Sirf aik asli hai."],
     13: ["The Winding Room", "Three great wheels wind every worker back to the same second. Stop them and steal the brake.", "Teen bare pahiye har mulazim ko usi second mein wapas ghuma dete hain. Inhein roko aur brake chura lo."],
@@ -89257,7 +89253,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       "#story18 .ov{font:600 12px/1.4 Mono,monospace;letter-spacing:.32em;color:#ff7a5c;margin-bottom:14px}" +
       "#story18 h2{font:400 clamp(34px,6vh,64px)/1 Display,Impact,sans-serif;letter-spacing:.04em;margin:0 0 16px;color:#fff3e4}" +
       "#story18 p{font:400 clamp(15px,2.3vh,21px)/1.55 Georgia,serif;margin:0 auto 14px;max-width:640px}" +
-      "#story18 .rule{display:inline-block;margin-top:6px;padding:8px 16px;border:1px solid #c8362a;background:#2a0705cc;font:600 13px/1.4 Mono,monospace;letter-spacing:.08em;color:#ffd7c9}" +
+      "body.free18 #marker{display:none!important}#story18 .rule{display:inline-block;margin-top:6px;padding:8px 16px;border:1px solid #c8362a;background:#2a0705cc;font:600 13px/1.4 Mono,monospace;letter-spacing:.08em;color:#ffd7c9}" +
       "#pro18{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}" +
       "#pro18 .l{position:absolute;max-width:min(820px,84vw);text-align:center;opacity:0;transition:opacity 1.1s ease;color:#eadccb}" +
       "#pro18 .l.on{opacity:1}#pro18 .ov{font:600 12px/1.4 Mono,monospace;letter-spacing:.34em;color:#ff6a4d;margin-bottom:18px}" +
@@ -89273,13 +89269,11 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     if (!b) return;
     let el = pe("story18");
     el || ((el = document.createElement("div")), (el.id = "story18"), document.body.appendChild(el));
-    const rule = yp[n];
-    el.innerHTML =
-      '<div class="box"><div class="ov">' + (n === 18 ? "CHAPTER 01" : "CHAPTER " + da(li(n) + 1)) + "   /   BENEATH TOKYO</div><h2>" + b[0] +
-      "</h2><p>" + Oe(b[1], b[2]) + "</p>" + (rule ? '<div class="rule">' + rule[0].toUpperCase() + "  \xB7  " + Oe(rule[1], rule[2]) + "</div>" : "") + "</div>";
+    const rule = n === 5 && !S18.rule5 ? null : yp[n];
+    el.innerHTML = '<div class="box"><div class="ov">CHAPTER ' + da(li(n) + 1) + "</div><h2>" + b[0] + "</h2></div>";
     clearTimeout(story18t);
     requestAnimationFrame(() => el.classList.add("on"));
-    story18t = setTimeout(() => el.classList.remove("on"), 7200);
+    story18t = setTimeout(() => el.classList.remove("on"), 2600);
   }
   function pro18(done) {
     css18();
@@ -89323,7 +89317,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     step();
   }
   function ex18(ok) {
-    const L = EX18[T.n];
+    const L = T.n === 17 && S18.wake ? EX19W : EX18[T.n];
     if (!L || T.hidden) return null;
     const p = T.player;
     let best = null, bd = 9;
@@ -89343,7 +89337,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       ni(!0);
       DOWN18.includes(T.n) && Math.random() < 0.35 && (be.il18 && (be.il18.t = Math.min(be.il18.t, 1.4 + Math.random() * 1.5)));
     };
-    bt(e.title, Ne(e.text), [[Oe("Back", "Wapas"), back, "red"]], Oe("EXAMINE", "DEKHO") + "   \xB7   " + da(li() + 1) + " / 09", "note17", back);
+    bt(e.title, Ne(e.text), [[Oe("Back", "Wapas"), back, "red"]], Oe("EXAMINE", "DEKHO") + "   \xB7   " + da(li() + 1) + " / 08", "note17", back);
   }
   /* ---------- geometry helpers ---------- */
   function fig18(b, x, top, z, deg, inv, col = 2236448) {
@@ -89377,7 +89371,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     for (const i of [-1, 1]) for (const j of [-1, 1]) b(x + i * 0.62, h - 0.42, z + j * 0.28, 0.05, 0.72, 0.05, col, mt, deg);
     b(x + 0.2, h - 0.34, z, 0.5, 0.36, 0.05, 1513239, 13, deg);
   }
-  function shop18(r, sx, zc, k) {
+  function shop18(r, sx, zc, k, empty) {
     const w = r.w,
       cx = sx * (w - 1.75),
       wall = [3027239, 2433565, 3551530][k % 3];
@@ -89396,7 +89390,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     // upside down chairs on its ceiling, a figure facing the wall
     chairUp18(r.b, cx - sx * 0.4, 3.4, zc + 1.1, 20 * k, 4867903);
     chairUp18(r.b, cx + sx * 0.5, 3.4, zc - 0.2, -35 * k, 4867903);
-    r.person(sx * (w - 0.62), zc + 1.25, sx * 90, "idle", k % 3, 0, !0);
+    empty || r.person(sx * (w - 0.62), zc + 1.25, sx * 90, "idle", k % 3, 0, !0);
   }
   function dw18(r, i) {
     if (!DOWN18.includes(i)) return;
@@ -89427,9 +89421,10 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       for (const s of [-1, 1]) for (let z = -d + 1; z < d; z += 3.4) b(s * (w - 4.6), 0.012, z, 0.1, 0.015, 1.4, rp, 1);
       // walk-in shops
       const zs = i === 1 ? [[-1, d - 8], [1, d - 5.5], [-1, -d + 9], [1, -d + 11.5]] : [[1, d - 8.5], [-1, d - 15.5], [1, -2.5], [-1, -d + 6.5]];
-      zs.forEach(([sx, zc], k) => shop18(r, sx, zc, k));
+      zs.forEach(([sx, zc], k) => shop18(r, sx, zc, k, i === 5));
+      i === 5 && (lift19(r, d - 0.12, 180), lift19(r, -d + 0.12, 0));
       // watchers far down the street
-      for (const [x, z] of i === 1 ? [[-(w - 3.2), -d + 5.2], [w - 2.6, -2], [-2.4, -d + 1.8]] : [[w - 3.4, -d + 4], [-(w - 3), 6.6], [2.6, -d + 2.2]]) {
+      if (i === 1) for (const [x, z] of i === 1 ? [[-(w - 3.2), -d + 5.2], [w - 2.6, -2], [-2.4, -d + 1.8]] : [[w - 3.4, -d + 4], [-(w - 3), 6.6], [2.6, -d + 2.2]]) {
         r.person(x, z, 0, "idle", T.w18.length % 3, 0, !1);
         T.w18.push([x, z]);
       }
@@ -89550,9 +89545,11 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
   }
   function init18(e) {
     const n = T.n;
-    be.il18 = { t: 9 + Math.random() * 7, q: [], add: 0, look: 0, ph: 0 };
+    css18();
+    be.il18 = { t: 16 + Math.random() * 10, q: [], add: 0, look: 0, ph: 0 };
     be.d18 = { portals: [], floats: [], motes: [], cool: 0, hum: 0, listen: 0 };
-    e.position || card18(n);
+    document.body.classList.toggle("free18", n === 17 && !!S18.wake);
+    e.position || S18.arrive || (n === 17 && S18.wake) || card18(n);
     if (!DOWN18.includes(n)) return;
     const D = be.d18,
       out = n === 1 || n === 5,
@@ -89561,7 +89558,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       h = ne.interior?.[2] || 4;
     // fake double of the villain for illusions
     const type = O3[n]?.[0];
-    if (type && n !== 15)
+    if (type && n !== 15 && n !== 5)
       try {
         be.il18.fake = qv(type, 0, -30);
         be.il18.fake.disabled = !0;
@@ -89569,25 +89566,6 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       } catch {}
     // vanishing watchers
     D.watch = (T.w18 || []).map(([x, z]) => ne.people.find((p) => Math.abs(p.x - x) < 0.05 && Math.abs(p.z - z) < 0.05)).filter(Boolean);
-    if (out) {
-      const pp = n === 1 ? [[-(W - 4.6), 2.5, 90], [W - 4.6, -12, -90]] : [[-(W - 4.6), 12.2, 90], [W - 4.6, -12.2, -90]];
-      for (const [x, z, f] of pp) {
-        const o = G3(x, z, 0.6);
-        D.portals.push(portal18(o.x, o.z, f));
-      }
-      D.eye = eye18(-Dp + 0.6);
-      D.floats.push({ e: _a(float18("car"), ne.root, -(W - 5), 7.5, -4), y: 7.5, sp: 0.6, rot: [180, 30, 8] });
-      D.floats.push({ e: _a(float18("car"), ne.root, W - 6, 11, 9), y: 11, sp: 0.4, rot: [170, -60, -12] });
-      for (let k = 0; k < 6; k++) D.floats.push({ e: _a(float18("rock"), ne.root, (k % 2 ? 1 : -1) * (3 + k * 1.3), 5 + (k % 3) * 2.6, Dp - 5 - k * 5.4), y: 5 + (k % 3) * 2.6, sp: 0.5 + k * 0.13, rot: [k * 9, k * 53, k * 7] });
-    } else {
-      for (let k = 0; k < 3; k++)
-        D.floats.push({ e: _a(float18(k === 1 ? "paper" : "chair"), ne.root, (k - 1) * W * 0.45, Math.min(h - 0.7, 2.55), (k % 2 ? -1 : 1) * Dp * 0.4), y: Math.min(h - 0.7, 2.55), sp: 0.7 + k * 0.2, rot: [k * 40 + 160, k * 70, 20] });
-    }
-    for (let k = 0; k < (out ? 10 : 6); k++) {
-      const x = (Math.random() * 2 - 1) * (W - 2),
-        z = (Math.random() * 2 - 1) * (Dp - 2);
-      D.motes.push({ e: _a(motes18(k, out ? (k % 2 ? 14423100 : 11184810) : 12000284, 7), ne.root, x, 0, z), y: Math.random() * 4, top: out ? 14 : h, x, z });
-    }
   }
   function sched18(dt, fn) {
     be.il18 && be.il18.q.push({ at: T.time + dt, fn });
@@ -89676,10 +89654,10 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       }
       return;
     }
-    if (busy || T.mode !== "play") return;
+    if (busy || T.mode !== "play" || T.n === 5) return;
     il.t -= dt;
     if (il.t > 0) return;
-    il.t = (T.nightmare ? 8 : 12) + Math.random() * 14;
+    il.t = (T.nightmare ? 14 : 20) + Math.random() * 16;
     const pan = () => (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.5),
       r = Math.random();
     if (f && r < 0.5) {
@@ -89769,6 +89747,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       L && !D.listen && q.tone(180, 0.5, 0.12, "noise", "fx", 0, 0, 90);
       D.listen = L;
     }
+    T.n === 5 && street19(dt);
     illusion18(dt);
   }
   function surge18(a, pursuit) {
@@ -89824,6 +89803,430 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     if (L > 0.5 && !g.s1) ((g.s1 = 1), q.effect("thunder", 0, 0.7));
     if (Dd > 0.05 && !g.s2) ((g.s2 = 1), q.effect("door", 0, 1), q.tone(52, 0.9, 0.45, "sine", "fx", 0, 0, 22));
     T.view = v;
+  }
+
+  function lift19(r, z, deg) {
+    const f = deg ? -1 : 1,
+      b = r.b;
+    b(0, 1.6, z + f * 0.06, 3.2, 3.2, 0.1, 2236962, 13);
+    for (const k of [-1, 1]) b(k * 0.62, 1.32, z + f * 0.12, 1.2, 2.6, 0.05, 7895160, 4), b(k * 1.33, 1.6, z + f * 0.14, 0.12, 3.2, 0.12, 12030041, 13);
+    b(0, 2.75, z + f * 0.14, 2.78, 0.12, 0.12, 12030041, 13);
+    b(0, 3.02, z + f * 0.16, 1.1, 0.26, 0.04, 1052688, 13);
+    b(0, 3.02, z + f * 0.185, 0.5, 0.1, 0.01, 16733490, 10);
+    b(1.62, 1.3, z + f * 0.16, 0.12, 0.24, 0.04, 2236962, 13);
+    b(1.62, 1.3, z + f * 0.185, 0.05, 0.05, 0.01, 16731194, 10);
+    r.r.next < 30 && r.sign(0, 3.42, z + f * 0.17, 1.6, 0.3, "LIFT B", deg, "#0e0b0a", "#ffd9a8", 8);
+  }
+
+  /* ================= V19: new opening story, lift, arrival scare, wake, road below ================= */
+  const S18 = { wake: 0, arrive: 0, rule5: 0 };
+  const GA19 = ["The Last Application", "The Road Below", "Payroll", "The Crossing", "Last Service", "One Knock", "The Winding Room", "The Last Employee"];
+  function aq19(e) {
+    if (e === 17 && S18.wake) return [["door6", "Look around. Leave when you are ready.", "Ghoom kar dekho. Jab tayyar ho, nikal jao."]];
+    if (e === 18 && S18.wake)
+      return [
+        ["lift", "Walk into the lift", "Lift ke andar jao"],
+        ["stop", "Press B9", "B9 dabao"],
+      ];
+    if (e === 18) return [Aq[18][0], ["stop", "Press the lift button", "Lift ka button dabao", Aq[18][1][3], Aq[18][1][4]]];
+    if (e === 5)
+      return [["exit", S18.rule5 ? "Walk only in the light. Reach the lift." : "Reach the lift at the end of the street", S18.rule5 ? "Sirf roshni mein chalo. Lift tak pohncho." : "Sarak ke aakhir wali lift tak jao"]];
+    if (e === 3)
+      return Aq[3].map((t) =>
+        t[0] === "registry"
+          ? ["registry", "Sign in at the first desk", "Pehle desk par sign in karo", "Employee 4418", "The clerk has no face, only a stamp. My photo is already on the card. Start date: tonight. End date: blank.", "file"]
+          : t[0] === "copy"
+            ? [
+                "copy",
+                t[1],
+                t[2],
+                "Ren Arai \xB7 Lift mechanic",
+                "The original record has a name. REN ARAI, lift mechanic, Employee 001.\n\nLEAVE REQUEST    DENIED\nReason    My daughter is in hospital.\n\nHe built a city below ours to steal one more day with her. On the back, a crossing attendant wrote: \u201CHold it up to a red light.\u201D",
+                "name",
+              ]
+            : t[0] === "exit"
+              ? ["exit", "Take the fire exit to the crossing", "Fire exit se crossing par jao"]
+              : t,
+      );
+    if (e === 1)
+      return Aq[1].map((t) =>
+        t[0] === "greet" ? ["greet", "Show your employee card to the street attendant", "Chowkidar ko apna card dikhao", t[3], t[4]] : t[0] === "exit" ? ["exit", "Go down to the last metro", "Neeche aakhri metro tak jao"] : t,
+      );
+    if (e === 8) return Aq[8].map((t) => (t[0] === "fix" ? ["fix", "Use brass tooth 001 in the left ticket booth", "Baen booth mein peetal ki chaabi lagao", t[3], t[4]] : t));
+    return Aq[e];
+  }
+  function say19(text, ur, dur = 3.2) {
+    T.caption = ["VOICE   ", Oe(text, ur)];
+    clearTimeout(say19.t);
+    say19.t = setTimeout(() => (T.caption = null), dur * 1e3);
+    try {
+      if (window.speechSynthesis && T.opts.voice > 0) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.pitch = 0.1;
+        u.rate = 0.72;
+        u.volume = Math.min(1, T.opts.master * T.opts.voice);
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      }
+    } catch {}
+  }
+  function lap19(e) {
+    const close = () => {
+        clearTimeout(Tp);
+        ni(!0);
+      },
+      job = (t, c, s, hot) =>
+        '<div style="padding:10px 12px;margin:8px 0;border:1px solid ' + (hot ? "#c8362a" : "#3a3330") + ";background:" + (hot ? "#2a0806" : "#151211") + ';border-radius:6px;text-align:left">' +
+        '<div style="font:600 15px/1.3 sans-serif;color:' + (hot ? "#ffd8cc" : "#d8ccc0") + '">' + t + '</div><div style="font:12px/1.5 sans-serif;color:#9a8e84">' + c + "</div>" +
+        '<div style="font:600 11px/1.6 Mono,monospace;letter-spacing:.06em;color:' + (hot ? "#ff7a5c" : "#7b6f66") + '">' + s + "</div></div>",
+      accepted = () => {
+        gp(xs, 2);
+        q.stop();
+        q.effect("ok");
+        bt(
+          Oe("You're hired", "Aap ko naukri mil gayi"),
+          Ne(Oe("Adam Mercer, your application was accepted automatically. No interview needed. We already know you.", "Adam Mercer, aap ki application khud hi qubool ho gayi. Interview ki zaroorat nahi. Hum aap ko pehle se jaante hain.")) +
+            Ne(Oe("Signing bonus $8,460 \u2192 Mercy Hospital, Ward 319.   PAID.", "Signing bonus $8,460 \u2192 Mercy Hospital, Ward 319.   ADA HO GAYA.")) +
+            Ne(Oe("Your shift starts now.", "Aap ki shift abhi se shuru hai.")),
+          [
+            [
+              Oe("Close the laptop", "Laptop band karo"),
+              () => {
+                Cn(e, !0);
+                T.grace = 3;
+                setTimeout(() => {
+                  q.tone(46, 3, 0.22, "sine", "fx", 0, 0, 22);
+                  T.red = 0.25;
+                }, 600);
+                setTimeout(() => Qs(-0.45, 0.85, 2), 1500);
+                setTimeout(() => say19("Adam. Your shift has started. Come to the door.", "Adam. Tumhari shift shuru ho gayi hai. Darwaze par aao.", 4.2), 3100);
+                setTimeout(() => (T.red = 0), 7600);
+              },
+              "red",
+            ],
+          ],
+          "LINKEDIN    /    UNLIMITED JOB   \xB7   03:17",
+          "in17",
+          () => Cn(e, !0),
+        );
+      },
+      apply = () => {
+        bt(Oe("Sending application", "Application ja rahi hai"), Ne("Unlimited Job  \xB7  Easy Apply") + '<div class="loader"></div>', [], "LINKEDIN    /    EASY APPLY", "in17", close);
+        Tp = setTimeout(accepted, 1600);
+      },
+      list = () => {
+        gp(xs, 1);
+        bt(
+          Oe("Jobs near you", "Aap ke qareeb naukriyan"),
+          job("Warehouse picker", "Osaka Logistics  \xB7  Night shift", "APPLICATION REJECTED") +
+            job("Data entry clerk", "Kanto Insurance  \xB7  Remote", "APPLICATION REJECTED") +
+            job("Cleaner", "Shinjuku Tower  \xB7  4 AM to noon", "NO RESPONSE") +
+            job("UNLIMITED JOB  \xB7  Everyone has a purpose", "Tokyo, underground  \xB7  Start tonight  \xB7  $8,460 paid before your first shift", "POSTED 1 MINUTE AGO  \xB7  1 APPLICANT: YOU", !0),
+          [[Oe("Easy Apply: Unlimited Job", "Easy Apply: Unlimited Job"), apply, "red"], Ui(close)],
+          "LINKEDIN    /    JOBS   \xB7   03:17",
+          "in17",
+          close,
+        );
+      };
+    bt(
+      Oe("Find a job", "Naukri dhoondo"),
+      Ne(Oe("Tokyo  \xB7  Any shift  \xB7  Immediate pay", "Tokyo  \xB7  Koi bhi shift  \xB7  Foran tankhwah")) + Ne(Oe("41 applications sent. 41 rejections.", "41 applications bheji. 41 inkaar.")),
+      [[Oe("Search jobs", "Naukri dhoondo"), () => (bt(Oe("Searching", "Dhoond rahe hain"), '<div class="loader"></div>', [], "LINKEDIN    /    JOBS", "in17", close), (Tp = setTimeout(list, 1200))), "red"], Ui(close)],
+      "LINKEDIN    /    JOBS",
+      "in17",
+      close,
+    );
+  }
+  const EX19W = [
+    [2.15, -2.3, 1.05, "Laptop", "The screen is on by itself. WELCOME, EMPLOYEE 4418. YOUR SHIFT HAS STARTED. Under it, a live camera feed of this room. I am in it, from behind.", "Laptop", "Screen khud hi on hai. WELCOME, EMPLOYEE 4418. AAP KI SHIFT SHURU HO GAYI HAI. Neeche isi kamre ki live video. Main us mein hun, peechay se."],
+    [0.41, -3.75, 1.5, "Hospital bill", "The bill is stamped PAID IN FULL. I never paid it. Under the stamp, in red ink: EVERYONE HAS A PURPOSE.", "Hospital ka bill", "Bill par mohar hai: POORA ADA. Maine kabhi ada nahi kiya. Mohar ke neeche laal siyahi: HAR KISI KA KOI MAQSAD HAI."],
+    [-1.25, 0.66, 0.85, "Nora's phone", "One message from Nora, 03:17. \u201CAdam? A man from your new job came to the ward. He said you already started. Why is he still standing here?\u201D", "Nora ka phone", "Nora ka aik message, 03:17. \u201CAdam? Tumhari nayi naukri se aik aadmi ward mein aaya. Kehta hai tum kaam shuru kar chuke ho. Woh abhi tak yahan kyun khara hai?\u201D"],
+    [-2.4, 1.35, 0.6, "Bed", "The sheets are soaked and cold. They smell like rain. It hasn't rained in Tokyo for a week.", "Bistar", "Chadar geeli aur thandi hai. Barish ki boo aati hai. Tokyo mein hafte se barish nahi hui."],
+    [-2.5, -3.5, 1.0, "Kitchen", "Both bowls of noodles are empty now. There are two chopsticks in Nora's bowl. Someone ate it.", "Kitchen", "Dono bowl ab khaali hain. Nora ke bowl mein do chopsticks hain. Kisi ne kha liya."],
+    [4.0, 0.4, 1.5, "Window", "Every window in Tokyo is dark. Every one except mine. Down on the street, someone in white is looking up.", "Khirki", "Tokyo ki har khirki andheri hai. Sirf meri roshan hai. Neeche sarak par safed kapron mein koi upar dekh raha hai."],
+    [3.84, 2.9, 0.6, "Nora's plant", "The leaves have turned toward the door. All of them.", "Nora ka paudha", "Saare pattay darwaze ki taraf mur gaye hain. Saare."],
+  ];
+  function wake19() {
+    document.body.classList.add("free18");
+    const fin = Pi(-0.75, 1.57, 2.05, -28, -6);
+    q.stop();
+    q.effect("breath", 0, 1);
+    ma(
+      6.4,
+      (a) => {
+        const n = a * 6.4;
+        pe("fade").style.opacity = 1 - _e(n, 0.2, 1.6);
+        T.view = n < 2.6 ? En(Pi(-1.95, 0.78, 1.55, -95, 72), Pi(-1.95, 0.8, 1.55, -95, 64), _e(n, 0, 2.6)) : n < 4.4 ? En(Pi(-1.95, 0.8, 1.55, -95, 64), Pi(-1.45, 1.18, 1.7, -40, -8), _e(n, 2.6, 4.4)) : En(Pi(-1.45, 1.18, 1.7, -40, -8), fin, _e(n, 4.4, 6.2));
+        n > 1.6 && zr("APARTMENT 3B   /   03:17", Oe("Was it a dream?", "Kya ye khwab tha?"));
+        n > 2.6 && n < 2.7 && q.effect("breath", -0.3, 0.8);
+      },
+      () => {
+        Object.assign(T.player, fin, { crouch: !1, vy: 0 });
+        T.view = { ...fin };
+        mp();
+        ni();
+        setTimeout(() => Ts(Oe("The clock has not moved. 03:17.", "Ghari aage nahi barhi. 03:17."), 3), 900);
+      },
+    );
+  }
+  function ride19(e) {
+    const t = { ...T.view },
+      i = Pi(0, 1.57, -2.6, 0, -3),
+      tick = Ap();
+    T.locked17 = !0;
+    T.flash = !1;
+    q.stop();
+    q.effect("ui");
+    q.tone(70, 9, 0.16, "sine", "fx", 0, 0, 24);
+    ma(
+      9,
+      (a) => {
+        const n = a * 9;
+        T.view = En(t, i, _e(n, 0, 1.2));
+        T.view.x += T.opts.shake ? 0.006 * Math.sin(n * 37) : 0;
+        const f = Math.min(9, 1 + Math.floor(_e(n, 0.8, 7.2) * 8.99));
+        zr("LIFT B   /   DESCENDING", "B" + f + "   \u25BE");
+        T.red = n > 4 && n < 5.2 ? 0.45 * (Math.sin(n * 40) > 0 ? 1 : 0) : 0.06;
+        for (const c of [1.6, 3.1, 4.4, 6.0]) tick(n, c, () => q.effect("door", Math.sin(c * 9) * 0.5, 0.35));
+        tick(n, 4.3, () => say19("Your shift has started.", "Tumhari shift shuru ho chuki hai.", 2.6));
+        tick(n, 7.6, () => q.tone(880, 0.5, 0.12, "sine", "fx", 0, 0, 870));
+        pe("fade").style.opacity = _e(n, 8.1, 8.9);
+      },
+      () => {
+        T.red = 0;
+        S18.wake = 0;
+        document.body.classList.remove("free18");
+        jv(e);
+        B3();
+      },
+    );
+  }
+  /* ---------- churail face scare helper ---------- */
+  function face19(c, p, k) {
+    // put churail's face right in front of the camera, k = 0..1 lunge progress
+    const a = p.yaw * Ge,
+      d = 2.6 - 2.08 * k;
+    c.disabled = !1;
+    c.x = p.x + Math.sin(a) * d;
+    c.z = p.z - Math.cos(a) * d;
+    c.y = 0.03;
+    c.roll = 0;
+    c.dive = 0;
+    c.deg = bn(c, p);
+  }
+  function arrive19() {
+    const p = T.player,
+      c = be.h?.actor,
+      tick = Ap();
+    Object.assign(p, xs.s.spawn, { yaw: 0, pitch: -2 });
+    T.flash = !1;
+    q.stop();
+    q.tone(52, 6, 0.14, "sine", "fx", 0, 0, 20);
+    let hit = 0;
+    ma(
+      6.4,
+      (a) => {
+        const n = a * 6.4;
+        let yaw = n < 1.3 ? 0 : n < 2.3 ? -58 * _e(n, 1.3, 2.3) : n < 3.6 ? -58 + 108 * _e(n, 2.3, 3.6) : 50 - 50 * _e(n, 3.6, 4.2);
+        const v = Pi(p.x, 1.57 + 0.01 * Math.sin(n * 2), p.z, yaw, -2);
+        if (n >= 4.2 && c) {
+          hit || ((hit = 1), Uv(q, 2, 1.12), q.tone(110, 1.2, 0.5, "triangle", "fx", 0, 0, 30), q.effect("thunder", 0, 0.8));
+          face19(c, { x: p.x, z: p.z, yaw: 0 }, _e(n, 4.2, 4.34));
+          const s = (1 - _e(n, 4.3, 5.6)) * (T.opts.shake ? 1 : 0.3);
+          v.yaw += Math.sin(n * 63) * 2.2 * s;
+          v.pitch += Math.cos(n * 51) * 1.8 * s - 2;
+          T.red = 0.8;
+          T.panic = 1;
+        }
+        T.view = v;
+        n < 2.4 && zr("B9   /   BENEATH TOKYO", Oe("The lift doors open onto a street.", "Lift ke darwaze aik sarak par khulte hain."));
+        n >= 2.4 && zr("", "");
+        tick(n, 0.3, () => q.effect("door", 0, 0.8));
+        tick(n, 2.0, () => q.effect("breath", -0.7, 0.5));
+        pe("fade").style.opacity = n < 1 ? 1 - _e(n, 0.1, 0.9) : _e(n, 5.4, 5.8);
+      },
+      () => {
+        T.red = 0;
+        c && (c.disabled = !0);
+        S18.arrive = 0;
+        S18.wake = 1;
+        fa({ n: 17, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses });
+      },
+    );
+  }
+  /* ---------- the road below (room 5) ---------- */
+  function dark19(v, tr = 0.12) {
+    let d = pe("dark19");
+    d ||
+      ((d = document.createElement("div")),
+      (d.id = "dark19"),
+      (d.style.cssText = "position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.78) 0%,#000 75%);pointer-events:none;z-index:2;opacity:0"),
+      document.body.appendChild(d));
+    d.style.transition = "opacity " + tr + "s";
+    d.style.opacity = v;
+  }
+  function street19init() {
+    dark19(0, 0);
+    be.s19 = { ph: "light", t: 3.2, age: 0, warned: 0, drop: 0, count: 0, flick: 0 };
+    be.h && be.h.actor && (be.h.actor.disabled = !0);
+    S18.rule5 && setTimeout(() => Ts(Oe("When the lights die, do not move.", "Batti bujhe to bilkul mat hilo."), 3.2), 1500);
+  }
+  function rule19(first) {
+    dark19(0, 0);
+    const go = () => {
+      S18.rule5 = 1;
+      fa({ n: 5, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: (T.losses || 0) + (first ? 0 : 1) });
+    };
+    bt(
+      first ? Oe("How to cross", "Sarak kaise paar karein") : Oe("She saw you move", "Usne aap ko hilte dekh liya"),
+      Ne(Oe("The street lights of B9 keep dying. When they go out, she comes down from the roofs.", "B9 ki battiyan baar baar bujhti hain. Jab bujhti hain, woh chhaton se neeche aati hai.")) +
+        Ne(Oe("In the dark, do not move. Not one step.", "Andhere mein bilkul mat hilo. Aik qadam bhi nahi.")) +
+        Ne(Oe("Walk only while the lights are on. They flicker and buzz before they die.", "Sirf roshni mein chalo. Bujhne se pehle battiyan jhapakti aur bhinbhinati hain.")),
+      [
+        [Oe("Try again", "Dobara koshish karo"), go, "red"],
+        ["Main menu", zi],
+      ],
+      da(li() + 1) + " / 08   \xB7   THE ROAD BELOW",
+      "",
+      go,
+    );
+  }
+  function kill19(drop) {
+    const p = T.player,
+      c = be.h?.actor,
+      tick = Ap(),
+      v0 = { ...T.view },
+      side = p.x > 0 ? -1 : 1,
+      st = { x: side * (T.width - 2.9), z: p.z - 3.4, y: 3.55 };
+    if (!c) return;
+    T.flash = !1;
+    T.rushing = !1;
+    q.stop();
+    let hit = 0;
+    const D = drop ? 3.4 : 2;
+    drop && q.effect("door", side * 0.8, 1);
+    ma(
+      D,
+      (a) => {
+        const n = a * D,
+          T0 = drop ? 1.3 : 0;
+        if (drop && n < T0) {
+          const f = _e(n, 0.62, T0),
+            ff = f * (2 - f);
+          c.disabled = !1;
+          c.x = st.x + (p.x - st.x) * ff;
+          c.z = st.z + (p.z - 0.55 - st.z) * ff;
+          c.y = st.y * (1 - ff) + 0.03 * ff + Math.sin(f * Math.PI) * 1.3;
+          c.roll = f > 0 ? -side * 25 * Math.sin(f * Math.PI) : side * 8 * Math.sin(n * 30);
+          c.deg = bn(c, p);
+          const h = Math.hypot(c.x - p.x, c.z - p.z),
+            yaw = Math.atan2(c.x - p.x, -(c.z - p.z)) / Ge,
+            pitch = Math.atan2(c.y + 1.2 - 1.57, Math.max(0.3, h)) / Ge;
+          T.view = En(v0, Pi(p.x, 1.57, p.z, yaw, pitch), _e(n, 0.1, 0.5));
+          n > 0.62 && !hit && !c.lp && ((c.lp = 1), q.effect("breath", side * 0.6, 1), q.tone(300, 0.4, 0.1, "noise", "fx", side * 0.5, 0, 120));
+          T.red = 0.3 * f;
+        } else {
+          hit || ((hit = 1), Uv(q, 2, 1.1), q.tone(120, 1.1, 0.5, "triangle", "fx", 0, 0, 30), q.effect("thunder", 0, 0.9), dark19(0, 0.05));
+          const yaw = drop ? Math.atan2(c.x - p.x, -(c.z - p.z)) / Ge : p.yaw;
+          face19(c, { x: p.x, z: p.z, yaw }, drop ? 1 : _e(n, 0, 0.14));
+          const s = (1 - _e(n, T0 + 0.1, T0 + 1.3)) * (T.opts.shake ? 1 : 0.3),
+            v = Pi(p.x, 1.57, p.z, yaw + Math.sin(n * 63) * 2.2 * s, -2 + Math.cos(n * 51) * 1.8 * s);
+          T.view = v;
+          T.red = 0.85;
+          T.panic = 1;
+        }
+        pe("fade").style.opacity = _e(n, D - 0.45, D - 0.1);
+      },
+      () => {
+        T.red = 0;
+        c.disabled = !0;
+        pe("fade").style.opacity = 0;
+        rule19(drop);
+      },
+    );
+  }
+  function street19(dt) {
+    const s = be.s19,
+      p = T.player,
+      c = be.h?.actor;
+    if (!s || T.mode !== "play") return;
+    if (!S18.rule5) {
+      if (!s.drop && p.z < 3.5) ((s.drop = 1), kill19(!0));
+      return;
+    }
+    s.age += dt;
+    s.t -= dt;
+    if (s.ph === "light") {
+      if (s.t < 1 && !s.warned) {
+        s.warned = 1;
+        q.tone(58, 1, 0.12, "sawtooth", "fx", 0, 0, 40);
+        q.tone(2400, 0.9, 0.02, "noise", "fx", 0, 0, 1200);
+        s.count < 2 && Ts(Oe("The lights are failing...", "Battiyan bujh rahi hain..."), 1);
+      }
+      if (s.warned) ((s.flick += dt), dark19(Math.sin(s.flick * 38) > 0.2 ? 0.55 : 0, 0.03));
+      if (s.t <= 0) {
+        s.ph = "dark";
+        s.t = (T.nightmare ? 3.2 : 2.5) + Math.random() * 1.4;
+        s.da = 0;
+        s.count++;
+        dark19(0.9, 0.08);
+        q.effect("flash", 0, 0.8);
+        q.effect("breath", Math.random() < 0.5 ? -0.6 : 0.6, 0.8);
+        if (c) {
+          const dd = Math.max(2.6, 7 - s.count * 0.7),
+            o = G3(p.x + (Math.random() - 0.5) * 3, p.z - dd);
+          Object.assign(c, { x: o.x, z: o.z, y: 0, roll: 0, disabled: !1 });
+          c.deg = bn(c, p);
+        }
+      }
+    } else {
+      s.da += dt;
+      c && !c.disabled && ((c.deg = bn(c, p)), (c.roll = Math.sin(s.da * 23) * (Math.random() < 0.08 ? 14 : 2)));
+      if (T.moving && s.da > 0.35) return kill19(!1);
+      if (s.t <= 0) {
+        s.ph = "light";
+        s.t = 4.2 + Math.random() * 2.2 - (T.nightmare ? 1 : 0);
+        s.warned = 0;
+        s.flick = 0;
+        dark19(0, 0.12);
+        q.effect("flash", 0, 0.6);
+        c && (c.disabled = !0);
+      }
+    }
+  }
+  /* ---------- lockers that matter ---------- */
+  function hunt19(i, s, r, dt) {
+    const d = et(i, i.goal);
+    if (!i.waited19 && d < 0.9) {
+      i.waited19 = 1;
+      i.wait19 = 3.2 + Math.random() * 1.6;
+      q.effect("breath", Math.sin((bn(r, i) + r.yaw) * Ge) * 0.6, 1);
+      T.panic = 1;
+      i.drag19 && (i.wait19 = 0.9);
+    }
+    if (i.wait19 > 0) {
+      i.wait19 -= dt;
+      s.deg = bn(s, r);
+      s.roll = Math.sin(T.time * 9) * 6;
+      Math.random() < dt * 0.9 && q.effect("breath", 0, 0.7);
+      if (i.wait19 <= 0) {
+        if (i.drag19) return;
+        i.state = "return";
+        i.goal = i.targets.slice().sort((w, v) => et(r, v) - et(r, w))[0];
+        i.repath = 0;
+        T.panic = 0.4;
+      }
+    }
+  }
+  function drag19(i) {
+    T.hidden = !1;
+    T.hide9 = null;
+    pe("hud").classList.remove("inCover9");
+    T.grace = 0;
+    i.drag19 = !1;
+    q.effect("door", 0, 1);
+    Ts(Oe("She saw you get in.", "Usne aap ko andar jaate dekh liya tha."), 1.6);
+    return Yv(i);
   }
 
   (hp(), zi());
