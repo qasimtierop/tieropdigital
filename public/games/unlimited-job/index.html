@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V22 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V23 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -80948,9 +80948,9 @@ float windowMask(vec3 p){
           (n.incident = u.toArray()),
           (n.interior = [o, l, d === 2 ? 6.3 : c - 0.25, d]));
         let _ = a === 3 ? 2048 : a === 2 ? 1536 : a === 1 ? 1024 : 4,
-          g = a > 0 && t.mode !== "modal";
+          g = a > 0;
         n.depthField = this.shadow.prepare(e, _, _, !1, g);
-        let S = a >= 2 && t.mode !== "modal" && !t.victim,
+        let S = a >= 2,
           w = Math.max(4, Math.round((a === 3 ? 1024 : a === 2 ? 688 : 4) * Math.min(1, s / Math.max(r, 1))));
         if (((n.mirrored = this.mirror.prepare(e, w, Math.max(4, Math.round((w * r) / s)), !0, S)), S)) {
           let v = this.mirror.cam;
@@ -83922,7 +83922,7 @@ void main(){
       document.body.style.setProperty("--inset", e.inset + "px"),
       (pe("sub").style.fontSize = e.subs === 2 ? "clamp(18px,3.3vh,32px)" : "clamp(15px,2.42vh,24px)"),
       q.volume(),
-      (ss = 1),
+      (cp !== T.opts.quality && (ss = 1)),
       (cp = T.opts.quality),
       kv());
   }
@@ -84057,8 +84057,8 @@ void main(){
         ) +
         Ne(Ov ? t : "Storage is unavailable. Progress lasts only while this page stays open."),
       [
-        ["Start story", () => fa({ n: e === -1 ? 17 : e }), "red"],
-        ...(T.unlocked.length ? [["Nightmare   /   Faster pursuit, shorter warnings", () => fa({ n: e === -1 ? 17 : e, nightmare: !0 })]] : []),
+        ["Start story", () => fa({ n: e === -1 ? (setLoop23(0), 17) : e }), "red"],
+        ...(T.unlocked.length ? [["Nightmare   /   Faster pursuit, shorter warnings", () => fa({ n: e === -1 ? (setLoop23(0), 17) : e, nightmare: !0 })]] : []),
         [
           "Mission help   /   " + (T.opts.ur ? "Roman Urdu" : "English"),
           () => {
@@ -84281,7 +84281,7 @@ Thank you for remembering their names.`),
         ga[li(e.n)],
         Ne(Oe("Loading the city\u2026", "Shehar tayyar ho raha hai\u2026")) + '<div class="loader"></div>',
         [],
-        "CHAPTER    /    " + da(li(e.n) + 1) + " OF 08",
+        "CHAPTER    /    " + da(li(e.n) + 1) + " OF 09",
       ));
     try {
       if (
@@ -84646,7 +84646,7 @@ Thank you for remembering their names.`),
       let i = ss,
         s = T.opts.quality;
       (cp ?? (cp = s),
-        wn > 24 ? ((ss = Math.max(0.55, ss - 0.1)), (adc19 = 12)) : wn < 14 && --adc19 < 0 && ((ss = Math.min(1, ss + 0.05)), (adc19 = 6)),
+        performance.now() - lv23 < 7e3 ? (wn > 22 ? (ss = Math.max(0.6, ss - 0.1)) : wn < 13 && (ss = Math.min(1, ss + 0.05))) : wn > 45 ? ++adc19 > 4 && ((ss = Math.max(0.6, ss - 0.1)), (adc19 = -8)) : (adc19 = Math.min(adc19, 0)),
         (dp = 0),
         (i !== ss || s !== T.opts.quality) && kv());
     }
@@ -87490,11 +87490,12 @@ Thank you for remembering their names.`),
     ustay: ["Adam", "I know. Mind if I sit here a while?"],
     ucup: ["Nora", "I saved you the chair."],
   });
-  const Hv = [17, 5, 3, 1, 8, 12, 13, 15],
+  const Hv = [17, 5, 3, 17, 1, 8, 12, 13, 15],
     ga = [
       "The Last Application",
       "The Road Below",
       "Payroll",
+      "Apartment 3B",
       "The Crossing",
       "Last Service",
       "One Knock",
@@ -87504,13 +87505,13 @@ Thank you for remembering their names.`),
     O3 = {
       17: [],
       18: [],
-      0: ["ghosta"],
-      1: ["zombie"],
-      3: ["smily"],
+      0: ["ghosta", "churail"],
+      1: ["zombie", "churail"],
+      3: ["smily", "churail"],
       5: ["churail"],
-      8: ["wendigo", "reaper"],
-      12: ["possessed"],
-      13: ["slasher"],
+      8: ["wendigo", "reaper", "churail"],
+      12: ["possessed", "churail"],
+      13: ["slasher", "churail"],
       15: ["nightmare"],
     },
     yp = {
@@ -87745,6 +87746,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       ],
     },
     Pq = {
+      phone23: [-1.25, 0.66, 0.85],
       lift: [0, -2.35, 1.3],
       stop: [1.36, -2.45, 1.3],
       rise: [-2.51, -1.46, 1.12],
@@ -87762,7 +87764,7 @@ The first worker built a city below ours to steal one day with her. The Master k
     xp = xn("chapter", 0),
     be = {},
     Tp;
-  const li = (e = T.n) => (e === 18 ? 0 : Math.max(0, Hv.indexOf(e)));
+  const li = (e = T.n) => (e === 18 ? 0 : e === 17 && S18.loop >= 1 && S18.loop <= 3 ? 3 : Math.max(0, Hv.indexOf(e)));
   function k3() {
     (clearTimeout(Tp),
       document.getElementById("extra17")?.remove(),
@@ -87781,12 +87783,12 @@ The first worker built a city below ours to steal one day with her. The Master k
     return T.tasks?.find((e) => !T.done.includes(e.id));
   }
   function N3() {
-    const e = Hv.map((t, i) => [da(i + 1) + "    " + ga[i], i <= xp ? () => fp(t) : null]);
+    const e = Hv.map((t, i) => [da(i + 1) + "    " + ga[i], i <= xp ? () => (setLoop23(i === 3 ? 1 : 0), fp(t)) : null]);
     bt(
       "Chapters",
       Ne(Oe("Each chapter opens when you reach it.", "Jis chapter tak pohanchoge woh khul jayega.")),
       [...e, Ui(zi)],
-      "BENEATH TOKYO   /   " + da(xp + 1) + " OF 08",
+      "BENEATH TOKYO   /   " + da(xp + 1) + " OF 09",
       "",
       zi,
     );
@@ -87839,6 +87841,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       T.n === 18 && T.done.includes("lift") && ((T.locked17 = !0), (be.started = !0)),
       Nq(),
       init18(e),
+      init23(e),
       T.onBed)
     )
       return rq();
@@ -87846,7 +87849,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       (ni(), Ts(Oe("Checkpoint restored", "Yahin se dobara shuru karo")));
       return;
     }
-    if (T.n === 17) return S18.wake ? wake19() : pro18(Vq);
+    if (T.n === 17) return inLoop23() ? loopStart23() : S18.wake ? wake19() : pro18(Vq);
     if (T.n === 5 && S18.arrive) return arrive19();
     (T.n === 18 && !S18.wake && q.say("ulanding"),
       T.n === 5 && street19init(),
@@ -87864,7 +87867,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       (T.grace = Math.max(T.grace, 1.45)));
   }
   function B3() {
-    const e = T.n === 17 || T.n === 0 ? 18 : Hv[li() + 1];
+    const e = T.n === 3 ? (setLoop23(1), 17) : T.n === 17 && S18.loop ? 1 : T.n === 17 || T.n === 0 ? 18 : Hv[li() + 1];
     (q.effect("door"), fa({ n: e, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses }));
   }
   function wp(e = () => ni(!0)) {
@@ -87875,7 +87878,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       Oe("My notes", "Meri diary"),
       Ne(Ur()?.goal || "") + s + (T.bag.length ? Ne(T.bag.join("   \xB7   ")) : ""),
       [[Oe("Return", "Wapas"), e, "red"], ...t.map((r) => [r.label, () => bt(r.label, Ne(r.note), [Ui(() => wp(e))], "FIELD NOTES", "", () => wp(e))])],
-      da(li() + 1) + " / 08    " + ga[li()],
+      da(li() + 1) + " / 09    " + ga[li()],
       "journal",
       e,
     );
@@ -88480,7 +88483,7 @@ The first worker built a city below ours to steal one day with her. The Master k
               ["Retry checkpoint", d, "red"],
               ["Main menu", zi],
             ],
-            da(li() + 1) + " / 08   \xB7   SHIFT RESTORED",
+            da(li() + 1) + " / 09   \xB7   SHIFT RESTORED",
             "death",
           );
         },
@@ -88488,6 +88491,7 @@ The first worker built a city below ours to steal one day with her. The Master k
   }
   function zq(e) {
     tick18(e);
+    tick23(e);
     const t = be;
     if (
       ((t.age += e),
@@ -88773,11 +88777,11 @@ The first worker built a city below ours to steal one day with her. The Master k
               ["Credits", () => x3(a)],
               ["Chapters", N3],
             ],
-            "08 / 08   \xB7   BENEATH TOKYO   /   COMPLETE",
+            "09 / 09   \xB7   BENEATH TOKYO   /   COMPLETE",
             "note17",
             zi,
           );
-        a();
+        post23(a);
       },
     );
   }
@@ -88835,7 +88839,7 @@ The first worker built a city below ours to steal one day with her. The Master k
                     T.opts.touch ? "Stick se chalo. Screen par ungli ghumao." : "WASD se chalo. Mouse se dekho.",
                   )
                 : "",
-      l = "<small>" + da(li() + 1) + "  /  08   &nbsp; " + ga[li()] + "</small>" + j3() + (o ? '<div class="miniGuide">' + o + "</div>" : "");
+      l = "<small>" + da(li() + 1) + "  /  09   &nbsp; " + ga[li()] + "</small>" + j3() + (o ? '<div class="miniGuide">' + o + "</div>" : "");
     (be.hud !== l && (kr("brief", l), (be.hud = l)),
       ai("brief", !!t),
       ai("use", !!i),
@@ -88924,6 +88928,7 @@ The first worker built a city below ours to steal one day with her. The Master k
     if (e.cab9) return vq(e);
     if (e.ex18) return exam18(e);
     const t = e.id;
+    if (e === Ur() && inLoop23() && loopAct23(e)) return;
     if (e === Ur()) {
       if (["exit", "door6", "power"].includes(t)) return B3();
       if (t === "lift") return Gq(e);
@@ -88947,7 +88952,7 @@ The first worker built a city below ours to steal one day with her. The Master k
     }
   }
   function Cn(e, t = !1) {
-    if ((jv(e), mp(), q.effect("ok"), e.sound && q.say("u" + e.sound), t || !e.text)) {
+    if ((jv(e), onTask23(e.id), mp(), q.effect("ok"), e.sound && q.say("u" + e.sound), t || !e.text)) {
       T.mode !== "play" && ni(!0);
       return;
     }
@@ -89339,7 +89344,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       ni(!0);
       DOWN18.includes(T.n) && Math.random() < 0.35 && (be.il18 && (be.il18.t = Math.min(be.il18.t, 1.4 + Math.random() * 1.5)));
     };
-    bt(e.title, Ne(e.text), [[Oe("Back", "Wapas"), back, "red"]], Oe("EXAMINE", "DEKHO") + "   \xB7   " + da(li() + 1) + " / 08", "note17", back);
+    bt(e.title, Ne(e.text), [[Oe("Back", "Wapas"), back, "red"]], Oe("EXAMINE", "DEKHO") + "   \xB7   " + da(li() + 1) + " / 09", "note17", back);
   }
   /* ---------- geometry helpers ---------- */
   function fig18(b, x, top, z, deg, inv, col = 2236448) {
@@ -89574,7 +89579,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
   }
   function pulse18(v) {
     const il = be.il18;
-    il && ((il.add += v), (T.red += v));
+    il && pulse23(v);
   }
   function spot18(minD, maxD, spread, behind) {
     const p = T.player;
@@ -89656,7 +89661,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       }
       return;
     }
-    if (busy || T.mode !== "play" || T.n === 5) return;
+    if (busy || T.mode !== "play" || T.n === 5 || (be.d23 && be.d23.ev) || inLoop23()) return;
     il.t -= dt;
     if (il.t > 0) return;
     il.t = (T.nightmare ? 14 : 20) + Math.random() * 16;
@@ -89822,8 +89827,9 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
 
   /* ================= V19: new opening story, lift, arrival scare, wake, road below ================= */
   const S18 = { wake: 0, arrive: 0, rule5: 0 };
-  const GA19 = ["The Last Application", "The Road Below", "Payroll", "The Crossing", "Last Service", "One Knock", "The Winding Room", "The Last Employee"];
+  const GA19 = ["The Last Application", "The Road Below", "Payroll", "Apartment 3B", "The Crossing", "Last Service", "One Knock", "The Winding Room", "The Last Employee"];
   function aq19(e) {
+    if (e === 17 && S18.loop >= 1 && S18.loop <= 3) return loopTasks23(e);
     if (e === 17 && S18.wake) return [["door6", "Look around. Leave when you are ready.", "Ghoom kar dekho. Jab tayyar ho, nikal jao."]];
     if (e === 18 && S18.wake)
       return [
@@ -90091,7 +90097,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         [Oe("Try again", "Dobara koshish karo"), go, "red"],
         ["Main menu", zi],
       ],
-      da(li() + 1) + " / 08   \xB7   THE ROAD BELOW",
+      da(li() + 1) + " / 09   \xB7   THE ROAD BELOW",
       "",
       go,
     );
@@ -90336,6 +90342,735 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     const fc = () => !fsEl19() && T.inGame && ap && (want19 = want19);
     document.addEventListener("fullscreenchange", fc);
   }, 0);
+
+  /* ================= V23: steady graphics, horror director, Apartment 3B loop ================= */
+  let lv23 = performance.now();
+  S18.loop = +xn("s18loop", 0) || 0;
+  function setLoop23(v) {
+    S18.loop = v;
+    try {
+      Nr("s18loop", v);
+    } catch {}
+    v === 1 ? (BEAT18[17] = ["Apartment 3B", ""]) : delete BEAT18[17];
+    O3[17] = v >= 1 && v <= 3 ? ["churail"] : [];
+  }
+  S18.loop === 1 && (BEAT18[17] = ["Apartment 3B", ""]);
+  S18.loop >= 1 && S18.loop <= 3 && (O3[17] = ["churail"]);
+  const inLoop23 = () => T.n === 17 && S18.loop >= 1 && S18.loop <= 3;
+  /* ---------- voices ---------- */
+  function voice23(text, ur, who = "nora", dur) {
+    dur = dur || Math.max(2.3, text.length * 0.068);
+    T.caption = [who === "nora" ? "NORA   " : who === "demon" ? "\u2026   " : who === "adam" ? "ADAM   " : "", Oe(text, ur)];
+    clearTimeout(say19.t);
+    say19.t = setTimeout(() => (T.caption = null), dur * 1e3);
+    try {
+      if (window.speechSynthesis && T.opts.voice > 0) {
+        const u = new SpeechSynthesisUtterance(text),
+          P = { nora: [1.3, 0.93, 1], demon: [0.05, 0.6, 1], whisper: [0.7, 0.78, 0.55], adam: [0.8, 0.9, 1], fake: [1.05, 0.82, 1] }[who] || [1, 1, 1];
+        u.pitch = P[0];
+        u.rate = P[1];
+        u.volume = Math.min(1, T.opts.master * T.opts.voice * P[2]);
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      }
+    } catch {}
+    return dur;
+  }
+  function lines23(L, done) {
+    const my = be;
+    let at = 0;
+    for (const l of L) {
+      const d = l[3] || Math.max(2.3, l[0].length * 0.068);
+      setTimeout(() => be === my && (l[2] === "fx" ? l[0] && 0 : voice23(l[0], l[1], l[2], d), l[4] && l[4]()), at * 1e3);
+      at += d + 0.35;
+    }
+    done && setTimeout(() => be === my && done(), at * 1e3);
+    return at;
+  }
+  function pan23(x, z) {
+    const p = T.player;
+    return Math.max(-1, Math.min(1, Math.sin((bn(p, { x, z }) - (180 - p.yaw)) * Ge) * -1));
+  }
+  /* ---------- screen overlays ---------- */
+  function css23() {
+    if (pe("css23")) return;
+    const s = document.createElement("style");
+    s.id = "css23";
+    s.textContent =
+      "#call23{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:58;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:40px;background:#0d0b0bf0;border:1px solid #3a2a26;box-shadow:0 8px 30px #000a;color:#f1e6da;font:600 13px/1.3 Mono,monospace;letter-spacing:.08em;transition:transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}" +
+      "#call23.on{transform:translate(-50%,0)}#call23 .ic{width:34px;height:34px;border-radius:50%;background:#1f8a4c;display:flex;align-items:center;justify-content:center;font-size:17px}#call23.ring .ic{animation:rg23 .5s infinite}#call23.bad .ic{background:#8a1f1f}" +
+      "#call23 small{display:block;font-weight:400;opacity:.6;letter-spacing:.14em;font-size:10px}@keyframes rg23{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}" +
+      "#hands23{position:fixed;inset:0;pointer-events:none;z-index:57}#hands23 svg{position:absolute;width:min(26vw,230px);height:auto;max-height:none;opacity:0;transition:opacity 3.2s ease 1.2s;stroke:none;stroke-width:0}#hands23 svg g{stroke:none}#hands23 svg path[d^=M40]{stroke:#3d0202;stroke-width:3.2;fill:none}#hands23 svg.on{opacity:.95;transition:none}" +
+      "#vig23{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at center,transparent 38%,rgba(120,0,0,.55) 80%,rgba(40,0,0,.9) 100%)}";
+    document.head.appendChild(s);
+  }
+  function vig23(v) {
+    css23();
+    let d = pe("vig23");
+    d || ((d = document.createElement("div")), (d.id = "vig23"), document.body.appendChild(d));
+    d.style.transition = "none";
+    d.style.opacity = Math.min(1, v);
+    void d.offsetWidth;
+    d.style.transition = "opacity 1.8s ease";
+    d.style.opacity = 0;
+  }
+  const HAND23 =
+    '<svg viewBox="0 0 100 130"><defs><filter id="hf23" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".6"/></filter></defs><g filter="url(#hf23)" fill="#3d0202"><path d="M28 70 C22 52 18 36 21 26 C23 20 30 21 31 28 L36 54 L37 14 C37 6 46 6 46 14 L48 50 L52 9 C53 1 62 2 61 10 L60 50 L66 17 C68 10 76 12 74 20 L69 58 L78 48 C83 42 90 47 86 54 L70 84 C64 96 52 101 42 98 C33 95 30 86 28 70Z"/><path d="M40 97 L38 124 M50 100 L51 118 M45 99 L44 112 M58 95 L60 109" stroke="#3d0202" stroke-width="3.2" stroke-linecap="round"/></g><g filter="url(#hf23)" fill="#6a0404" opacity=".45"><ellipse cx="50" cy="76" rx="13" ry="12"/></g></svg>';
+  function hands23(n = 3) {
+    css23();
+    let d = pe("hands23");
+    d || ((d = document.createElement("div")), (d.id = "hands23"), document.body.appendChild(d));
+    d.innerHTML = "";
+    for (let k = 0; k < n; k++) {
+      d.insertAdjacentHTML("beforeend", HAND23);
+      const s = d.lastChild;
+      s.style.left = 6 + Math.random() * 70 + "%";
+      s.style.top = 4 + Math.random() * 55 + "%";
+      s.style.transform = "rotate(" + (Math.random() * 70 - 35) + "deg)";
+      setTimeout(() => {
+        s.classList.add("on");
+        try {
+          q.effect("door", Math.random() - 0.5, 0.75);
+          q.tone(70, 0.35, 0.3, "sine", "fx", 0, 0, 40);
+        } catch {}
+        setTimeout(() => s.classList.remove("on"), 60);
+      }, k * 260);
+    }
+    setTimeout(() => (d.innerHTML = ""), 5200);
+  }
+  /* ---------- phone calls from Nora ---------- */
+  function call23(L, done, bad) {
+    css23();
+    let c = pe("call23");
+    c || ((c = document.createElement("div")), (c.id = "call23"), document.body.appendChild(c));
+    c.className = "";
+    c.innerHTML = '<div class="ic">\u260E</div><div>NORA<small>WARD 319   \xB7   ' + Oe("INCOMING", "CALL AA RAHI HAI") + "</small></div>";
+    requestAnimationFrame(() => c.classList.add("on", "ring"));
+    const my = be;
+    let r = 0;
+    const ring = setInterval(() => {
+      if (be !== my || r++ > 4) return clearInterval(ring);
+      try {
+        q.tone(1320, 0.16, 0.05, "sine", "fx", 0, 0, 1320);
+        q.tone(1660, 0.16, 0.05, "sine", "fx", 0, 0.2, 1660);
+      } catch {}
+    }, 520);
+    setTimeout(() => {
+      clearInterval(ring);
+      if (be !== my) return c.classList.remove("on");
+      c.classList.remove("ring");
+      c.querySelector("small").textContent = "WARD 319   \xB7   00:0" + 1;
+      const t0 = Date.now(),
+        tim = setInterval(() => {
+          const s = Math.floor((Date.now() - t0) / 1e3);
+          be === my && c.querySelector("small") ? (c.querySelector("small").textContent = "WARD 319   \xB7   00:" + (s < 10 ? "0" : "") + s) : clearInterval(tim);
+        }, 500);
+      lines23(L, () => {
+        clearInterval(tim);
+        bad && c.classList.add("bad");
+        c.querySelector("small").textContent = Oe("CALL ENDED", "CALL KHATAM");
+        try {
+          q.tone(480, 0.5, 0.05, "sine", "fx", 0, 0, 480);
+        } catch {}
+        setTimeout(() => c.classList.remove("on"), 1400);
+        done && done();
+      });
+    }, 2500);
+  }
+  const CALL23 = {
+    0: [
+      ["Adam? It's me. They moved me to a room with no windows. Are you at work already?", "Adam? Main hoon. Mujhe aik baghair khirki wale kamre mein shift kar diya. Kya tum kaam par ho?"],
+      ["Remember when we were kids? Two knocks meant: I'm still awake. I'm still awake, bhai.", "Yaad hai bachpan mein? Do dastak ka matlab tha: main abhi jaag rahi hoon. Main jaag rahi hoon, bhai."],
+      ["...she won't be, for long...", "...zyada der nahi jaagegi...", "demon"],
+    ],
+    18: null,
+    3: [
+      ["Adam, somebody left a contract on my bed. It has your signature on it.", "Adam, kisi ne mere bistar par aik contract rakh diya. Us par tumhare dastakhat hain."],
+      ["And there is an empty line under it. With my name.", "Aur uske neeche aik khaali line hai. Mere naam ke saath."],
+      ["I didn't sign. I promise I didn't sign.", "Maine sign nahi kiya. Qasam se nahi kiya."],
+      ["Everyone signs.", "Sab sign karte hain.", "demon"],
+    ],
+    1: [
+      ["The clocks in my ward stopped at three seventeen. The nurses are not moving. Adam, they are just standing there.", "Mere ward ki ghariyan teen bajke satrah par ruk gayi hain. Nurses hil nahi rahi. Bas khari hain."],
+      ["One of them is looking at me. She has been smiling for an hour.", "Un mein se aik mujhe dekh rahi hai. Aik ghante se muskura rahi hai."],
+      ["If anyone knocks three times, don't answer. Promise me.", "Agar koi teen dafa dastak de, jawab mat dena. Wada karo."],
+    ],
+    8: [
+      ["There is a train under my bed, Adam. Every night it comes a little closer.", "Mere bistar ke neeche train hai, Adam. Har raat thora aur qareeb aati hai."],
+      ["Why is your voice in the corridor? You're not here. You're not here... are you?", "Corridor mein tumhari awaaz kyun aa rahi hai? Tum yahan nahi ho. Ho kya?"],
+      ["Nora. Open the door. It's me.", "Nora. Darwaza kholo. Main hoon.", "adam"],
+    ],
+    12: [
+      ["I can hear you breathing through the wall.", "Mujhe deewar ke peechay se tumhari saans sunai de rahi hai."],
+      ["That isn't you, is it.", "Woh tum nahi ho na."],
+    ],
+    13: [
+      ["Something keeps winding me back. I wake up at three seventeen. Same second. Same nurse. Same smile.", "Koi mujhe baar baar peechay ghuma raha hai. Main teen bajke satrah par uthti hoon. Wohi second. Wohi nurse. Wohi muskurahat."],
+      ["Please stop it, Adam. Please make it stop.", "Isay roko, Adam. Please isay rok do."],
+    ],
+  };
+  /* ---------- the director: something happens, often ---------- */
+  const DIR23 = [0, 1, 3, 8, 12, 13];
+  function init23(e) {
+    css23();
+    lv23 = performance.now();
+    pe("hands23") && (pe("hands23").innerHTML = "");
+    pe("call23") && pe("call23").classList.remove("on");
+    be.d23 = { t: 18 + Math.random() * 8, last: -1, steps: 0, stepT: 0, tail: 0, ev: null, behind: 0, call: 0, n: 0 };
+    be.c23 = null;
+    const want = DIR23.includes(T.n) || inLoop23();
+    if (want && T.n !== 5)
+      try {
+        if (Lc.churail) {
+          const c = qv("churail", 0, -40);
+          c.disabled = !0;
+          be.c23 = c;
+        }
+      } catch {}
+    inLoop23() && loopInit23(e);
+  }
+  function onTask23(id) {
+    const D = be.d23;
+    if (!D || inLoop23()) return;
+    D.n++;
+    if (D.n === 1 && !D.call && CALL23[T.n]) {
+      D.call = 1;
+      let tries = 0;
+      const go = () => {
+        if (be.d23 !== D) return;
+        if (T.mode !== "play" || (be.h && be.h.state === "pursuit")) return ++tries < 20 && setTimeout(go, 1500);
+        call23(CALL23[T.n], () => ((D.t = Math.min(D.t, 9)), Qs(pan23(T.player.x + 3, T.player.z), 0.7, 3)), !0);
+      };
+      setTimeout(go, 2600);
+      D.t = Math.max(D.t, 22);
+    }
+    if (D.n === 2 && !D.behind) D.t = Math.min(D.t, 6), (D.force = "behind");
+  }
+  function stepsTick23(D, dt) {
+    if (D.steps <= 0) return;
+    D.steps -= dt;
+    if (T.moving && !T.hidden) {
+      D.tail = 0.42;
+      D.stepT -= dt;
+      if (D.stepT <= 0) {
+        D.stepT = 0.56 + Math.random() * 0.05;
+        try {
+          q.effect("step", (Math.random() - 0.5) * 0.25, 0.46);
+        } catch {}
+      }
+    } else if (D.tail > 0 && (D.tail -= dt) <= 0) {
+      try {
+        q.effect("step", 0, 0.5);
+      } catch {}
+      D.stepT = 0.2;
+    }
+    D.steps <= 0 && sched18(0.6, () => voice23("Don't stop.", "Ruko mat.", "whisper", 1.6));
+  }
+  function fig23(o, face = !0) {
+    const c = be.c23;
+    if (!c) return null;
+    Object.assign(c, { x: o.x, z: o.z, y: 0.03, disabled: !1, roll: 0, dive: 0, speed: 0, scale: 1 });
+    c.deg = face ? bn(c, T.player) : bn(c, T.player) + 180;
+    return c;
+  }
+  function hide23() {
+    be.c23 && (be.c23.disabled = !0);
+  }
+  const EV23 = {
+    steps() {
+      be.d23.steps = 13;
+      be.d23.stepT = 0.9;
+      return !0;
+    },
+    whisper() {
+      const W = [
+        ["Don't turn around.", "Peechay mat mudna."],
+        ["She knows your name, Adam.", "Woh tumhara naam jaanti hai, Adam."],
+        ["Adam... come home.", "Adam... ghar aa jao."],
+        ["Two knocks, Adam. Always two.", "Do dastak, Adam. Hamesha do."],
+        ["You signed.", "Tumne sign kiya tha."],
+        ["I'm under the floor.", "Main farsh ke neeche hoon."],
+      ];
+      const w = W[Math.floor(Math.random() * W.length)];
+      q.effect("breath", Math.random() < 0.5 ? -0.8 : 0.8, 0.7);
+      sched18(0.5, () => voice23(w[0], w[1], "whisper", 2));
+      return !0;
+    },
+    hands() {
+      vig23(0.5);
+      hands23(2 + Math.floor(Math.random() * 3));
+      return !0;
+    },
+    black() {
+      if (!be.c23) return !1;
+      const D = be.d23,
+        p = T.player;
+      let age = 0,
+        shown = 0;
+      dark19(0.97, 0.06);
+      q.tone(48, 2.2, 0.2, "sine", "fx", 0, 0, 30);
+      sched18(0.7, () => q.effect("breath", (Math.random() - 0.5) * 1.2, 0.85));
+      sched18(1.3, () => q.effect("step", 0, 0.6));
+      D.ev = (dt) => {
+        age += dt;
+        if (age > 2.3 && !shown) {
+          const o = spot18(2.6, 3.4, 14, !1);
+          o && fig23(o);
+          dark19(0, 0.04);
+          shown = 1;
+          o && (q.tone(1900, 0.5, 0.09, "sawtooth", "fx", 0, 0, 1100), vig23(0.45));
+        }
+        if (shown && age > 3.25) {
+          hide23();
+          dark19(0.95, 0.02);
+          setTimeout(() => dark19(0, 0.12), 140);
+          D.ev = null;
+        }
+      };
+      return !0;
+    },
+    runner() {
+      if (!be.c23) return !1;
+      const p = T.player,
+        o = spot18(6, 8.5, 10, !1);
+      if (!o) return !1;
+      const a = p.yaw * Ge,
+        rx = Math.cos(a),
+        rz = Math.sin(a),
+        s = Math.random() < 0.5 ? -1 : 1,
+        A = { x: o.x - rx * 3.6 * s, z: o.z - rz * 3.6 * s },
+        B = { x: o.x + rx * 3.6 * s, z: o.z + rz * 3.6 * s },
+        D = be.d23;
+      let age = 0;
+      const c = fig23(A);
+      c.deg = bn(A, B);
+      q.tone(260, 0.9, 0.14, "noise", "fx", -s * 0.6, 0, 120);
+      D.ev = (dt) => {
+        age += dt;
+        const k = Math.min(1, age / 0.75);
+        c.x = A.x + (B.x - A.x) * k;
+        c.z = A.z + (B.z - A.z) * k;
+        c.speed = 4;
+        c.phase = (c.phase || 0) + dt * 15;
+        if (k >= 1) (hide23(), (D.ev = null), sched18(0.4, () => q.effect("door", s * 0.7, 0.8)));
+      };
+      return !0;
+    },
+    behind() {
+      if (!be.c23) return !1;
+      const p = T.player,
+        o = spot18(1.25, 1.6, 18, !0);
+      if (!o) return !1;
+      const D = be.d23,
+        c = fig23(o);
+      D.behind = 1;
+      let age = 0,
+        hit = 0,
+        t0 = 0;
+      q.effect("breath", 0, 1);
+      sched18(0.6, () => voice23("Adam.", "Adam.", "whisper", 1.4));
+      D.ev = (dt) => {
+        age += dt;
+        if (!hit) {
+          c.deg = bn(c, p);
+          if (Bq(p, c) > 0.55 && age > 0.25) {
+            hit = 1;
+            t0 = age;
+            scare19();
+            vig23(0.9);
+          } else if (age > 4.5) {
+            hide23();
+            D.ev = null;
+            sched18(0.3, () => q.tone(900, 0.8, 0.04, "sine", "fx", 0, 0, 1800));
+          }
+          return;
+        }
+        const k = Math.min(1, (age - t0) / 0.12);
+        face19(c, p, k);
+        shake19(age - t0);
+        if (age - t0 > 0.75) (hide23(), (D.ev = null), (T.panic = 1), Qs(0, 0.6, 2));
+      };
+      return !0;
+    },
+  };
+  function tick23(dt) {
+    const D = be.d23;
+    if (!D) return;
+    // graphics: resolution may only adapt in the first seconds of a level, never while you play
+    stepsTick23(D, dt);
+    if (D.ev) return D.ev(dt);
+    if (inLoop23()) return loopTick23(dt);
+    if (!DIR23.includes(T.n)) return;
+    const h = be.h,
+      busy = T.hidden || T.onBed || T.locked17 || T.grace > 0 || (h && h.state === "pursuit") || (be.il18 && be.il18.ph) || be.phase === "bow" || be.phase === "dash";
+    if (busy) return;
+    D.t -= dt;
+    if (D.t > 0) return;
+    D.t = 24 + Math.random() * 16;
+    const pool = D.force ? [D.force] : ["steps", "whisper", "hands", "black", "runner", "steps", "black"].filter((k, i, a) => k !== D.last);
+    D.force = null;
+    for (let k = 0; k < 4; k++) {
+      const name = pool[Math.floor(Math.random() * pool.length)];
+      try {
+        if (EV23[name]()) {
+          D.last = name;
+          return;
+        }
+      } catch {}
+    }
+  }
+  function pulse23(v) {
+    vig23(v * 2.2);
+  }
+  /* ---------- Chapter 04: Apartment 3B, three times ---------- */
+  const DOOR23 = { x: -1.39, z: 3.94 };
+  function loopTasks23(e) {
+    const s = S18.loop;
+    if (s === 1)
+      return [
+        ["phone23", "Answer Nora's phone", "Nora ka phone uthao"],
+        ["door6", "Open the door only for two knocks", "Sirf do dastak par darwaza kholo"],
+      ];
+    if (s === 2)
+      return [
+        ["bill6", "Read the hospital bill", "Hospital ka bill parho", "Mercy Hospital", "PAID IN FULL. Paid by Unlimited Job. Collateral: Adam Mercer, permanent."],
+        ["offer6", "Check the laptop", "Laptop dekho", "LinkedIn", "Nora Mercer has started a new position at Unlimited Job. Say congratulations."],
+        ["door6", "Get to the door while the lights are on", "Roshni mein darwaze tak pohncho"],
+      ];
+    return [["door6", "Walk to the door. Do not look at her.", "Darwaze tak jao. Usay mat dekho."]];
+  }
+  function loopInit23(e) {
+    const s = S18.loop,
+      p = T.player;
+    const L = (be.L23 = { s, ph: "wait", t: 0, k: 0, knock: [], last: 0, lastAt: -99, look: 0, warned: 0, dead: 0, cyc: 0 });
+    dark19(0, 0);
+    if (!e.position) {
+      s === 2 && Object.assign(p, { x: 3.3, z: 1.1, yaw: -100, pitch: -6 });
+      if (s === 3) { const o = G3(-1.6, -2.4, 0.3); Object.assign(p, { x: o.x, z: o.z, yaw: 178, pitch: -8 }); }
+      T.view = { ...T.view, x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch };
+    }
+    T.night = s === 1 ? 0.74 : s === 2 ? 0.8 : 0.88;
+    T.red = s === 1 ? 0.06 : s === 2 ? 0.28 : 0.6;
+    e.position && (s === 1 ? ((L.ph = T.done.includes("phone23") ? "knock" : "ring"), (L.t = 2), (L.seq = [3, 2])) : s === 2 ? ((L.ph = "on"), (L.t = 5)) : (L.ph = "look"));
+    const c = be.c23;
+    if (c && s === 2) fig23({ x: -2.6, z: -3.1 });
+    if (c && s === 3) (fig23({ x: 0.75, z: 1.0 }), (c.deg = bn(c, DOOR23)));
+  }
+  function loopStart23() {
+    const s = S18.loop,
+      tick = Ap();
+    q.stop();
+    ma(
+      s === 1 ? 4.2 : 3.4,
+      (a) => {
+        const n = a * (s === 1 ? 4.2 : 3.4);
+        pe("fade").style.opacity = 1 - _e(n, 0.4, 2.2);
+        s === 1 && zr(n < 3.6 ? "APARTMENT 3B" : "", n < 3.6 ? Oe("The fire exit opened into my own home.", "Fire exit mere apne ghar mein khula.") : "");
+        s === 2 && zr(n < 3 ? "APARTMENT 3B" : "", n < 3 ? Oe("Again.", "Phir se.") : "");
+        s === 3 && zr(n < 3 ? "APARTMENT 3B" : "", n < 3 ? Oe("The third time.", "Teesri dafa.") : "");
+        tick(n, 0.3, () => q.tone(41, 4, 0.18, "triangle", "fx", 0, 0, 24));
+        tick(n, 1.2, () => s > 1 && Qs(pan23(DOOR23.x, DOOR23.z), 0.5, s));
+      },
+      () => {
+        pe("fade").style.opacity = 0;
+        zr("", "");
+        ni();
+        const L = be.L23;
+        if (!L) return;
+        if (s === 1) ((L.ph = "ring"), (L.t = 1.5));
+        if (s === 2) {
+          L.ph = "on";
+          L.t = 6.5;
+          sched18(1.2, () => voice23("She only moves in the dark.", "Woh sirf andhere mein chalti hai.", "whisper", 2.6));
+          sched18(4, () => Ts(Oe("When the lights die, she comes closer. Keep moving while you can see.", "Batti bujhte hi woh qareeb aati hai. Jab tak dikhe, chalte raho."), 4));
+        }
+        if (s === 3) {
+          L.ph = "look";
+          q.tone(36, 6, 0.2, "sine", "fx", 0, 0, 20);
+          sched18(1, () => voice23("Don't look at her.", "Usay mat dekhna.", "whisper", 2.2));
+          sched18(3.4, () => Ts(Oe("Do not look at her. Look at the floor and walk to the door.", "Usay mat dekho. Neeche dekh kar darwaze tak chalo."), 3.6));
+        }
+      },
+    );
+  }
+  function ring23(on) {
+    const L = be.L23;
+    if (!L) return;
+    L.ringing = on;
+  }
+  function loopAct23(e) {
+    const L = be.L23;
+    if (!L || L.dead) return !0;
+    const id = e.id;
+    if (L.s === 1 && id === "phone23") {
+      L.ringing = 0;
+      L.ph = "call";
+      Cn(e, !0);
+      call23(
+        [
+          ["Adam? Adam, is that you? Where are you? It's so dark in here.", "Adam? Tum ho? Kahan ho? Yahan bohat andhera hai."],
+          ["A man from your company came to my room. He had no face. He said you signed for both of us.", "Tumhari company ka aik aadmi mere kamre mein aaya. Uska chehra nahi tha. Kehta tha tumne hum dono ke liye sign kiya."],
+          ["Listen to me. Don't open the door for anyone.", "Meri baat suno. Kisi ke liye darwaza mat kholna."],
+          ["If it's really me, I'll knock twice. Like when we were kids.", "Agar sach mein main hui, to do dastak doongi. Bachpan ki tarah."],
+          ["Open... the... door...", "Darwaza... kholo...", "demon"],
+        ],
+        () => {
+          L.ph = "knock";
+          L.t = 3.5;
+          L.seq = [3, 3, 2];
+        },
+        !0,
+      );
+      return !0;
+    }
+    if (id === "door6") {
+      if (L.s === 1) {
+        const ok = L.last === 2 && T.time - L.lastAt < 7.5 && L.ph === "knock";
+        return ok ? (loopNext23(2), !0) : (loopKill23("door"), !0);
+      }
+      if (L.s === 2) return loopNext23(3), !0;
+      if (L.s === 3) return loopEnd23(), !0;
+    }
+    if (L.s === 2 && (id === "bill6" || id === "offer6")) {
+      Cn(e);
+      id === "offer6" && gp(xs, 2);
+      id === "bill6" && sched18(1.4, () => voice23("Collateral. That's you.", "Zamanat. Woh tum ho.", "whisper", 2));
+      L.cyc = Math.max(L.cyc, 1);
+      return !0;
+    }
+    return !1;
+  }
+  function loopNext23(s) {
+    const L = be.L23;
+    L.dead = 1;
+    q.effect("door");
+    s === 2 && voice23("Bhai?", "Bhai?", "nora", 1.4);
+    s === 3 && (q.tone(60, 2, 0.3, "sine", "fx", 0, 0, 30), Qs(0, 0.8, 3));
+    const v0 = { ...T.view };
+    ma(
+      s === 2 ? 1.6 : 1.1,
+      (a) => {
+        T.view = En(v0, Pi(DOOR23.x, 1.58, DOOR23.z - 0.8, 180, 2), _e(a, 0, 0.7));
+        pe("fade").style.opacity = _e(a, 0.45, 0.95);
+      },
+      () => {
+        setLoop23(s);
+        dark19(0, 0);
+        fa({ n: 17, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses });
+      },
+    );
+  }
+  function loopEnd23() {
+    const L = be.L23;
+    L.dead = 1;
+    hide23();
+    const p = T.player,
+      v0 = { ...T.view },
+      tick = Ap();
+    T.flash = !1;
+    q.stop();
+    ma(
+      7.5,
+      (a) => {
+        const n = a * 7.5;
+        T.view = En(v0, Pi(DOOR23.x, 1.58, DOOR23.z - 0.9, 180, 4), _e(n, 0, 1.2));
+        T.red = 0.6 * (1 - _e(n, 0.5, 2.5));
+        T.night = 0.86 - 0.5 * _e(n, 0.5, 2.5);
+        tick(n, 0.4, () => q.effect("door"));
+        tick(n, 1.2, () => Qs(0, 0.6, 2));
+        tick(n, 2.3, () => voice23("Two knocks, Adam. Always two. Now go. I'll hold the lift.", "Do dastak, Adam. Hamesha do. Ab jao. Main lift rok ke rakhti hoon.", "nora", 4.2));
+        zr(n > 2 && n < 6.4 ? "APARTMENT 3B" : "", n > 2 && n < 6.4 ? Oe("The door opened onto the crossing.", "Darwaza crossing par khula.") : "");
+        pe("fade").style.opacity = _e(n, 6.4, 7.3);
+      },
+      () => {
+        T.red = 0;
+        setLoop23(4);
+        fa({ n: 1, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses });
+      },
+    );
+  }
+  function loopKill23(kind) {
+    const L = be.L23,
+      c = be.c23,
+      p = T.player;
+    if (!L || L.dead) return;
+    L.dead = 1;
+    if (!c) return loopRetry23(kind);
+    T.flash = !1;
+    q.stop();
+    let hit = 0;
+    const D = 2.2;
+    kind === "door" && q.effect("door", pan23(DOOR23.x, DOOR23.z), 1);
+    ma(
+      D,
+      (a) => {
+        const n = a * D;
+        const Y = kind === "door" ? (Math.atan2(DOOR23.x - p.x, -(DOOR23.z - p.z)) / Ge) : p.yaw;
+        hit || ((hit = 1), scare19(), dark19(0, 0.05), vig23(1));
+        face19(c, { x: p.x, z: p.z, yaw: Y }, _e(n, 0, 0.13));
+        const s = (1 - _e(n, 0.1, 1.2)) * (T.opts.shake ? 1 : 0.3);
+        T.view = Pi(p.x, 1.57, p.z, Y + Math.sin(n * 63) * 2.2 * s, -2 + Math.cos(n * 51) * 1.8 * s);
+        T.red = 0.85;
+        T.panic = 1;
+        pe("fade").style.opacity = _e(n, D - 0.45, D - 0.1);
+      },
+      () => {
+        T.red = 0;
+        c.disabled = !0;
+        pe("fade").style.opacity = 0;
+        loopRetry23(kind);
+      },
+    );
+  }
+  function loopRetry23(kind) {
+    dark19(0, 0);
+    const go = () => fa({ n: 17, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: (T.losses || 0) + 1 });
+    const M = {
+      door: [Oe("That was not Nora", "Woh Nora nahi thi"), Oe("Nora knocks twice. Only twice. Wait for it, then open the door.", "Nora do dafa dastak deti hai. Sirf do. Intezar karo, phir darwaza kholo.")],
+      dark: [Oe("She reached you in the dark", "Andhere mein woh aap tak pohanch gayi"), Oe("Every time the lights die she moves closer. Keep away from her while you can see her.", "Har dafa batti bujhne par woh qareeb aati hai. Jab tak dikhe, us se door raho.")],
+      look: [Oe("You looked at her", "Aap ne usay dekh liya"), Oe("Do not look at her face. Look down, look at the walls, and walk past her to the door.", "Uska chehra mat dekho. Neeche ya deewar ki taraf dekh kar uske paas se darwaze tak jao.")],
+      touch: [Oe("You touched her", "Aap ne usay chhoo liya"), Oe("Walk around her. Not through her.", "Uske gird se jao. Us mein se nahi.")],
+    }[kind] || ["", ""];
+    bt(M[0], Ne(M[1]), [[Oe("Try again", "Dobara koshish karo"), go, "red"], ["Main menu", zi]], "04 / 09   \xB7   APARTMENT 3B", "", go);
+  }
+  function loopTick23(dt) {
+    const L = be.L23,
+      p = T.player,
+      c = be.c23;
+    if (!L || L.dead || T.mode !== "play") return;
+    L.t -= dt;
+    if (L.s === 1) {
+      if (L.ph === "ring") {
+        if (L.t <= 0) {
+          L.t = 1.6;
+          q.tone(1320, 0.2, 0.07, "sine", "fx", pan23(-1.25, 0.66), 0, 1320);
+          q.tone(1660, 0.2, 0.07, "sine", "fx", pan23(-1.25, 0.66), 0.25, 1660);
+          q.tone(1320, 0.2, 0.07, "sine", "fx", pan23(-1.25, 0.66), 0.5, 1320);
+        }
+      } else if (L.ph === "knock" && L.t <= 0) {
+        const n = L.seq && L.seq.length ? L.seq.shift() : Math.random() < 0.5 ? 2 : 3;
+        L.t = n === 2 ? 8.5 : 6 + Math.random() * 2.5;
+        L.last = n;
+        L.lastAt = T.time + n * 0.45;
+        Qs(pan23(DOOR23.x, DOOR23.z), n === 2 ? 0.55 : 0.95, n);
+        if (n === 3) {
+          L.k++;
+          const fakes = [
+            ["Adam, it's me! Open the door!", "Adam, main hoon! Darwaza kholo!"],
+            ["Bhai, please, it's cold out here.", "Bhai, please, bahar bohat thand hai."],
+            ["Why won't you let me in?", "Mujhe andar kyun nahi aane dete?"],
+          ];
+          const f = fakes[(L.k - 1) % fakes.length];
+          sched18(1.8, () => voice23(f[0], f[1], "fake", 2.4));
+          L.k === 2 && sched18(3.2, () => (hands23(2), vig23(0.4)));
+        } else sched18(1.4, () => voice23("...still awake?", "...jaag rahe ho?", "nora", 1.8));
+      }
+      return;
+    }
+    if (L.s === 2 && c) {
+      c.deg = bn(c, p);
+      if (L.ph === "on") {
+        if (L.t <= 0) ((L.ph = "warn"), (L.t = 0.9), q.tone(118, 0.9, 0.05, "sawtooth", "fx", 0, 0, 122));
+      } else if (L.ph === "warn") {
+        dark19(Math.random() < 0.5 ? 0.85 : 0, 0.03);
+        if (L.t <= 0) {
+          L.ph = "dark";
+          L.t = 1.7 + Math.random() * 0.6;
+          dark19(0.985, 0.05);
+          q.tone(50, 1.6, 0.16, "sine", "fx", 0, 0, 30);
+          // she moves while you cannot see
+          const d = et(c, p),
+            step = Math.min(d - 0.6, 1.75 + L.cyc * 0.12);
+          if (step > 0) {
+            const nx = c.x + ((p.x - c.x) / d) * step,
+              nz = c.z + ((p.z - c.z) / d) * step,
+              o = Ks(T, nx, nz, 0.2) ? { x: nx, z: nz } : G3(nx, nz, 0.2);
+            c.x = o.x;
+            c.z = o.z;
+          }
+          sched18(0.5, () => q.effect("step", pan23(c.x, c.z), 0.7));
+          et(c, p) < 2.6 && sched18(0.9, () => q.effect("breath", pan23(c.x, c.z), 0.9));
+        }
+      } else if (L.ph === "dark" && L.t <= 0) {
+        L.ph = "on";
+        L.cyc++;
+        L.t = Math.max(3, 5.2 - L.cyc * 0.18) + Math.random() * 1.2;
+        dark19(0, 0.06);
+        const d = et(c, p);
+        if (d < 1.25) return loopKill23("dark");
+        d < 2.8 && (q.tone(1900, 0.45, 0.08, "sawtooth", "fx", 0, 0, 1200), vig23(0.5));
+      }
+      return;
+    }
+    if (L.s === 3 && c) {
+      const d = et(c, p),
+        look = Bq(p, c),
+        seen = d < 8 && look > 0.93 && Math.abs(p.pitch) < 32 && Ss(T, p, c, 0.05, 1.2);
+      L.look = seen ? L.look + dt : Math.max(0, L.look - dt * 0.8);
+      seen && L.look > 0.2 && !L.warned && ((L.warned = 1), q.tone(70, 0.6, 0.35, "sine", "fx", 0, 0, 40), vig23(0.7), voice23("Don't look!", "Mat dekho!", "nora", 1.2));
+      !seen && L.look <= 0 && (L.warned = 0);
+      if (seen && L.look > 0.75) return loopKill23("look");
+      if (d < 0.7) return loopKill23("touch");
+      // she slowly turns towards you; you can hear it
+      const want = bn(c, p);
+      c.deg += Math.max(-dt * 12, Math.min(dt * 12, ((want - c.deg + 540) % 360) - 180));
+      if (L.t <= 0) {
+        L.t = 4 + Math.random() * 3;
+        const W = [
+          ["Adam... look at me. It's Nora.", "Adam... meri taraf dekho. Main Nora hoon."],
+          ["Why won't you look at me?", "Tum meri taraf kyun nahi dekhte?"],
+          ["I folded you a crane.", "Maine tumhare liye kaghaz ka parinda banaya."],
+        ];
+        const w = W[Math.floor(Math.random() * W.length)];
+        voice23(w[0], w[1], "fake", 2.3);
+        d < 2.5 && !L.hand && ((L.hand = 1), sched18(1.2, () => (hands23(1), q.effect("breath", 0, 1))));
+      }
+    }
+  }
+  /* ---------- epilogue sting after the ending ---------- */
+  function post23(done) {
+    css18();
+    const L = [
+      ["MERCY HOSPITAL   /   07:41", Oe("Nora is asleep.<br>Her phone lights up on the tray table.", "Nora so rahi hai.<br>Uska phone tray par jal uthta hai.")],
+      ["LINKEDIN   /   1 NEW MESSAGE", Oe("<b>Unlimited Job</b><br>Congratulations, Nora. A position has opened in your family.", "<b>Unlimited Job</b><br>Mubarak ho, Nora. Aap ke khandan mein aik jagah khaali hui hai.")],
+      ["", Oe("Two knocks.", "Do dastak.")],
+      ["", Oe("Then a third.", "Phir teesri.")],
+      ["UNLIMITED JOB", Oe("<b>Everyone has a purpose.</b>", "<b>Har kisi ka koi maqsad hai.</b>")],
+    ];
+    const el = document.createElement("div");
+    el.id = "pro18";
+    el.innerHTML = L.map((l) => '<div class="l"><div class="ov">' + l[0] + '</div><div class="t">' + l[1] + "</div></div>").join("") + '<div class="sk">' + Oe("CLICK TO SKIP", "SKIP KE LIYE CLICK") + "</div>";
+    document.body.appendChild(el);
+    const ls = [...el.querySelectorAll(".l")];
+    let k = 0,
+      gone = !1,
+      tm = null;
+    const fin = () => {
+      if (gone) return;
+      gone = !0;
+      clearTimeout(tm);
+      el.style.transition = "opacity 1s";
+      el.style.opacity = 0;
+      setTimeout(() => el.remove(), 1100);
+      done();
+    };
+    const step = () => {
+      if (gone) return;
+      ls.forEach((x) => x.classList.remove("on"));
+      const kk = k;
+      setTimeout(() => !gone && ls[kk] && ls[kk].classList.add("on"), 900);
+      try {
+        k === 1 && (q.tone(1320, 0.15, 0.06, "sine", "fx", 0, 0.9, 1320), q.tone(1760, 0.15, 0.06, "sine", "fx", 0, 1.1, 1760));
+        k === 2 && Qs(0, 0.55, 2);
+        k === 3 && (Qs(0, 1, 1), setTimeout(() => !gone && scare19(), 900));
+        k === 4 && q.tone(41, 5, 0.2, "triangle", "fx", 0, 0, 24);
+      } catch {}
+      k++;
+      tm = setTimeout(k >= ls.length ? fin : step, k >= ls.length ? 4600 : k === 3 ? 3200 : 4300);
+    };
+    el.onclick = fin;
+    step();
+  }
 
   (hp(), zi());
 })();
