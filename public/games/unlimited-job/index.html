@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V21 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V22 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -83811,7 +83811,7 @@ void main(){
       voice: 1,
       fx: 0.72,
       music: 0.48,
-      quality: ap ? 1 : 3,
+      quality: ap ? ((navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency || 8) <= 4 ? 0 : 1) : 3,
       brightness: 1,
       fov: 86,
       look: 1,
@@ -84641,13 +84641,13 @@ Thank you for remembering their names.`),
         : ai("sub", !1),
       ne.draw(T),
       (wn += 0.09 * (e * 1e3 - wn)),
-      ++v3 % 20 === 0 && T.opts.adaptive)
+      ++v3 % 40 === 0 && T.opts.adaptive)
     ) {
       let i = ss,
         s = T.opts.quality;
       (cp ?? (cp = s),
         wn > 24 ? ((ss = Math.max(0.55, ss - 0.1)), (adc19 = 12)) : wn < 14 && --adc19 < 0 && ((ss = Math.min(1, ss + 0.05)), (adc19 = 6)),
-        ss <= 0.55 && wn > 28 && s > 0 ? ((T.opts.quality = s - 1), (ss = 0.85), (dp = 0)) : (dp = 0),
+        (dp = 0),
         (i !== ss || s !== T.opts.quality) && kv());
     }
   }
