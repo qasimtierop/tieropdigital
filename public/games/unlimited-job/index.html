@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V19 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V20 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -84646,12 +84646,8 @@ Thank you for remembering their names.`),
       let i = ss,
         s = T.opts.quality;
       (cp ?? (cp = s),
-        wn > 21 ? (ss = Math.max(0.5, ss - 0.1)) : wn < 17 && (ss = Math.min(1, ss + 0.04)),
-        ss <= 0.5 && wn > 26 && s > 0
-          ? ((T.opts.quality = s - 1), (ss = 0.9), (dp = 0))
-          : ss >= 1 && wn < 13 && s < cp
-            ? ++dp > 14 && ((T.opts.quality = s + 1), (ss = 0.85), (dp = 0))
-            : (dp = 0),
+        wn > 24 ? ((ss = Math.max(0.55, ss - 0.1)), (adc19 = 12)) : wn < 14 && --adc19 < 0 && ((ss = Math.min(1, ss + 0.05)), (adc19 = 6)),
+        ss <= 0.55 && wn > 28 && s > 0 ? ((T.opts.quality = s - 1), (ss = 0.85), (dp = 0)) : (dp = 0),
         (i !== ss || s !== T.opts.quality) && kv());
     }
   }
@@ -87868,7 +87864,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       (T.grace = Math.max(T.grace, 1.45)));
   }
   function B3() {
-    const e = T.n === 17 ? 18 : Hv[li() + 1];
+    const e = T.n === 17 || T.n === 0 ? 18 : Hv[li() + 1];
     (q.effect("door"), fa({ n: e, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses }));
   }
   function wp(e = () => ni(!0)) {
@@ -88466,6 +88462,8 @@ The first worker built a city below ours to steal one day with her. The Master k
         (d) => {
           const u = _e(d, 0, 0.163);
           ((T.view = T3(c, Pi(t.x - Math.sin(n) * l, o, t.z + Math.cos(n) * l, a, -2), u)),
+            d > 0.02 && !t.sc19 && ((t.sc19 = 1), scare19()),
+            shake19(d * 1.934),
             (T.red = 0.79),
             (T.attack = 0.43 * u),
             (t.roll = Math.sin(d * 21) * 5 * u),
@@ -88688,7 +88686,7 @@ The first worker built a city below ours to steal one day with her. The Master k
             const n = s[a];
             ((n.relief7 = 0.057 * _e(r, 0.26 + a * 0.028, 0.7 + a * 0.017)), (n.tilt = ((a % 3) - 1) * 8), (n.tremble8 = 0.31));
           }
-          zr(r > 0.539 ? "CHAPTER 02   /   THE WEIGHT" : "", r > 0.539 ? "Ten pairs of hands" : "");
+          zr(r > 0.539 ? "B9   /   APARTMENT 3B" : "", r > 0.539 ? "Ten pairs of hands" : "");
         },
         () => {
           ((T.onBed = !1), pe("hud").classList.remove("inBed7"), (T.wait7 = 0), Object.assign(T.player, i), (T.view = { ...i }), Cn(e, !0));
@@ -89216,6 +89214,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       [3.84, 2.9, 0.6, "Nora's plant", "I promised I'd keep it alive. It is the only promise I kept this month.", "Nora ka paudha", "Wada kiya tha ke isay zinda rakhunga. Is mahine ka yehi aik wada poora hua."],
     ],
     0: [
+      [-5.12, 0.9, 1.53, "The man in the mirror", "", "Aaine wala aadmi", "", "reflect"],
       [3.2, -4.6, 1.4, "Calendar", "Every page shows the same date. Today. Someone circled it a hundred times.", "Calendar", "Har safhay par aik hi tareekh. Aaj. Kisi ne isay sau dafa ghera hai."],
       [-4.6, -3.6, 1.2, "Photos", "Our family photos. My face is scratched out of every one. Not Nora's. Only mine.", "Tasveerein", "Hamari ghar ki tasveerein. Har aik mein se mera chehra khurcha hua hai. Nora ka nahi. Sirf mera."],
     ],
@@ -89253,7 +89252,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       "#story18 .ov{font:600 12px/1.4 Mono,monospace;letter-spacing:.32em;color:#ff7a5c;margin-bottom:14px}" +
       "#story18 h2{font:400 clamp(34px,6vh,64px)/1 Display,Impact,sans-serif;letter-spacing:.04em;margin:0 0 16px;color:#fff3e4}" +
       "#story18 p{font:400 clamp(15px,2.3vh,21px)/1.55 Georgia,serif;margin:0 auto 14px;max-width:640px}" +
-      "body.free18 #marker{display:none!important}#story18 .rule{display:inline-block;margin-top:6px;padding:8px 16px;border:1px solid #c8362a;background:#2a0705cc;font:600 13px/1.4 Mono,monospace;letter-spacing:.08em;color:#ffd7c9}" +
+      "body.free18 #marker,body.free18 #brief{display:none!important}#story18 .rule{display:inline-block;margin-top:6px;padding:8px 16px;border:1px solid #c8362a;background:#2a0705cc;font:600 13px/1.4 Mono,monospace;letter-spacing:.08em;color:#ffd7c9}" +
       "#pro18{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}" +
       "#pro18 .l{position:absolute;max-width:min(820px,84vw);text-align:center;opacity:0;transition:opacity 1.1s ease;color:#eadccb}" +
       "#pro18 .l.on{opacity:1}#pro18 .ov{font:600 12px/1.4 Mono,monospace;letter-spacing:.34em;color:#ff6a4d;margin-bottom:18px}" +
@@ -89322,13 +89321,16 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     const p = T.player;
     let best = null, bd = 9;
     for (const a of L) {
-      const o = { x: a[0], z: a[1], y: a[2], ex18: !0, id: "ex18", label: Oe(a[3], a[5]), title: Oe(a[3], a[5]), text: Oe(a[4], a[6]) };
+      if (a[7] && T.done.includes(a[7])) continue;
+      if (T.onBed) continue;
+      const o = { x: a[0], z: a[1], y: a[2], ex18: !0, id: "ex18", label: Oe(a[3], a[5]), title: Oe(a[3], a[5]), text: Oe(a[4], a[6]), act: a[7] };
       const d = et(p, o);
       d < 2.1 && d < bd && ok(o) && ((best = o), (bd = d));
     }
     return best;
   }
   function exam18(e) {
+    if (e.act === "reflect") return jq({ id: "reflect", title: Oe("A second too late", "Aik second der se"), text: "", sound: "glass" });
     q.effect("ui");
     T.seen18 || (T.seen18 = {});
     T.seen18[T.n + e.label] = 1;
@@ -89548,8 +89550,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     css18();
     be.il18 = { t: 16 + Math.random() * 10, q: [], add: 0, look: 0, ph: 0 };
     be.d18 = { portals: [], floats: [], motes: [], cool: 0, hum: 0, listen: 0 };
-    document.body.classList.toggle("free18", n === 17 && !!S18.wake);
-    e.position || S18.arrive || (n === 17 && S18.wake) || card18(n);
+    document.body.classList.toggle("free18", n === 0);
+    e.position || S18.arrive || S18.wake || n === 0 || card18(n);
     if (!DOWN18.includes(n)) return;
     const D = be.d18,
       out = n === 1 || n === 5,
@@ -89828,7 +89830,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         ["lift", "Walk into the lift", "Lift ke andar jao"],
         ["stop", "Press B9", "B9 dabao"],
       ];
-    if (e === 18) return [Aq[18][0], ["stop", "Press the lift button", "Lift ka button dabao", Aq[18][1][3], Aq[18][1][4]]];
+    if (e === 0) return [Aq[0][0], ["exit", "Find the way out", "Bahar ka rasta dhoondo"]];
     if (e === 5)
       return [["exit", S18.rule5 ? "Walk only in the light. Reach the lift." : "Reach the lift at the end of the street", S18.rule5 ? "Sirf roshni mein chalo. Lift tak pohncho." : "Sarak ke aakhir wali lift tak jao"]];
     if (e === 3)
@@ -90023,6 +90025,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     q.stop();
     q.tone(52, 6, 0.14, "sine", "fx", 0, 0, 20);
     let hit = 0;
+    c && Object.assign(c, { disabled: !1, x: p.x, z: p.z - 5, y: -2.6, roll: 0 });
     ma(
       6.4,
       (a) => {
@@ -90030,8 +90033,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         let yaw = n < 1.3 ? 0 : n < 2.3 ? -58 * _e(n, 1.3, 2.3) : n < 3.6 ? -58 + 108 * _e(n, 2.3, 3.6) : 50 - 50 * _e(n, 3.6, 4.2);
         const v = Pi(p.x, 1.57 + 0.01 * Math.sin(n * 2), p.z, yaw, -2);
         if (n >= 4.2 && c) {
-          hit || ((hit = 1), Uv(q, 2, 1.12), q.tone(110, 1.2, 0.5, "triangle", "fx", 0, 0, 30), q.effect("thunder", 0, 0.8));
-          face19(c, { x: p.x, z: p.z, yaw: 0 }, _e(n, 4.2, 4.34));
+          face19(c, { x: p.x, z: p.z, yaw: 0 }, _e(n, 4.2, 4.3));
+          n > 4.24 && !hit && ((hit = 1), scare19());
           const s = (1 - _e(n, 4.3, 5.6)) * (T.opts.shake ? 1 : 0.3);
           v.yaw += Math.sin(n * 63) * 2.2 * s;
           v.pitch += Math.cos(n * 51) * 1.8 * s - 2;
@@ -90050,7 +90053,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         c && (c.disabled = !0);
         S18.arrive = 0;
         S18.wake = 1;
-        fa({ n: 17, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses });
+        fa({ n: 0, seed: T.seed, records: T.records, bag: T.bag, nightmare: T.nightmare, losses: T.losses });
       },
     );
   }
@@ -90067,6 +90070,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
   }
   function street19init() {
     dark19(0, 0);
+    const c = be.h?.actor;
+    c && (Object.assign(c, { disabled: !1, x: T.player.x, z: T.player.z - 6, y: -2.6 }), setTimeout(() => be.h?.actor === c && be.s19 && be.s19.ph === "light" && c.y < 0 && (c.disabled = !0), 900));
     be.s19 = { ph: "light", t: 3.2, age: 0, warned: 0, drop: 0, count: 0, flick: 0 };
     be.h && be.h.actor && (be.h.actor.disabled = !0);
     S18.rule5 && setTimeout(() => Ts(Oe("When the lights die, do not move.", "Batti bujhe to bilkul mat hilo."), 3.2), 1500);
@@ -90126,7 +90131,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
           n > 0.62 && !hit && !c.lp && ((c.lp = 1), q.effect("breath", side * 0.6, 1), q.tone(300, 0.4, 0.1, "noise", "fx", side * 0.5, 0, 120));
           T.red = 0.3 * f;
         } else {
-          hit || ((hit = 1), Uv(q, 2, 1.1), q.tone(120, 1.1, 0.5, "triangle", "fx", 0, 0, 30), q.effect("thunder", 0, 0.9), dark19(0, 0.05));
+          hit || ((hit = 1), scare19(), dark19(0, 0.05));
           const yaw = drop ? Math.atan2(c.x - p.x, -(c.z - p.z)) / Ge : p.yaw;
           face19(c, { x: p.x, z: p.z, yaw }, drop ? 1 : _e(n, 0, 0.14));
           const s = (1 - _e(n, T0 + 0.1, T0 + 1.3)) * (T.opts.shake ? 1 : 0.3),
@@ -90227,6 +90232,41 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     q.effect("door", 0, 1);
     Ts(Oe("She saw you get in.", "Usne aap ko andar jaate dekh liya tha."), 1.6);
     return Yv(i);
+  }
+
+  /* ---------- harder jump scares ---------- */
+  let adc19 = 0;
+  function scare19() {
+    try {
+      Uv(q, 2, 1.12);
+      q.tone(38, 1.4, 0.75, "sine", "fx", 0, 0, 18);
+      q.tone(1650, 0.45, 0.14, "sawtooth", "fx", -0.3, 0, 900);
+      q.tone(2300, 0.38, 0.12, "sawtooth", "fx", 0.3, 0.02, 1400);
+      q.tone(4000, 0.3, 0.2, "noise", "fx", 0, 0, 2000);
+      q.effect("thunder", 0, 1);
+    } catch {}
+    T.attack = 1;
+    T.panic = 1;
+    setTimeout(() => (T.attack = 0), 700);
+    let g = pe("glitch19");
+    if (!g) {
+      g = document.createElement("div");
+      g.id = "glitch19";
+      g.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:65;opacity:0;mix-blend-mode:hard-light";
+      document.body.appendChild(g);
+      const st = document.createElement("style");
+      st.textContent =
+        "#glitch19.on{animation:gl19 .62s steps(1) forwards}@keyframes gl19{0%{opacity:1;background:#fff}6%{opacity:1;background:#000}12%{opacity:.85;background:repeating-linear-gradient(0deg,rgba(255,0,0,.55) 0 3px,transparent 3px 7px),radial-gradient(ellipse at center,transparent 30%,#300 95%)}24%{opacity:.25;background:#a00}32%{opacity:.9;background:repeating-linear-gradient(0deg,rgba(0,0,0,.8) 0 2px,transparent 2px 5px)}44%{opacity:.4;background:radial-gradient(ellipse at center,transparent 25%,#200 90%)}60%{opacity:.7;background:repeating-linear-gradient(90deg,rgba(255,30,30,.35) 0 4px,transparent 4px 11px)}100%{opacity:0}}";
+      document.head.appendChild(st);
+    }
+    g.classList.remove("on");
+    void g.offsetWidth;
+    g.classList.add("on");
+  }
+  function shake19(d) {
+    const k = Math.max(0, 1 - d / 0.45) * (T.opts.shake ? 1 : 0.3);
+    if (k <= 0) return;
+    T.view = { ...T.view, yaw: T.view.yaw + Math.sin(d * 140) * 3.2 * k, pitch: T.view.pitch + Math.cos(d * 117) * 2.6 * k };
   }
 
   (hp(), zi());
