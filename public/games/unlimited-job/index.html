@@ -292,7 +292,7 @@ body:not(.mobile) #hud #tools{display:none}
   <div class="motto">EVERYONE HAS A PURPOSE</div>
  </section>
  <nav id="actions"></nav>
- <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V20 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
+ <footer><span id="place"><i></i> TOKYO <b>/</b> 03:16 AM</span><span id="serial">V21 &nbsp; / &nbsp; BELOW TOKYO<div class="bars"></div></span></footer>
 </main>
 <div id="hud" hidden>
  <div id="brief"></div><div id="reticle"></div><div id="marker"></div>
@@ -90268,6 +90268,74 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     if (k <= 0) return;
     T.view = { ...T.view, yaw: T.view.yaw + Math.sin(d * 140) * 3.2 * k, pitch: T.view.pitch + Math.cos(d * 117) * 2.6 * k };
   }
+  /* ---------- phone: fullscreen that can come back, and landscape only ---------- */
+  let want19 = ap;
+  const fsEl19 = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function land19() {
+    try {
+      const o = screen.orientation;
+      o && o.lock && o.lock("landscape").catch(() => {});
+    } catch {}
+  }
+  function fs19(on) {
+    const d = document,
+      el = d.documentElement,
+      cur = fsEl19();
+    if (on === !1 || (on === void 0 && cur)) {
+      try {
+        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      } catch {}
+      return;
+    }
+    if (cur) return land19();
+    const rq = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!rq) return on === void 0 && Ts(Oe("Use your browser's fullscreen button", "Browser ka fullscreen button use karein"), 2.4);
+    try {
+      const p = rq.call(el, { navigationUI: "hide" });
+      p && p.then ? p.then(land19).catch(() => {}) : land19();
+    } catch {}
+  }
+  setTimeout(() => {
+    const full = pe("full");
+    full &&
+      (full.onclick = () => {
+        q.start();
+        want19 = !fsEl19();
+        fs19();
+      });
+    const u = pe("utility");
+    if (u && !pe("full19")) {
+      const b = document.createElement("button");
+      b.id = "full19";
+      b.setAttribute("aria-label", "Fullscreen");
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14"/></svg>';
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        want19 = !fsEl19();
+        fs19();
+      });
+      u.prepend(b);
+    }
+    const r = document.createElement("div");
+    r.id = "rot19";
+    r.innerHTML = '<div style="font-size:54px;line-height:1">\u21BB</div><div style="font:600 15px/1.5 Mono,monospace;letter-spacing:.14em;margin-top:14px">ROTATE YOUR PHONE</div><div style="font:13px/1.5 sans-serif;opacity:.7;margin-top:6px">Phone ko tircha karein. Tap for fullscreen.</div>';
+    r.addEventListener("click", () => ((want19 = !0), fs19(!0)));
+    document.body.appendChild(r);
+    const st = document.createElement("style");
+    st.textContent =
+      "#rot19{display:none;position:fixed;inset:0;z-index:99;background:#070404;color:#f3e3d2;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}@media (orientation:portrait) and (pointer:coarse){#rot19{display:flex}}";
+    document.head.appendChild(st);
+    ap &&
+      document.addEventListener(
+        "pointerup",
+        () => {
+          want19 && T.inGame && !fsEl19() && fs19(!0);
+        },
+        !0,
+      );
+    const fc = () => !fsEl19() && T.inGame && ap && (want19 = want19);
+    document.addEventListener("fullscreenchange", fc);
+  }, 0);
 
   (hp(), zi());
 })();
