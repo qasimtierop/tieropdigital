@@ -89688,7 +89688,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         T.view.x += T.opts.shake ? 0.006 * Math.sin(n * 37) : 0;
         const f = Math.min(9, 1 + Math.floor(_e(n, 0.8, 7.2) * 8.99));
         zr("LIFT B   /   DESCENDING", "B" + f + "   \u25BE");
-        T.red = n > 4 && n < 5.2 ? 0.45 * (Math.sin(n * 40) > 0 ? 1 : 0) : 0.06;
+        T.red = n > 4 && n < 5.2 ? 0.06 + 0.3 * Math.sin(((n - 4) / 1.2) * Math.PI) : 0.06;
         for (const c of [1.6, 3.1, 4.4, 6.0]) tick(n, c, () => q.effect("door", Math.sin(c * 9) * 0.5, 0.35));
         tick(n, 4.3, () => say19("Your shift has started.", "Tumhari shift shuru ho chuki hai.", 2.6));
         tick(n, 7.6, () => q.tone(880, 0.5, 0.12, "sine", "fx", 0, 0, 870));
@@ -89868,7 +89868,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         q.tone(2400, 0.9, 0.02, "noise", "fx", 0, 0, 1200);
         s.count < 2 && Ts(Oe("The lights are failing...", "Battiyan bujh rahi hain..."), 1);
       }
-      if (s.warned) ((s.flick += dt), dark19(Math.sin(s.flick * 38) > 0.2 ? 0.55 : 0, 0.03));
+      if (s.warned && !s.fade) ((s.fade = 1), dark19(0.55, 0.9));
       if (s.t <= 0) {
         s.ph = "dark";
         s.t = (T.nightmare ? 3.2 : 2.5) + Math.random() * 1.4;
@@ -89892,6 +89892,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         s.ph = "light";
         s.t = 4.2 + Math.random() * 2.2 - (T.nightmare ? 1 : 0);
         s.warned = 0;
+        s.fade = 0;
         s.flick = 0;
         dark19(0, 0.12);
         q.effect("flash", 0, 0.6);
@@ -90316,8 +90317,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         }
         if (shown && age > 3.25) {
           hide23();
-          dark19(0.95, 0.02);
-          setTimeout(() => dark19(0, 0.12), 140);
+          dark19(0.9, 0.08);
+          setTimeout(() => dark19(0, 0.5), 220);
           D.ev = null;
         }
       };
@@ -90671,9 +90672,10 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       if (L.ph === "on") {
         if (L.t <= 0) ((L.ph = "warn"), (L.t = 0.9), q.tone(118, 0.9, 0.05, "sawtooth", "fx", 0, 0, 122));
       } else if (L.ph === "warn") {
-        dark19(Math.random() < 0.5 ? 0.85 : 0, 0.03);
+        L.fade || ((L.fade = 1), dark19(0.55, 0.85));
         if (L.t <= 0) {
           L.ph = "dark";
+          L.fade = 0;
           L.t = 1.7 + Math.random() * 0.6;
           dark19(0.985, 0.05);
           q.tone(50, 1.6, 0.16, "sine", "fx", 0, 0, 30);
