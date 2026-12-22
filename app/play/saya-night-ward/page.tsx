@@ -18,7 +18,7 @@ export default function PlaySayaNightWard() {
     </div>
     <iframe
       className="play-frame"
-      src="/games/saya-night-ward/index.html?v=2"
+      src="/games/saya-night-ward/index.html?v=3"
       title="SAYA: Night Ward"
       allow="fullscreen; autoplay; gamepad; pointer-lock; xr-spatial-tracking; accelerometer; gyroscope"
       allowFullScreen

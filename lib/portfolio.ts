@@ -99,11 +99,11 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "saya-night-ward", name: "SAYA: Night Ward", tagline: "No light. No shadow.",
     category: "Games", industry: "Horror gaming", location: "", year: "2026", status: "playable", accent: "#ff7a3c",
-    cover: { src: "/assets/game/saya-night-ward-cover-1600.webp", alt: "SAYA: Night Ward cover: a woman's dark figure in a hospital corridor with her shadow stretching towards you", frame: "game" },
+    cover: { src: "/assets/game/saya-night-ward-cover-v2-1600.webp", alt: "SAYA: Night Ward cover: a woman's dark figure in a hospital corridor with her shadow stretching towards you", frame: "game" },
     gallery: [
-      { src: "/assets/game/saya-night-ward-ceiling-1600.webp", alt: "SAYA: Night Ward gameplay: Saya hanging upside down from the corridor ceiling", frame: "game" },
-      { src: "/assets/game/saya-night-ward-corridor-1600.webp", alt: "SAYA: Night Ward gameplay: Saya standing in the torch light in a hospital corridor", frame: "game" },
-      { src: "/assets/game/saya-night-ward-mirror-1600.webp", alt: "SAYA: Night Ward gameplay: Saya behind you in the washroom mirror", frame: "game" },
+      { src: "/assets/game/saya-night-ward-ceiling-v2-1600.webp", alt: "SAYA: Night Ward gameplay: Saya hanging upside down from the corridor ceiling", frame: "game" },
+      { src: "/assets/game/saya-night-ward-corridor-v2-1600.webp", alt: "SAYA: Night Ward gameplay: Saya standing in the torch light in a hospital corridor", frame: "game" },
+      { src: "/assets/game/saya-night-ward-mirror-v2-1600.webp", alt: "SAYA: Night Ward gameplay: Saya behind you in the washroom mirror", frame: "game" },
     ],
     summary: "Our own hospital horror game for VR, phone and PC. Turn the torch on to see, turn it off to survive. Play it free in the browser.",
     challenge: "We wanted one horror game that runs in a VR headset, on a phone and on a PC, with nothing to install.",
