@@ -4,7 +4,7 @@ import "./play.css";
 
 export const metadata: Metadata = {
   title: "Play Unlimited Job",
-  description: "Play UNLIMITED JOB: The Last Application, a story game by Tierop Digital, free in your browser. No download needed.",
+  description: "Play UNLIMITED JOB, a horror game by Tierop Digital, free in your browser. No download needed.",
   alternates: { canonical: "/play/unlimited-job" },
 };
 
@@ -18,8 +18,8 @@ export default function PlayUnlimitedJob() {
     </div>
     <iframe
       className="play-frame"
-      src="/games/unlimited-job/index.html?v=26"
-      title="UNLIMITED JOB: The Last Application"
+      src="/games/unlimited-job/index.html?v=27"
+      title="UNLIMITED JOB: Everyone has a purpose"
       allow="fullscreen; autoplay; gamepad; pointer-lock"
       allowFullScreen
     />
