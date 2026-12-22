@@ -40,14 +40,17 @@ export type PortfolioProject = {
   stack: string[];
   url?: string;
   urlLabel?: string;
+  /** On-site player, for games that also run on our own website. */
+  playUrl?: string;
 };
 
 /** Public VIVERSE link for UMT Life. Replace with the direct world link when it changes. */
 export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
 
-/** Public VIVERSE pages for our two browser games. */
+/** Public VIVERSE pages for our browser games. */
 export const UNLIMITED_JOB_URL = "https://www.viverse.com/ZpydXHc";
 export const TITAN_BREAK_URL = "https://www.viverse.com/jH6mQS3";
+export const SAYA_URL = "https://www.viverse.com/To46K7Z";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
@@ -92,6 +95,22 @@ const allProjects: PortfolioProject[] = [
     highlights: ["Explorable 3D recreation of the UMT campus", "Browser edition published on HTC VIVERSE", "Windows build with online multiplayer", "Built in public as a daily video series"],
     services: ["Game design", "3D environment", "Gameplay programming", "Web publishing"], stack: ["Godot", "GDScript", "VIVERSE", "Blender"],
     url: UMT_SIMULATOR_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "saya-night-ward", name: "SAYA: Night Ward", tagline: "No light. No shadow.",
+    category: "Games", industry: "Horror gaming", location: "", year: "2026", status: "playable", accent: "#ff7a3c",
+    cover: { src: "/assets/game/saya-night-ward-cover-1600.webp", alt: "SAYA: Night Ward cover: a woman's dark figure in a hospital corridor with her shadow stretching towards you", frame: "game" },
+    gallery: [
+      { src: "/assets/game/saya-night-ward-ceiling-1600.webp", alt: "SAYA: Night Ward gameplay: Saya hanging upside down from the corridor ceiling", frame: "game" },
+      { src: "/assets/game/saya-night-ward-corridor-1600.webp", alt: "SAYA: Night Ward gameplay: Saya standing in the torch light in a hospital corridor", frame: "game" },
+      { src: "/assets/game/saya-night-ward-mirror-1600.webp", alt: "SAYA: Night Ward gameplay: Saya behind you in the washroom mirror", frame: "game" },
+    ],
+    summary: "Our own hospital horror game for VR, phone and PC. Turn the torch on to see, turn it off to survive. Play it free in the browser.",
+    challenge: "We wanted one horror game that runs in a VR headset, on a phone and on a PC, with nothing to install.",
+    approach: "We built one 3D hospital with real lighting and a ghost who only sees you in the light. Then we gave each device its own controls and kept the whole game under 5 MB.",
+    highlights: ["One game for VR, phone and PC", "A ghost that hunts your light and your noise", "Lockers to hide in and fuses to find", "Story mode and Nightmare mode"],
+    services: ["Game design", "3D characters", "VR development", "Sound and voice"], stack: ["Three.js", "WebXR", "Web Audio", "VIVERSE"],
+    url: SAYA_URL, urlLabel: "Play on VIVERSE", playUrl: "/play/saya-night-ward",
   },
   {
     slug: "unlimited-job", name: "Unlimited Job", tagline: "Everyone has a purpose.",

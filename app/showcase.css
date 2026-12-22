@@ -121,6 +121,7 @@
 .pf-case-hero h1 { font-size: clamp(56px, 9vw, 150px); line-height: .92; margin-top: 22px; max-width: 1200px; text-shadow: 0 10px 40px #0009; }
 .pf-case-hero-copy > p { margin-top: 22px; max-width: 620px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.5; color: #dbe6e9; }
 .pf-case-meta { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+.pf-case-actions { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
 .pf-case-meta dl { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); gap: 18px clamp(26px, 4vw, 70px); margin: 0; }
 .pf-case-meta dt { color: var(--pf-accent); font-size: 9px; }
 .pf-case-meta dd { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #d4e0e3; max-width: 260px; }
