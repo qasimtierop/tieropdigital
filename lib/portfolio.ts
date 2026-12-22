@@ -45,6 +45,10 @@ export type PortfolioProject = {
 /** Public VIVERSE link for UMT Life. Replace with the direct world link when it changes. */
 export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
 
+/** Public VIVERSE pages for our two browser games. */
+export const UNLIMITED_JOB_URL = "https://www.viverse.com/ZpydXHc";
+export const TITAN_BREAK_URL = "https://www.viverse.com/jH6mQS3";
+
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
 const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt, frame: "game" });
@@ -98,12 +102,27 @@ const allProjects: PortfolioProject[] = [
       { src: "/assets/game/unlimited-job-eli-1600.webp", alt: "Unlimited Job opening scene: Eli grinning into the camera while a man holds up the lamp behind him", frame: "game" },
       { src: "/assets/game/unlimited-job-table-1600.webp", alt: "Unlimited Job gameplay: fellow applicants around the table under the company logo", frame: "game" },
     ],
-    summary: "Our own 3D story game with voiced characters, chapters and puzzles. Play it free in the browser right here on our site.",
+    summary: "Our own 3D story game with voiced characters, chapters and puzzles. Play it free in the browser on VIVERSE.",
     challenge: "We wanted a game that tells a tense story in a single sitting and runs on any laptop or phone with no install.",
     approach: "We built the game in PlayCanvas with real 3D characters, voiced dialogue and its own sound and music, then packed it to load fast straight in the browser.",
     highlights: ["Plays free in the browser, no download", "Voiced characters and subtitles", "Chapters, save and continue", "Keyboard, mouse and touch controls"],
     services: ["Game design", "3D characters", "Gameplay programming", "Sound and voice"], stack: ["PlayCanvas", "WebGL", "Web Audio"],
-    url: "/play/unlimited-job", urlLabel: "Play now",
+    url: UNLIMITED_JOB_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "titan-break", name: "Titan Break", tagline: "Lead your squad, break the timber and free the titans.",
+    category: "Games", industry: "Arcade gaming", location: "", year: "2026", status: "playable", accent: "#ffb020",
+    cover: { src: "/assets/game/titan-break-title-1600.webp", alt: "Titan Break title screen: a squad firing at the timber prison that holds the Magma Titan", frame: "game" },
+    gallery: [
+      { src: "/assets/game/titan-break-magma-1600.webp", alt: "Titan Break gameplay: a minigun soldier shooting the Magma Titan's timber prison", frame: "game" },
+      { src: "/assets/game/titan-break-horde-1600.webp", alt: "Titan Break gameplay: a zombie horde closing in on the squad", frame: "game" },
+    ],
+    summary: "Our own arcade squad shooter. Grow your squad, hold off the zombie hordes and free giant titans. Play it free in the browser on VIVERSE.",
+    challenge: "We wanted a quick action game that anyone can pick up with one finger, on a phone or a PC.",
+    approach: "We built a 3D shooter with simple drag controls, number gates that grow or cut your squad, and titans that are hard to free. Then we published it on VIVERSE.",
+    highlights: ["Eight different titans to free", "Ten stages, each ending in a boss", "Simple one finger drag controls", "Free in the browser on phone and PC"],
+    services: ["Game design", "3D characters", "Gameplay programming", "Web publishing"], stack: ["WebGL", "JavaScript", "VIVERSE"],
+    url: TITAN_BREAK_URL, urlLabel: "Play on VIVERSE",
   },
   {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
