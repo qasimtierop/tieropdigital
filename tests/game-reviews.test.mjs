@@ -14,6 +14,8 @@ test('Game reviews survive a restart, ignore repeats and can be deleted', () => 
   try {
     assert.equal(database.add(review('1'), 1000), 'saved');
     assert.equal(database.add(review('1'), 1000), 'duplicate');
+    assert.equal(database.wroteBy('1', 'a'), true);
+    assert.equal(database.wroteBy('1', 'b'), false);
     database.setEmailResult('1', 'needs activation');
     assert.equal(database.get('1').emailNote, 'needs activation');
     database.setEmailResult('1', '');

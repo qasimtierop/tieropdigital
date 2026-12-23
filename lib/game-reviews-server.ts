@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { EMAIL, SITE_URL } from "./content";
+import { EMAIL } from "./content";
 import { GameReviewsDatabase } from "./game-reviews-database";
 import { configuration } from "./inquiry-server";
 import { equalTokens, sha256 } from "./security";
@@ -19,28 +19,16 @@ export function gameReviews() {
   return database;
 }
 
-/** Emails a review through Resend when it is set up, otherwise FormSubmit. Returns "" when sent, or why it was not. */
-async function sendReview(review: { id: string; game: string; rating: number; message: string; name: string }) {
-  const subject = `${review.rating}/5 stars for ${review.game}: new game review`;
+/** Emails a review from the server when Resend is set up. Returns null when it is not, so the browser sends it instead. */
+export async function emailFromServer(review: { id: string; game: string; rating: number; message: string; name: string }) {
   const { resendKey, sender } = configuration();
-  if (resendKey && sender) {
+  if (!resendKey || !sender) return null;
+  try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `game-review/${review.id}` },
-      body: JSON.stringify({ from: `"TIEROP DIGITAL website" <${sender}>`, to: [EMAIL], subject, text: [`Game: ${review.game}`, `Rating: ${review.rating} out of 5`, `Name: ${review.name || "Not given"}`, "", review.message].join("\n") }),
+      body: JSON.stringify({ from: `"TIEROP DIGITAL website" <${sender}>`, to: [EMAIL], subject: `${review.rating}/5 stars for ${review.game}: new game review`, text: [`Game: ${review.game}`, `Rating: ${review.rating} out of 5`, `Name: ${review.name || "Not given"}`, "", review.message].join("\n") }),
       signal: AbortSignal.timeout(12000),
     });
-    return response.ok ? "" : `Resend answered ${response.status}`;
-  }
-  const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_URL, Referer: `${SITE_URL}/` },
-    body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", Game: review.game, Rating: `${review.rating} out of 5`, Player: review.name || "Not given", Review: review.message }),
-    signal: AbortSignal.timeout(12000),
-  });
-  const reply = await response.json().catch(() => ({})) as { success?: unknown; message?: unknown };
-  return response.ok && String(reply.success) === "true" ? "" : String(reply.message || `FormSubmit answered ${response.status}`);
-}
-export async function emailReview(review: Parameters<typeof sendReview>[0]) {
-  const note = await sendReview(review).catch(error => `The email service could not be reached (${error instanceof Error ? error.name : "error"}).`);
-  gameReviews().setEmailResult(review.id, note);
-  return note;
+    return response.ok ? "" : `Resend answered ${response.status}.`;
+  } catch { return "Resend could not be reached."; }
 }

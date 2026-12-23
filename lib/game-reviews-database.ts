@@ -44,6 +44,8 @@ export class GameReviewsDatabase {
 
   /** An empty note means the email went out; otherwise it says why it did not. */
   setEmailResult(id: string, note: string) { this.database.prepare("UPDATE game_reviews SET emailed = ?, email_note = ? WHERE id = ?").run(note ? 0 : 1, note.slice(0, 300), id); }
+  /** True when this visitor wrote the review. */
+  wroteBy(id: string, visitorHash: string) { return !!this.database.prepare("SELECT 1 FROM game_reviews WHERE id = ? AND visitor_hash = ?").get(id, visitorHash); }
   get(id: string) { return this.list(1, id)[0]; }
   remove(id: string) { return Number(this.database.prepare("DELETE FROM game_reviews WHERE id = ?").run(id).changes) > 0; }
 
