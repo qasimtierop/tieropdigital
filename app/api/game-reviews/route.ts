@@ -37,10 +37,20 @@ export async function POST(request: Request) {
     if (result === "limited") return fail("That is a lot of reviews at once. Please try again in an hour.", 429);
     // The review is already safe, so the player never waits for the email.
     if (result === "saved") after(async () => {
-      try { if (await emailReview(review)) gameReviews().markEmailed(review.id); } catch (error) { console.warn("Game review email failed.", error); }
+      try { await emailReview(review); } catch (error) { console.warn("Game review email failed.", error); }
     });
     return NextResponse.json({ saved: true }, { headers });
   } catch (error) { console.error("Game review was not saved.", error); return fail("Your review was not saved. Please try again in a moment.", 503); }
+}
+
+/** Owner only: send the email for a saved review again. */
+export async function PATCH(request: Request) {
+  if (!sameOrigin(request) || !await isOwner(request)) return fail("This private link is not valid.", 403);
+  try {
+    const review = gameReviews().get(new URL(request.url).searchParams.get("id") ?? "");
+    if (!review) return fail("That review no longer exists.", 404);
+    return NextResponse.json({ emailNote: await emailReview(review) }, { headers });
+  } catch { return fail("The email could not be sent.", 503); }
 }
 
 export async function DELETE(request: Request) {

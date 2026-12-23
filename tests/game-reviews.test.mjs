@@ -14,10 +14,12 @@ test('Game reviews survive a restart, ignore repeats and can be deleted', () => 
   try {
     assert.equal(database.add(review('1'), 1000), 'saved');
     assert.equal(database.add(review('1'), 1000), 'duplicate');
-    database.markEmailed('1');
+    database.setEmailResult('1', 'needs activation');
+    assert.equal(database.get('1').emailNote, 'needs activation');
+    database.setEmailResult('1', '');
     database.close();
     database = new GameReviewsDatabase(filename);
-    assert.deepEqual(database.list(), [{ id: '1', game: 'SAYA', rating: 4, message: 'Bohat achi game', name: '', createdAt: 1000, emailed: true }]);
+    assert.deepEqual(database.list(), [{ id: '1', game: 'SAYA', rating: 4, message: 'Bohat achi game', name: '', createdAt: 1000, emailed: true, emailNote: '' }]);
     assert.equal(database.remove('1'), true);
     assert.equal(database.list().length, 0);
   } finally { database.close(); rmSync(directory, { recursive: true, force: true }); }

@@ -13,6 +13,7 @@ export function GameFeedbackInbox() {
   const [reviews, setReviews] = useState<GameReview[] | null>(null);
   const [error, setError] = useState("");
   const [game, setGame] = useState("All");
+  const [busy, setBusy] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -25,6 +26,14 @@ export function GameFeedbackInbox() {
   async function remove(review: GameReview) {
     const response = await fetch(`/api/game-reviews?id=${encodeURIComponent(review.id)}`, { method: "DELETE", headers: { "X-Owner-Key": ownerKey() || "none" } }).catch(() => null);
     if (response?.ok) setReviews(list => list?.filter(item => item.id !== review.id) ?? null); else setError("That review could not be deleted.");
+  }
+
+  async function resend(review: GameReview) {
+    setBusy(review.id); setError("");
+    const reply = await fetch(`/api/game-reviews?id=${encodeURIComponent(review.id)}`, { method: "PATCH", headers: { "X-Owner-Key": ownerKey() || "none" } }).then(response => response.json()).catch(() => ({})) as { emailNote?: string; error?: string };
+    setBusy("");
+    if (reply.emailNote === undefined) { setError(reply.error ?? "The email could not be sent."); return; }
+    setReviews(list => list?.map(item => item.id === review.id ? { ...item, emailed: !reply.emailNote, emailNote: reply.emailNote ?? "" } : item) ?? null);
   }
 
   if (error && !reviews) return <p role="alert">{error}</p>;
@@ -43,8 +52,9 @@ export function GameFeedbackInbox() {
         <span className="rv-stars" aria-label={`${review.rating} out of 5 stars`}><span aria-hidden="true">{"★".repeat(review.rating)}</span> {review.rating}/5</span>
         <p className="gi-message">{review.message}</p>
         <span className="rv-who"><strong>{review.game}</strong><span>{[review.name || "No name", new Date(review.createdAt * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })].join(" · ")}</span></span>
-        <span className="gi-mail">{review.emailed ? "✓ Emailed to you" : "Saved here only, email not sent"}</span>
-        <button type="button" className="gr-again" onClick={() => { if (window.confirm("Delete this review?")) void remove(review); }}>Delete</button>
+        <span className="gi-mail">{review.emailed ? "✓ Emailed to you" : `Saved here, email not sent. ${review.emailNote}`}</span>
+        <span className="gi-actions">{!review.emailed && <button type="button" className="gr-again" disabled={!!busy} onClick={() => void resend(review)}>{busy === review.id ? "Sending…" : "Send email again"}</button>}
+        <button type="button" className="gr-again" onClick={() => { if (window.confirm("Delete this review?")) void remove(review); }}>Delete</button></span>
       </li>)}
     </ul>
   </>;

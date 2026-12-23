@@ -19,8 +19,8 @@ export function gameReviews() {
   return database;
 }
 
-/** Emails a new review to our inbox: through Resend when it is set up, otherwise through FormSubmit. */
-export async function emailReview(review: { id: string; game: string; rating: number; message: string; name: string }) {
+/** Emails a review through Resend when it is set up, otherwise FormSubmit. Returns "" when sent, or why it was not. */
+async function sendReview(review: { id: string; game: string; rating: number; message: string; name: string }) {
   const subject = `${review.rating}/5 stars for ${review.game}: new game review`;
   const { resendKey, sender } = configuration();
   if (resendKey && sender) {
@@ -29,7 +29,7 @@ export async function emailReview(review: { id: string; game: string; rating: nu
       body: JSON.stringify({ from: `"TIEROP DIGITAL website" <${sender}>`, to: [EMAIL], subject, text: [`Game: ${review.game}`, `Rating: ${review.rating} out of 5`, `Name: ${review.name || "Not given"}`, "", review.message].join("\n") }),
       signal: AbortSignal.timeout(12000),
     });
-    return response.ok;
+    return response.ok ? "" : `Resend answered ${response.status}`;
   }
   const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_URL, Referer: `${SITE_URL}/` },
@@ -37,7 +37,10 @@ export async function emailReview(review: { id: string; game: string; rating: nu
     signal: AbortSignal.timeout(12000),
   });
   const reply = await response.json().catch(() => ({})) as { success?: unknown; message?: unknown };
-  const sent = response.ok && String(reply.success) === "true";
-  if (!sent) console.warn("Game review email not sent:", response.status, String(reply.message ?? "").slice(0, 200));
-  return sent;
+  return response.ok && String(reply.success) === "true" ? "" : String(reply.message || `FormSubmit answered ${response.status}`);
+}
+export async function emailReview(review: Parameters<typeof sendReview>[0]) {
+  const note = await sendReview(review).catch(error => `The email service could not be reached (${error instanceof Error ? error.name : "error"}).`);
+  gameReviews().setEmailResult(review.id, note);
+  return note;
 }

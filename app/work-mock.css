@@ -434,3 +434,4 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 @media (max-width: 760px) { .gr-submit { width: 100%; justify-content: space-between; } }
 .gi-mail { color: #8ea2a8; font-size: 12px; }
 .gr-done:focus { outline: none; }
+.gi-actions { display: flex; flex-wrap: wrap; gap: 8px; }
