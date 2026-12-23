@@ -847,4 +847,9 @@ export const portfolio: PortfolioProject[] = allProjects.filter(project => proje
 
 export const featuredProject = portfolio[0];
 
+/** Short names of our own games, playable ones first. Used by the home page cards and the review form. */
+export const ourGames = portfolio.filter(project => project.category === "Games" && project.url)
+  .sort((a, b) => Number(a.status === "soon") - Number(b.status === "soon"));
+export const gameNames = ourGames.map(game => game.name.split(":")[0]);
+
 export function getProject(slug: string) { return portfolio.find(project => project.slug === slug); }
