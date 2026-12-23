@@ -103,7 +103,7 @@ const allProjects: PortfolioProject[] = [
     url: UMT_SIMULATOR_URL, urlLabel: "Play on VIVERSE",
   },
   {
-    slug: "stormcrown-seven-seas", name: "STORMCROWN: Seven Seas", tagline: "7 seas. 7 villains. One ship.",
+    slug: "stormcrown-seven-seas", name: "Stormcrown: Seven Seas", tagline: "7 seas. 7 villains. One ship.",
     category: "Games", industry: "Action adventure gaming", location: "", year: "2026", status: "soon", accent: "#f2b84b",
     cover: viverse("9acb32e1-f847-43c3-83d4-ccd206dd03aa", "STORMCROWN: Seven Seas cover: Captain Raven, Captain Ryder and Ruby on a wooden pier beside their ship"),
     gallery: [
