@@ -11,6 +11,7 @@ const nextConfig = {
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug*", destination: "/", permanent: true },
       // Our games are played on VIVERSE only, so every old on-site link goes there (temporary, easy to undo).
+      // Hostinger serves files in /public before these rules, so public/games/*/index.html also forwards to VIVERSE.
       { source: "/play/unlimited-job", destination: "https://www.viverse.com/ZpydXHc", permanent: false },
       { source: "/games/unlimited-job/:path*", destination: "https://www.viverse.com/ZpydXHc", permanent: false },
       { source: "/play/saya-night-ward", destination: "https://www.viverse.com/To46K7Z", permanent: false },
