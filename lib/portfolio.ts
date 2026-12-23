@@ -55,6 +55,7 @@ export const TITAN_BREAK_URL = "https://www.viverse.com/jH6mQS3";
 export const SAYA_URL = "https://www.viverse.com/To46K7Z";
 export const KARAKORAM_RUSH_URL = "https://www.viverse.com/DKobqup";
 export const STORMCROWN_URL = "https://www.viverse.com/ELPVrU3";
+export const WEIGHTLESS_KING_URL = "https://www.viverse.com/wRGj6TU";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
@@ -101,6 +102,22 @@ const allProjects: PortfolioProject[] = [
     highlights: ["Explorable 3D recreation of the UMT campus", "Browser edition published on HTC VIVERSE", "Windows build with online multiplayer", "Built in public as a daily video series"],
     services: ["Game design", "3D environment", "Gameplay programming", "Web publishing"], stack: ["Godot", "GDScript", "VIVERSE", "Blender"],
     url: UMT_SIMULATOR_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "the-weightless-king", name: "The Weightless King", tagline: "Play the villain. Gravity obeys you.",
+    category: "Games", industry: "Open world gaming", location: "", year: "2026", status: "soon", accent: "#f09a5a",
+    cover: { src: "/assets/game/weightless-king-cover-1600.webp", alt: "The Weightless King cover: Orin Vale floating above a city street in glowing armour beside a black hole", frame: "game" },
+    gallery: [
+      { src: "/assets/game/weightless-king-street-1600.webp", alt: "The Weightless King gameplay: Orin Vale walking away from an explosion while cars fly behind him", frame: "game" },
+      { src: "/assets/game/weightless-king-collapse-1600.webp", alt: "The Weightless King gameplay: a brick tower leaning over and falling behind the park", frame: "game" },
+      { src: "/assets/game/weightless-king-night-1600.webp", alt: "The Weightless King gameplay: cars lifted into the air on a rainy night street", frame: "game" },
+    ],
+    summary: "Our own open city villain game for PC, phone and VR. Fly over Port Meridian, throw cars, open black holes and bring towers down.",
+    challenge: "We wanted a free roam city that you can really break, running in a browser on an ordinary laptop or phone.",
+    approach: "We built a full city with people, traffic and real physics, where walls tear open and buildings fall on each other. The graphics adjust to your device. The cars are based on Car Concept by Darmstadt Graphics Group (CC BY 4.0), modified by us.",
+    highlights: ["Free roam city with people and traffic", "Buildings that crack, lean and collapse", "Flight, black holes and flying cars", "Five Anchors and one giant sky boss", "Day, sunset and rainy night"],
+    services: ["Game design", "3D characters", "Gameplay programming", "VR development"], stack: ["Three.js", "Rapier", "WebXR", "VIVERSE"],
+    url: WEIGHTLESS_KING_URL, urlLabel: "Play on VIVERSE",
   },
   {
     slug: "stormcrown-seven-seas", name: "Stormcrown: Seven Seas", tagline: "7 seas. 7 villains. One ship.",
