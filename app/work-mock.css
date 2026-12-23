@@ -381,3 +381,21 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .brand-footer { --logo-width: 300px; }
 .footer-brand { flex-wrap: wrap; align-items: center; gap: 18px 36px; }
 @media (max-width: 760px) { .brand-footer { --logo-width: 230px; } }
+
+/* Home page: all our games in small cards, above Selected work. */
+.hg { padding-block: clamp(56px, 8vw, 100px) clamp(10px, 2vw, 24px); }
+.hg-head { margin-bottom: clamp(20px, 2.6vw, 34px); }
+.hg-head h2 { margin-top: 0; }
+.hg-list { --hg-cols: 7; --hg-gap: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--hg-gap); margin: 0; padding: 0; list-style: none; }
+.hg-list > li { flex: 0 0 calc((100% - (var(--hg-cols) - 1) * var(--hg-gap)) / var(--hg-cols) - .1px); min-width: 0; }
+.hg-card { display: flex; flex-direction: column; height: 100%; -webkit-user-select: none; user-select: none; }
+.hg-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #ffffff1c; border-radius: 12px; background: #1b2932; transition: border-color .3s; }
+.hg-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.hg-card:hover .hg-media, .hg-card:focus-visible .hg-media { border-color: var(--pf-accent); }
+.hg-card:hover .hg-media img { transform: scale(1.05); }
+.hg-soon { position: absolute; left: 5px; top: 5px; padding: 3px 6px; border: 1px solid #ffb02088; border-radius: 20px; background: #0b1419e0; color: #ffe6b3; font: 700 8px/1.2 Arial, sans-serif; }
+.hg-name { flex: 1; margin: 9px 0 8px; font-size: 13px; line-height: 1.2; }
+.hg-play { display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 30px; background: var(--pf-accent); color: #071015; font-size: 12px; font-weight: 800; transition: filter .3s; }
+.hg-card:hover .hg-play, .hg-card:focus-visible .hg-play { filter: brightness(1.15); }
+@media (max-width: 1100px) { .hg-list { --hg-cols: 4; } }
+@media (max-width: 760px) { .hg-list { --hg-cols: 3; --hg-gap: 10px; gap: 18px var(--hg-gap); } .hg-name { font-size: 12px; } }
