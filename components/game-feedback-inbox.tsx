@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { mailReview } from "@/lib/review-email";
 import type { GameReview } from "@/lib/game-reviews-database";
 
 const STORE = "tierop-owner-key";
@@ -31,10 +30,10 @@ export function GameFeedbackInbox() {
 
   async function resend(review: GameReview) {
     setBusy(review.id); setError("");
-    const note = await mailReview(review);
-    await fetch("/api/game-reviews", { method: "PATCH", headers: { "Content-Type": "application/json", "X-Owner-Key": ownerKey() || "none" }, body: JSON.stringify({ id: review.id, note }) }).catch(() => null);
+    const reply = await fetch(`/api/game-reviews?id=${encodeURIComponent(review.id)}`, { method: "PATCH", headers: { "X-Owner-Key": ownerKey() || "none" } }).then(response => response.json()).catch(() => ({})) as { emailNote?: string; error?: string };
     setBusy("");
-    setReviews(list => list?.map(item => item.id === review.id ? { ...item, emailed: !note, emailNote: note } : item) ?? null);
+    if (reply.emailNote === undefined) { setError(reply.error ?? "The email could not be sent."); return; }
+    setReviews(list => list?.map(item => item.id === review.id ? { ...item, emailed: !reply.emailNote, emailNote: reply.emailNote ?? "" } : item) ?? null);
   }
 
   if (error && !reviews) return <p role="alert">{error}</p>;

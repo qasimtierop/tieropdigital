@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { gameReviewSchema } from "@/lib/game-review-schema";
 import { createRequestId } from "@/lib/request-id";
-import { mailReview } from "@/lib/review-email";
 import { Arrow } from "./icons";
 
 const words = ["", "Bad", "Not great", "Okay", "Good", "Loved it"];
@@ -42,14 +41,8 @@ export function GameReviewForm({ games }: { games: string[] }) {
         method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": token.csrf ?? "" },
         body: JSON.stringify(parsed.data), signal: AbortSignal.timeout(15000),
       });
-      const reply = await response.json() as { saved?: boolean; mail?: boolean; error?: string };
-      if (reply.saved) {
-        setDone(true); id.current = "";
-        const review = parsed.data;
-        // The review is saved, so the email runs in the background and never shows the player an error.
-        if (reply.mail) void mailReview(review).then(note => fetch("/api/game-reviews", { method: "PATCH", keepalive: true, headers: { "Content-Type": "application/json", "X-CSRF-Token": token.csrf ?? "" }, body: JSON.stringify({ id: review.id, note }) })).catch(() => {});
-      }
-      else setError(reply.error ?? "Your review was not saved. Please try again.");
+      const reply = await response.json() as { saved?: boolean; error?: string };
+      if (reply.saved) { setDone(true); id.current = ""; } else setError(reply.error ?? "Your review was not saved. Please try again.");
     } catch { setError("The connection failed. Your review is still here, please try again."); }
     finally { setSending(false); }
   }
