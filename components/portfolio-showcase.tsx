@@ -25,7 +25,7 @@ export function PortfolioShowcase() {
           <span className="wk-cat">{project.category}</span>
           <span className="wk-live">Case study →</span>
         </a>
-        {project.category === "Games" && project.status === "playable" && <a className="wk-play" href={project.url} target="_blank" rel="noopener noreferrer" style={{ "--pf-accent": project.accent } as CSSProperties} aria-label={`Play ${project.name} on VIVERSE (opens in a new tab)`}>▶ Play on VIVERSE</a>}
+        {project.category === "Games" && project.url && <a className="wk-play" href={project.url} target="_blank" rel="noopener noreferrer" style={{ "--pf-accent": project.accent } as CSSProperties} aria-label={`Play ${project.name} on VIVERSE (opens in a new tab)`}>▶ Play on VIVERSE</a>}
       </li>)}
     </ul>
   </>;
