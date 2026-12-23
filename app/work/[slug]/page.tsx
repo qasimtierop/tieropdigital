@@ -62,7 +62,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </dl>
       <div className="pf-case-actions">
         {project.url && <a className="button button-primary" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel ?? "Visit project"} <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>}
-        {project.playUrl && <Link prefetch={false} className="button button-outline" href={project.playUrl}>Play here <Arrow /></Link>}
       </div>
     </section>
     {concept && <p className="pf-case-note pf-case-note--top shell">Concept build: an in-house study by the Tierop Digital team showing how we would approach this kind of brief. It is not a client project.</p>}

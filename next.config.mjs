@@ -10,9 +10,11 @@ const nextConfig = {
     return [
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug*", destination: "/", permanent: true },
-      // Unlimited Job is played on VIVERSE only, so every old on-site link goes there (temporary, easy to undo).
+      // Our games are played on VIVERSE only, so every old on-site link goes there (temporary, easy to undo).
       { source: "/play/unlimited-job", destination: "https://www.viverse.com/ZpydXHc", permanent: false },
       { source: "/games/unlimited-job/:path*", destination: "https://www.viverse.com/ZpydXHc", permanent: false },
+      { source: "/play/saya-night-ward", destination: "https://www.viverse.com/To46K7Z", permanent: false },
+      { source: "/games/saya-night-ward/:path*", destination: "https://www.viverse.com/To46K7Z", permanent: false },
     ];
   },
   async headers() {

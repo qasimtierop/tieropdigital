@@ -332,6 +332,9 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .wk-live { align-self: flex-start; margin-top: 4px; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--pf-accent) 60%, transparent); border-radius: 30px; font-size: 11px; font-weight: 700; color: #eaf6f7; transition: background .3s, color .3s; }
 .wk-card:hover .wk-live, .wk-card:focus-visible .wk-live { background: var(--pf-accent); color: #071015; }
 @media (max-width: 760px) { .wk-live { padding: 3px 7px; font-size: 9px; } }
+.wk-play { display: flex; align-items: center; justify-content: center; min-height: 38px; margin-top: 10px; padding: 6px 10px; border-radius: 30px; background: var(--pf-accent); color: #071015; font-size: 12px; font-weight: 800; text-align: center; transition: filter .3s; }
+.wk-play:hover, .wk-play:focus-visible { filter: brightness(1.15); }
+@media (max-width: 760px) { .wk-play { min-height: 34px; margin-top: 7px; padding: 4px 5px; font-size: 9px; } }
 
 /* "Want a website like these?" invitation after the projects. */
 .wcta { padding-block: clamp(40px, 6vw, 80px); }

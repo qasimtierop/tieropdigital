@@ -42,14 +42,10 @@ export type PortfolioProject = {
   stack: string[];
   url?: string;
   urlLabel?: string;
-  /** On-site player, for games that also run on our own website. */
-  playUrl?: string;
 };
 
-/** Public VIVERSE link for UMT Life. Replace with the direct world link when it changes. */
-export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
-
-/** Public VIVERSE pages for our browser games. */
+/** VIVERSE pages for our games. VIVERSE is the only place to play them; the website never hosts a playable copy. */
+export const UMT_SIMULATOR_URL = "https://www.viverse.com/tuGbiMa";
 export const UNLIMITED_JOB_URL = "https://www.viverse.com/ZpydXHc";
 export const TITAN_BREAK_URL = "https://www.viverse.com/jH6mQS3";
 export const SAYA_URL = "https://www.viverse.com/To46K7Z";
@@ -121,7 +117,7 @@ const allProjects: PortfolioProject[] = [
   },
   {
     slug: "stormcrown-seven-seas", name: "Stormcrown: Seven Seas", tagline: "7 seas. 7 villains. One ship.",
-    category: "Games", industry: "Action adventure gaming", location: "", year: "2026", status: "soon", accent: "#f2b84b",
+    category: "Games", industry: "Action adventure gaming", location: "", year: "2026", status: "playable", accent: "#f2b84b",
     cover: viverse("9acb32e1-f847-43c3-83d4-ccd206dd03aa", "STORMCROWN: Seven Seas cover: Captain Raven, Captain Ryder and Ruby on a wooden pier beside their ship"),
     gallery: [
       viverse("f2d54c9d-5341-4457-ad30-90d123ed6185", "STORMCROWN gameplay: The Tempest firing its cannons at enemy ships on a stormy sea"),
@@ -137,7 +133,7 @@ const allProjects: PortfolioProject[] = [
   },
   {
     slug: "karakoram-rush", name: "Karakoram Rush", tagline: "Full speed through the mountains.",
-    category: "Games", industry: "Racing gaming", location: "", year: "2026", status: "soon", accent: "#ff6a3d",
+    category: "Games", industry: "Racing gaming", location: "", year: "2026", status: "playable", accent: "#ff6a3d",
     cover: viverse("e36506c4-34ac-438c-a0cc-3f736c31be5a", "Karakoram Rush cover: sports cars racing below snowy mountains at sunset"),
     gallery: [
       viverse("6f8af59f-8a65-4680-acb4-aeefc8c88908", "Karakoram Rush gameplay: a red sports car driving up to painted truck art lorries in autumn"),
@@ -160,12 +156,12 @@ const allProjects: PortfolioProject[] = [
       { src: "/assets/game/saya-night-ward-corridor-v2-1600.webp", alt: "SAYA: Night Ward gameplay: Saya standing in the torch light in a hospital corridor", frame: "game" },
       { src: "/assets/game/saya-night-ward-mirror-v2-1600.webp", alt: "SAYA: Night Ward gameplay: Saya behind you in the washroom mirror", frame: "game" },
     ],
-    summary: "Our own hospital horror game for VR, phone and PC. Turn the torch on to see, turn it off to survive. Play it free in the browser.",
+    summary: "Our own hospital horror game for VR, phone and PC. Turn the torch on to see, turn it off to survive. Play it free in the browser on VIVERSE.",
     challenge: "We wanted one horror game that runs in a VR headset, on a phone and on a PC, with nothing to install.",
     approach: "We built one 3D hospital with real lighting and a ghost who only sees you in the light. Then we gave each device its own controls and kept the whole game under 5 MB.",
     highlights: ["One game for VR, phone and PC", "A ghost that hunts your light and your noise", "Lockers to hide in and fuses to find", "Story mode and Nightmare mode"],
     services: ["Game design", "3D characters", "VR development", "Sound and voice"], stack: ["Three.js", "WebXR", "Web Audio", "VIVERSE"],
-    url: SAYA_URL, urlLabel: "Play on VIVERSE", playUrl: "/play/saya-night-ward",
+    url: SAYA_URL, urlLabel: "Play on VIVERSE",
   },
   {
     slug: "unlimited-job", name: "Unlimited Job", tagline: "Everyone has a purpose.",
