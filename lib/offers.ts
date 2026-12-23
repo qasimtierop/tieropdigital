@@ -1,7 +1,7 @@
 import type { OfferIcon } from "@/components/offer-art";
 
 /** Current Tierop Digital offers. Prices are in Pakistani rupees. */
-export type OfferCategory = "ai" | "creative" | "watch-learn" | "games-social";
+export type OfferCategory = "ai" | "creative" | "watch-learn" | "games";
 
 export type Offer = {
   id: string;
@@ -35,7 +35,7 @@ export const offerCategories: { id: OfferCategory; label: string; title: string;
   { id: "ai", label: "AI Tools", title: "AI tools", intro: "Chat, research, write and make video with the leading AI apps." },
   { id: "creative", label: "Design & Video", title: "Design & video editing", intro: "Pro plans for posts, thumbnails, Reels and full creative projects." },
   { id: "watch-learn", label: "Watch & Learn", title: "Watch & learn", intro: "Ad-free YouTube and online courses with certificates." },
-  { id: "games-social", label: "Games & Social", title: "Games & social growth", intro: "PC games ready to play and packages to grow your social media." },
+  { id: "games", label: "Games", title: "Games", intro: "PC games set up and ready to play." },
 ];
 
 const appOffers: Offer[] = [
@@ -55,10 +55,8 @@ const appOffers: Offer[] = [
   { id: "youtube-premium", outOfStock: true, category: "watch-learn", logos: ["/assets/offers/youtube.svg"], name: "YouTube Premium", maker: "Google", tag: "Ad-free · Monthly", description: "Watch and listen without interruptions, on your phone, laptop or TV.", features: ["No ads on any video", "Background and screen-off play", "Downloads plus YouTube Music Premium"], price: 600, unit: "for 1 month", accent: "#ff0033", message: "Hello Tierop Digital, I am interested in YouTube Premium (PKR 600 for 1 month). Please confirm plan details and activation." },
   { id: "udemy", category: "watch-learn", logos: ["/assets/offers/udemy.svg"], name: "Udemy", maker: "Udemy", tag: "Courses · Monthly", description: "Learn practical skills from expert-led video courses, from design and coding to marketing and business.", features: ["Thousands of video courses", "Learn at your own pace", "On mobile and desktop"], price: 1000, unit: "for 1 month", accent: "#a435f0", message: "Hello Tierop Digital, I am interested in Udemy (PKR 1,000 for 1 month). Please confirm plan details and activation." },
   { id: "coursera", category: "watch-learn", logos: ["/assets/offers/coursera.svg"], name: "Coursera Plus", maker: "Coursera", tag: "Courses · Certificates", description: "Courses and certificates from top universities and companies such as Google and IBM.", features: ["University and industry courses", "Shareable certificates", "Professional certificate programs"], price: 2500, unit: "for 1 month", accent: "#2a73cc", message: "Hello Tierop Digital, I am interested in Coursera (PKR 2,500 for 1 month). Please confirm plan details and activation." },
-  // Games & social
-  { id: "pc-games", category: "games-social", icon: "game", name: "PC Games", maker: "Popular titles", tag: "New offer", description: "Popular PC games set up and ready to play. Message us for the current game list.", features: ["Ask for the latest game list", "Help with installation", "Price is per game"], price: 300, unit: "per game", accent: "#7cf0a8", hot: true, message: "Hello Tierop Digital, I am interested in the PC Games offer (PKR 300 per game). Please share the game list." },
-  { id: "social-likes", category: "games-social", logos: ["/assets/offers/instagram.svg", "/assets/offers/tiktok.svg", "/assets/offers/facebook.svg"], name: "Social Media Likes", maker: "Instagram · TikTok · Facebook", tag: "Per package", description: "Give a new post a stronger start with a likes package on the platform you choose.", features: ["Instagram, TikTok or Facebook", "Tell us the post you want boosted", "Package details on WhatsApp"], price: 100, unit: "per package", accent: "#ff5c8a", message: "Hello Tierop Digital, I am interested in the Social Media Likes offer (PKR 100). Please share the details." },
-  { id: "social-followers", category: "games-social", logos: ["/assets/offers/instagram.svg", "/assets/offers/tiktok.svg", "/assets/offers/facebook.svg"], name: "Social Media Followers", maker: "Instagram · TikTok · Facebook", tag: "Grow your profile", description: "Build your audience with a followers package for your social media account.", features: ["Instagram, TikTok or Facebook", "Grow a new or existing profile", "Package details on WhatsApp"], price: 1000, unit: "per package", accent: "#b392ff", hot: true, message: "Hello Tierop Digital, I am interested in the Social Media Followers offer (PKR 1,000). Please share the details." },
+  // Games
+  { id: "pc-games", category: "games", icon: "game", name: "PC Games", maker: "Popular titles", tag: "New offer", description: "Popular PC games set up and ready to play. Message us for the current game list.", features: ["Ask for the latest game list", "Help with installation", "Price is per game"], price: 300, unit: "per game", accent: "#7cf0a8", hot: true, message: "Hello Tierop Digital, I am interested in the PC Games offer (PKR 300 per game). Please share the game list." },
 ];
 
 export const offers: Offer[] = appOffers;
