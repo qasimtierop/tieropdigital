@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { gameReviewSchema } from "@/lib/game-review-schema";
 import { createRequestId } from "@/lib/request-id";
 import { Arrow } from "./icons";
@@ -14,7 +14,15 @@ export function GameReviewForm({ games }: { games: string[] }) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const id = useRef("");
+  const thanks = useRef<HTMLDivElement>(null);
   const shown = hover || rating;
+
+  // The thank-you is much shorter than the form, so bring it back into view.
+  useEffect(() => {
+    if (!done) return;
+    thanks.current?.focus({ preventScroll: true });
+    thanks.current?.scrollIntoView({ behavior: "instant", block: "center" });
+  }, [done]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +47,7 @@ export function GameReviewForm({ games }: { games: string[] }) {
     finally { setSending(false); }
   }
 
-  if (done) return <div className="gr-panel gr-done" role="status">
+  if (done) return <div ref={thanks} className="gr-panel gr-done" role="status" tabIndex={-1}>
     <strong>Thank you!</strong>
     <p>We read every review and use it to make the games better.</p>
     <button type="button" className="gr-again" onClick={() => { setDone(false); setRating(0); }}>Review another game</button>

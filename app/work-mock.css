@@ -432,3 +432,5 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .gi-list .gr-again { align-self: start; justify-self: start; }
 @media (max-width: 860px) { .gr { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .gr-submit { width: 100%; justify-content: space-between; } }
+.gi-mail { color: #8ea2a8; font-size: 12px; }
+.gr-done:focus { outline: none; }

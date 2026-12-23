@@ -43,6 +43,7 @@ export function GameFeedbackInbox() {
         <span className="rv-stars" aria-label={`${review.rating} out of 5 stars`}><span aria-hidden="true">{"★".repeat(review.rating)}</span> {review.rating}/5</span>
         <p className="gi-message">{review.message}</p>
         <span className="rv-who"><strong>{review.game}</strong><span>{[review.name || "No name", new Date(review.createdAt * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })].join(" · ")}</span></span>
+        <span className="gi-mail">{review.emailed ? "✓ Emailed to you" : "Saved here only, email not sent"}</span>
         <button type="button" className="gr-again" onClick={() => { if (window.confirm("Delete this review?")) void remove(review); }}>Delete</button>
       </li>)}
     </ul>
