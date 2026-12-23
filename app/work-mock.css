@@ -264,6 +264,7 @@ a.wa-icon > svg, a.wa-icon > svg:first-child { display: block; width: 28px; heig
 .wk-status { position: absolute; left: 10px; top: 10px; padding: 5px 9px; border-radius: 20px; background: #0b1419cc; border: 1px solid #ffffff26; font: 700 8px/1.2 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #e5eff1; }
 .wk-status--live { border-color: #4ade8088; color: #c9ffe0; }
 .wk-status--playable { border-color: #00e5d088; color: #b9fff5; }
+.wk-status--soon { border-color: #ffb02088; color: #ffe6b3; }
 .wk-name { margin-top: 6px; font-size: clamp(13px, 1.2vw, 17px); font-weight: 700; line-height: 1.2; transition: color .3s; }
 .wk-card:hover .wk-name { color: var(--pf-accent); }
 .wk-cat { font-size: clamp(10px, .85vw, 12px); color: #8ea2a8; }

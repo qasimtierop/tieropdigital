@@ -15,6 +15,8 @@
 .pf-status--live:before { background: #4ade80; box-shadow: 0 0 10px #4ade80; }
 .pf-status--playable { border-color: #00e5d088; color: #b9fff5; }
 .pf-status--playable:before { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.pf-status--soon { border-color: #ffb02088; color: #ffe6b3; }
+.pf-status--soon:before { background: #ffb020; box-shadow: 0 0 10px #ffb020; }
 .pf-image-fallback { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--pf-accent) 45%, transparent), transparent 60%), linear-gradient(140deg, #1d2c35, #0d151a); }
 .pf-image-fallback > span { font-family: var(--serif); font-size: clamp(48px, 8vw, 120px); color: #ffffffd9; }
 

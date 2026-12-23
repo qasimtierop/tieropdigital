@@ -4,6 +4,8 @@
  * status:
  *  - "live"     → a real, launched client website.
  *  - "playable" → our own product that people can play today.
+ *  - "soon"     → our own game, uploaded to VIVERSE and waiting for its approval.
+ *                 Change it to "playable" once the VIVERSE page is public.
  *  - "concept"  → an in-house concept build (design + prototype) that shows
  *                 how we approach a brief. These are clearly labelled on the site.
  *
@@ -12,7 +14,7 @@
  */
 
 export type PortfolioCategory = "Shopify" | "WordPress" | "Webflow" | "Websites" | "Web apps" | "Games" | "AI & automation" | "Brand & video";
-export type PortfolioStatus = "live" | "playable" | "building" | "concept";
+export type PortfolioStatus = "live" | "playable" | "soon" | "building" | "concept";
 /**
  * `frame`: "site" = real website screenshot (laptop layout in `src`, phone layout in `mobile`),
  * "game" = real gameplay frame. Both are shown whole on a designed stage, never cropped.
@@ -51,10 +53,14 @@ export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%
 export const UNLIMITED_JOB_URL = "https://www.viverse.com/ZpydXHc";
 export const TITAN_BREAK_URL = "https://www.viverse.com/jH6mQS3";
 export const SAYA_URL = "https://www.viverse.com/To46K7Z";
+export const KARAKORAM_RUSH_URL = "https://www.viverse.com/DKobqup";
+export const STORMCROWN_URL = "https://www.viverse.com/ELPVrU3";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
 const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt, frame: "game" });
+/** Cover or gallery picture served from the game's own VIVERSE page (1920 x 1080). */
+const viverse = (id: string, alt: string): PortfolioImage => ({ src: `https://world-assets.viverse.com/assets/${id}`, alt, frame: "game" });
 /** Real HD screenshots of a live project's home page (laptop and phone layouts), captured by scripts/capture-screens.mjs. */
 const screen = (slug: string, host: string, alt: string, { phone = true } = {}): PortfolioImage => {
   const base = `/assets/screens/${slug}`;
@@ -77,7 +83,7 @@ export function imageSrcSet(src: string, widths = [640, 1000, 1600]) {
 export const portfolioCategories = ["All work", "Shopify", "WordPress", "Webflow", "Websites", "Web apps", "Games", "AI & automation", "Brand & video"] as const;
 export type PortfolioFilter = typeof portfolioCategories[number];
 
-export const statusLabel: Record<PortfolioStatus, string> = { live: "Live website", playable: "Playable now", building: "In development", concept: "Concept build" };
+export const statusLabel: Record<PortfolioStatus, string> = { live: "Live website", playable: "Playable now", soon: "Coming soon", building: "In development", concept: "Concept build" };
 
 /** Every project written up, concept builds included. Only `portfolio` (below) is shown on the site. */
 const allProjects: PortfolioProject[] = [
@@ -95,6 +101,38 @@ const allProjects: PortfolioProject[] = [
     highlights: ["Explorable 3D recreation of the UMT campus", "Browser edition published on HTC VIVERSE", "Windows build with online multiplayer", "Built in public as a daily video series"],
     services: ["Game design", "3D environment", "Gameplay programming", "Web publishing"], stack: ["Godot", "GDScript", "VIVERSE", "Blender"],
     url: UMT_SIMULATOR_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "stormcrown-seven-seas", name: "STORMCROWN: Seven Seas", tagline: "7 seas. 7 villains. One ship.",
+    category: "Games", industry: "Action adventure gaming", location: "", year: "2026", status: "soon", accent: "#f2b84b",
+    cover: viverse("9acb32e1-f847-43c3-83d4-ccd206dd03aa", "STORMCROWN: Seven Seas cover: Captain Raven, Captain Ryder and Ruby on a wooden pier beside their ship"),
+    gallery: [
+      viverse("f2d54c9d-5341-4457-ad30-90d123ed6185", "STORMCROWN gameplay: The Tempest firing its cannons at enemy ships on a stormy sea"),
+      viverse("61eee149-2f89-4f1f-8467-49469580bda0", "STORMCROWN gameplay: Captain Ryder in a sword fight in an island village"),
+      viverse("071bda4d-b946-4507-a519-f8780000c3b3", "STORMCROWN gameplay: the boss Queen Winter holding an ice spear in her snowy arena"),
+    ],
+    summary: "Our own 3D pirate adventure for PC, phone and VR. Sail The Tempest across seven seas, sink enemy fleets and beat seven villains.",
+    challenge: "We wanted a full pirate adventure, with ship battles and sword fights, that runs in a browser with nothing to install.",
+    approach: "We built seven different seas, each with its own weather, enemies and boss. You fight at sea with cannons, then go ashore with your sword and storm powers.",
+    highlights: ["Seven seas, each with its own villain", "Ship battles and a Kraken attack", "Sword combos, dodges and storm powers", "Upgrades for your captain and your ship"],
+    services: ["Game design", "3D characters", "Gameplay programming", "VR development"], stack: ["Three.js", "WebXR", "VIVERSE"],
+    url: STORMCROWN_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "karakoram-rush", name: "Karakoram Rush", tagline: "Full speed through the mountains.",
+    category: "Games", industry: "Racing gaming", location: "", year: "2026", status: "soon", accent: "#ff6a3d",
+    cover: viverse("e36506c4-34ac-438c-a0cc-3f736c31be5a", "Karakoram Rush cover: sports cars racing below snowy mountains at sunset"),
+    gallery: [
+      viverse("6f8af59f-8a65-4680-acb4-aeefc8c88908", "Karakoram Rush gameplay: a red sports car driving up to painted truck art lorries in autumn"),
+      viverse("940b5e56-432f-4fc5-83ea-1640f622488a", "Karakoram Rush gameplay: a race along a valley road lined with spring blossom and poplars"),
+      viverse("3590f546-43b5-4f12-8ab2-f43520522b11", "Karakoram Rush gameplay: overtaking rivals on a snowy mountain pass"),
+    ],
+    summary: "Our own 3D racing game for PC, phone and VR. Race five cars through a mountain valley inspired by the Karakoram.",
+    challenge: "We wanted an open road racing game with a Pakistani feel that stays smooth in a browser, even on an ordinary laptop.",
+    approach: "We built one 8 km road with changing seasons and weather, rivals that stay close and graphics that adjust to your device. The cars are based on Car Concept by Darmstadt Graphics Group (CC BY 4.0), modified by us.",
+    highlights: ["Five cars and eight events", "Sprints, laps, drift and time attack", "Day, night, storm and snow", "Truck art lorries in the traffic", "Driver seat view in VR"],
+    services: ["Game design", "3D environment", "Gameplay programming", "VR development"], stack: ["Three.js", "WebXR", "VIVERSE"],
+    url: KARAKORAM_RUSH_URL, urlLabel: "Play on VIVERSE",
   },
   {
     slug: "saya-night-ward", name: "SAYA: Night Ward", tagline: "No light. No shadow.",
@@ -792,7 +830,7 @@ const allProjects: PortfolioProject[] = [
 ];
 
 /** Shown on the site: our live client websites and our playable game only (no concept builds). */
-export const portfolio: PortfolioProject[] = allProjects.filter(project => project.status === "live" || project.status === "playable");
+export const portfolio: PortfolioProject[] = allProjects.filter(project => project.status === "live" || project.status === "playable" || project.status === "soon");
 
 export const featuredProject = portfolio[0];
 
