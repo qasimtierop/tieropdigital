@@ -52,6 +52,7 @@ export const SAYA_URL = "https://www.viverse.com/To46K7Z";
 export const KARAKORAM_RUSH_URL = "https://www.viverse.com/DKobqup";
 export const STORMCROWN_URL = "https://www.viverse.com/ELPVrU3";
 export const WEIGHTLESS_KING_URL = "https://www.viverse.com/wRGj6TU";
+export const CHIPKALI_URL = "https://www.viverse.com/9FpEg2a";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
@@ -114,6 +115,18 @@ const allProjects: PortfolioProject[] = [
     highlights: ["Free roam city with people and traffic", "Buildings that crack, lean and collapse", "Flight, black holes and flying cars", "Five Anchors and one giant sky boss", "Day, sunset and rainy night"],
     services: ["Game design", "3D characters", "Gameplay programming", "VR development"], stack: ["Three.js", "Rapier", "WebXR", "VIVERSE"],
     url: WEIGHTLESS_KING_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    slug: "chipkali", name: "CHIPKALI: Dodge the Chappal", tagline: "Eat the bugs. Dodge the slipper.",
+    category: "Games", industry: "Arcade gaming", location: "", year: "2026", status: "soon", accent: "#ffd24a",
+    cover: { src: "/assets/game/chipkali-cover-1600.webp", alt: "CHIPKALI cover: a gecko on a green wall with a blue slipper flying at it", frame: "game" },
+    gallery: [],
+    summary: "Our own 3D game where you are the gecko on the wall. Crawl on walls and ceilings, eat the bugs and dodge every slipper the family throws.",
+    challenge: "We wanted a funny game about something every home in Pakistan knows, with a gecko that looks and moves like a real one.",
+    approach: "We built a full house where the gecko can climb on any surface, and two family members who look for it, chase it and throw things at it. The nights get harder as you go.",
+    highlights: ["Climb walls, ceilings and furniture", "Lounge, kitchen and bedroom to explore", "Ten nights and an Endless mode", "Six kinds of gecko to choose from", "Keyboard, touch and gamepad controls"],
+    services: ["Game design", "3D characters", "Gameplay programming", "Sound"], stack: ["Three.js", "Blender", "VIVERSE"],
+    url: CHIPKALI_URL, urlLabel: "Play on VIVERSE",
   },
   {
     slug: "stormcrown-seven-seas", name: "Stormcrown: Seven Seas", tagline: "7 seas. 7 villains. One ship.",

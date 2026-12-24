@@ -386,7 +386,7 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .hg { padding-block: clamp(56px, 8vw, 100px) clamp(10px, 2vw, 24px); }
 .hg-head { margin-bottom: clamp(20px, 2.6vw, 34px); }
 .hg-head h2 { margin-top: 0; }
-.hg-list { --hg-cols: 7; --hg-gap: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--hg-gap); margin: 0; padding: 0; list-style: none; }
+.hg-list { --hg-cols: 8; --hg-gap: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--hg-gap); margin: 0; padding: 0; list-style: none; }
 .hg-list > li { flex: 0 0 calc((100% - (var(--hg-cols) - 1) * var(--hg-gap)) / var(--hg-cols) - .1px); min-width: 0; }
 .hg-card { display: flex; flex-direction: column; height: 100%; -webkit-user-select: none; user-select: none; }
 .hg-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #ffffff1c; border-radius: 12px; background: #1b2932; transition: border-color .3s; }
