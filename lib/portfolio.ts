@@ -88,12 +88,11 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "umt-life-campus-simulator", name: "UMT Life: Campus Simulator", tagline: "An entire university campus, rebuilt as a game you can walk through.",
     category: "Games", industry: "Education & gaming", location: "Lahore, Pakistan", year: "2026", status: "playable", accent: "#00e5d0",
-    cover: game("walkway", "UMT Life gameplay: a student walking down the covered walkway towards the Main Academic Block"),
+    cover: game("campus-v2", "UMT Life gameplay: a student with a UMT backpack looking at the Main Academic Block from the lawn"),
     gallery: [
-      game("main-block", "UMT Life gameplay: a student character standing in front of the campus buildings"),
-      game("mosque", "UMT Life gameplay: the campus mosque courtyard rebuilt in 3D"),
-    ],
-    summary: "Our own 3D game of the UMT campus in Lahore. Anyone can play it free in the browser on VIVERSE.",
+      game("aerial-v2", "UMT Life gameplay: the Main Academic Block and the covered walkway seen from the drone camera"),
+      game("mosque-v2", "UMT Life gameplay: the campus mosque, the tower and the main road seen from the drone camera"),
+    ],    summary: "Our own 3D game of the UMT campus in Lahore. Anyone can play it free in the browser on VIVERSE.",
     challenge: "Students and applicants could only see the campus in photos and brochures.",
     approach: "We rebuilt the campus in 3D with Godot and published a free web version on VIVERSE, plus a Windows version with online play.",
     highlights: ["Explorable 3D recreation of the UMT campus", "Browser edition published on HTC VIVERSE", "Windows build with online multiplayer", "Built in public as a daily video series"],
