@@ -102,7 +102,7 @@ const allProjects: PortfolioProject[] = [
   },
   {
     slug: "the-weightless-king", name: "The Weightless King", tagline: "Play the villain. Gravity obeys you.",
-    category: "Games", industry: "Open world gaming", location: "", year: "2026", status: "soon", accent: "#f09a5a",
+    category: "Games", industry: "Open world gaming", location: "", year: "2026", status: "playable", accent: "#f09a5a",
     cover: { src: "/assets/game/weightless-king-cover-1600.webp", alt: "The Weightless King cover: Orin Vale floating above a city street in glowing armour beside a black hole", frame: "game" },
     gallery: [
       { src: "/assets/game/weightless-king-street-1600.webp", alt: "The Weightless King gameplay: Orin Vale walking away from an explosion while cars fly behind him", frame: "game" },
@@ -118,9 +118,13 @@ const allProjects: PortfolioProject[] = [
   },
   {
     slug: "chipkali", name: "CHIPKALI: Dodge the Chappal", tagline: "Eat the bugs. Dodge the slipper.",
-    category: "Games", industry: "Arcade gaming", location: "", year: "2026", status: "soon", accent: "#ffd24a",
-    cover: { src: "/assets/game/chipkali-cover-1600.webp", alt: "CHIPKALI cover: a gecko on a green wall with a blue slipper flying at it", frame: "game" },
-    gallery: [],
+    category: "Games", industry: "Arcade gaming", location: "", year: "2026", status: "playable", accent: "#ffd24a",
+    cover: viverse("5f6069d3-16b6-4769-9e8f-3009eeafb029", "CHIPKALI: Dodge the Chappal cover: Ammi raising a slipper at a gecko on the living room wall"),
+    gallery: [
+      viverse("7b5e7098-a96d-434c-9449-e23d34c20f24", "CHIPKALI gameplay: the gecko on the wall with a red ring showing where the slipper will land"),
+      viverse("09edf9fd-a3b8-4a5b-9171-aa0a6985d3fa", "CHIPKALI gameplay: the gecko hanging from the ceiling while a slipper is aimed at it"),
+      viverse("af9586cd-c92f-4a79-9973-4afa15e8fdc4", "CHIPKALI gameplay: the gecko on the kitchen counter above a marble floor"),
+    ],
     summary: "Our own 3D game where you are the gecko on the wall. Crawl on walls and ceilings, eat the bugs and dodge every slipper the family throws.",
     challenge: "We wanted a funny game about something every home in Pakistan knows, with a gecko that looks and moves like a real one.",
     approach: "We built a full house where the gecko can climb on any surface, and two family members who look for it, chase it and throw things at it. The nights get harder as you go.",
