@@ -3,7 +3,6 @@
 .header-inner>.desktop-nav { margin-left:auto; }
 .header-cta { flex-shrink:0; }
 .offers-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0; min-height:38px; padding:8px 12px; border:1px solid #79e6d75c; border-radius:8px 18px 18px 8px; background:#65ead50b; color:#baf4e9; font-size:11px; white-space:nowrap; transition:background .25s,border-color .25s; }
-.offers-button>span:first-child { color:var(--cyan); font-size:14px; }
 .offers-count { padding-left:8px; border-left:1px solid #7de9da42; font:8px/1.3 Arial,sans-serif; color:#83c9c5; }
 .offers-button:hover { background:#65ead51b; border-color:#79e6d7ad; }
 .offers-button>svg { width:14px; height:14px; }
