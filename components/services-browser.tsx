@@ -16,7 +16,7 @@ export function ServicesBrowser({ items, categories }: { items: Item[]; categori
         {categories.map(name => <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>{name}</button>)}
       </div>
     </div>
-    <ul className="ob-grid" aria-label="Services">
+    <ul className="ob-grid" aria-label="We also build">
       {shown.map(item => <li key={item.slug}>
         <Link prefetch={false} href={`/services/${item.slug}`} className="ob-card" style={{ "--offer-accent": accents[item.category] ?? "#00e5d0" } as CSSProperties}>
           <span className={`ob-logo ${item.logos.length > 1 ? "ob-logo--multi" : ""}`}>{item.logos.map((logo, i) => <img key={logo.src} src={logo.src} alt={i === 0 ? `${logo.name} logo` : ""} width="40" height="40" loading="lazy" decoding="async" />)}</span>

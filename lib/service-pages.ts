@@ -27,7 +27,7 @@ export const servicePages: ServicePage[] = [
   {
     // Main service. Its page is app/services/ai-consulting/page.tsx, with the full copy in lib/ai-consulting.ts.
     slug: "ai-consulting", title: "AI consulting", category: "AI & automation", icon: "growth",
-    description: "We learn how your business runs, find what slows it down, and fix it with AI. Roadmap first, then we build it with your team.",
+    description: "Stop losing leads and hours. We find what slows your business down, then build the fix with AI. Free first call.",
     keywords: ["AI consulting services", "AI consultant Pakistan", "AI consulting for small business", "AI audit and roadmap", "business process automation consultant"],
     logos: [O("chatgpt", "ChatGPT"), O("claude", "Claude"), S("n8n", "n8n")],
     deliverables: ["Free discovery call", "Map of your bottlenecks", "Written AI roadmap", "First fix built and tested", "Training for your team"],
