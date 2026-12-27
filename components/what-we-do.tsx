@@ -11,7 +11,7 @@ const badges = [
 ];
 
 /** Statement words; `true` marks words that light up in the accent colour. */
-const statement: [string, boolean?][] = [["We"], ["help"], ["businesses"], ["in"], ["Pakistan"], ["and"], ["worldwide"], ["turn"], ["ideas"], ["into"], ["websites,", true], ["systems", true], ["and", true], ["stories", true], ["that"], ["bring"], ["real"], ["results."]];
+const statement: [string, boolean?][] = [["We"], ["help"], ["businesses"], ["in"], ["Pakistan"], ["and"], ["worldwide"], ["find"], ["what", true], ["slows", true], ["them", true], ["down,", true], ["then"], ["fix"], ["it"], ["with"], ["AI."]];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => 1 - Math.pow(1 - n, 3);

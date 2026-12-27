@@ -8,7 +8,7 @@ import { servicePages, getService, aiAccessPackages } from "@/lib/service-pages"
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return servicePages.map(service => ({ slug: service.slug })); }
+export function generateStaticParams() { return servicePages.filter(service => service.slug !== "ai-consulting").map(service => ({ slug: service.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const service = getService((await params).slug);
   return service ? pageMetadata(service.title, service.description, `/services/${service.slug}`, service.keywords) : {};

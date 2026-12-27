@@ -26,7 +26,7 @@ export function HomeInquiry() {
       <div className="home-inquiry-layout">
         <div className="home-inquiry-copy">
           <h2 id="home-inquiry-title">Your next<br />move<span>.</span></h2>
-          <p>Book a free call, or share your idea. Free call first, then a written plan and quote before any work starts. We reply within 24 hours.</p>
+          <p>Tell us what slows your business down, or share your idea. Free call first, then a written plan and quote before any work starts. We reply within 24 hours.</p>
         </div>
         <div className="home-inquiry-form">{ready ? <Inquiry /> : <div className="home-inquiry-placeholder"><p>Book a free call or share your idea.</p><a className="button button-outline" href="/contact">Start now <Arrow /></a></div>}</div>
       </div>

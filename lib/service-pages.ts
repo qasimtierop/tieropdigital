@@ -25,6 +25,18 @@ const S = (file: string, name: string) => ({ src: `/assets/services/${file}.svg`
 
 export const servicePages: ServicePage[] = [
   {
+    // Main service. Its page is app/services/ai-consulting/page.tsx, with the full copy in lib/ai-consulting.ts.
+    slug: "ai-consulting", title: "AI consulting", category: "AI & automation", icon: "growth",
+    description: "We learn how your business runs, find what slows it down, and fix it with AI. Roadmap first, then we build it with your team.",
+    keywords: ["AI consulting services", "AI consultant Pakistan", "AI consulting for small business", "AI audit and roadmap", "business process automation consultant"],
+    logos: [O("chatgpt", "ChatGPT"), O("claude", "Claude"), S("n8n", "n8n")],
+    deliverables: ["Free discovery call", "Map of your bottlenecks", "Written AI roadmap", "First fix built and tested", "Training for your team"],
+    steps: ["We learn how your business runs.", "We find the bottlenecks and write the roadmap.", "We build the first fix and train your team."],
+    useCases: ["Slow replies to leads", "Too much copy and paste", "Not sure where to start with AI"],
+    faqs: [{ question: "Do I need to understand AI?", answer: "No. You know your business, and that is what we need from you." }],
+    related: ["ai-automation", "ai-chatbot-development", "web-application-development"],
+  },
+  {
     slug: "website-development", title: "Website & Webflow development", category: "Development", icon: "web",
     description: "Fast, modern business websites in Webflow or Next.js that bring you inquiries.",
     keywords: ["website development services", "Webflow development", "responsive website design", "business website design"],
@@ -48,7 +60,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: "Have you built one before?", answer: "Yes. The Gujjar Brother Transport web app in our portfolio runs a full fleet office." },
       { question: "Who owns the code?", answer: "You do. The full source code is handed over at the end." },
-    ], related: ["ai-automation", "llm-rag-development", "website-development"],
+    ], related: ["ai-consulting", "ai-automation", "website-development"],
   },
   {
     slug: "shopify-development", title: "Shopify & e-commerce", category: "Development", icon: "shop",
@@ -74,7 +86,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: "Can you connect my current tools?", answer: "Usually yes, if the tool has an API or an integration. We check before we promise." },
       { question: "What if the AI makes a mistake?", answer: "Important steps can wait for a person to approve before anything is sent or saved." },
-    ], related: ["ai-chatbot-development", "llm-rag-development", "web-application-development"],
+    ], related: ["ai-consulting", "ai-chatbot-development", "llm-rag-development"],
   },
   {
     slug: "ai-chatbot-development", title: "AI chatbot development", category: "AI & automation", icon: "chat",
@@ -87,7 +99,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: "Can it answer from my own documents?", answer: "Yes. It answers from the information you approve, and says so when it does not know." },
       { question: "Can it be added to my current website?", answer: "Usually yes. We check your platform first." },
-    ], related: ["llm-rag-development", "ai-automation", "chatgpt-gemini-services"],
+    ], related: ["ai-consulting", "ai-automation", "llm-rag-development"],
   },
   {
     slug: "llm-rag-development", title: "LLM & RAG development", category: "AI & automation", icon: "database",
@@ -100,7 +112,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: "Is this the same as training a new model?", answer: "No. RAG looks up your documents at answer time, so it stays up to date without retraining." },
       { question: "Will it never be wrong?", answer: "No AI is perfect. Showing the source with every answer makes mistakes easy to spot." },
-    ], related: ["ai-chatbot-development", "ai-automation", "web-application-development"],
+    ], related: ["ai-consulting", "ai-automation", "ai-chatbot-development"],
   },
   {
     slug: "chatgpt-gemini-services", title: "ChatGPT & Gemini access", category: "AI & automation", icon: "spark",

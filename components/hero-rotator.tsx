@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const words = ["websites", "web apps", "online stores", "games", "AI tools"];
+const words = ["save time", "cut costs", "reply faster", "fix bottlenecks", "grow sales"];
 
 /**
- * Hero line: "We build ___ that people remember." The word changes every couple of
+ * Hero line: "We help businesses ___ with AI." The word changes every couple of
  * seconds, and tapping it jumps to the next one straight away.
  */
 export function HeroRotator() {
@@ -18,7 +18,7 @@ export function HeroRotator() {
   useEffect(() => { start(); return () => window.clearInterval(timer.current); }, []);
   const next = () => { setIndex(current => (current + 1) % words.length); start(); };
   return <p className="hero-rotator">
-    <span className="sr-only">We build websites, web apps, online stores, games and AI tools that people remember.</span>
-    <span aria-hidden="true">We build <button type="button" tabIndex={-1} className="hero-rotator-slot" onClick={next}><span key={index} className="hero-rotator-word">{words[index]}</span></button> that people remember.</span>
+    <span className="sr-only">We help businesses save time, cut costs, reply faster, fix bottlenecks and grow sales with AI.</span>
+    <span aria-hidden="true">We help businesses <button type="button" tabIndex={-1} className="hero-rotator-slot" onClick={next}><span key={index} className="hero-rotator-word">{words[index]}</span></button> with AI.</span>
   </p>;
 }

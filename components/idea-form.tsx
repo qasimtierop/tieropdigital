@@ -10,7 +10,7 @@ import { Arrow } from "./icons";
 type Delivery = { emailReady: boolean; csrf?: string };
 type Draft = ReturnType<typeof projectEmail>;
 
-export const ideaNeeds = ["A new website", "Shopify or online store", "Web app or portal", "Game or 3D world", "AI or automation", "Branding or video", "SEO and growth", "Something else"];
+export const ideaNeeds = ["AI consulting", "A new website", "Shopify or online store", "Web app or portal", "Game or 3D world", "AI or automation", "Branding or video", "SEO and growth", "Something else"];
 
 /** "Share your idea": name, email, what they need and the idea itself. */
 export function IdeaForm() {

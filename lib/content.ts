@@ -17,7 +17,7 @@ export const services = [
   { number: "05", title: "Design, video & AI content", description: "Visual work with a point of view. From brand graphics and social content to polished edits and AI-generated videos.", tags: ["Graphic design", "Video editing", "AI videos"] },
   { number: "06", title: "Upwork optimization", description: "Present your expertise with a clearer profile, a considered portfolio and focused proposals that communicate your value.", tags: ["Profile optimization", "Portfolio presentation", "Proposal strategy"] },
 ];
-export const serviceCategories = ["All services", "Development", "AI & automation", "Creative", "Growth", "Advisory"] as const;
+export const serviceCategories = ["All services", "AI & automation", "Development", "Creative", "Growth", "Advisory"] as const;
 export type ServiceCategory = typeof serviceCategories[number];
 export const serviceCatalog = [
   { title: "Websites & Webflow", category: "Development", icon: "web", description: "Business websites and editable Webflow sites that make your offer clear and your next inquiry easy.", tags: ["Web design", "Webflow CMS", "Landing pages"] },
