@@ -386,18 +386,16 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .hg { padding-block: clamp(56px, 8vw, 100px) clamp(10px, 2vw, 24px); }
 .hg-head { margin-bottom: clamp(20px, 2.6vw, 34px); }
 .hg-head h2 { margin-top: 0; }
-.hg-list { --hg-cols: 8; --hg-gap: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--hg-gap); margin: 0; padding: 0; list-style: none; }
+.hg-list { --hg-cols: 5; --hg-gap: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--hg-gap); margin: 0; padding: 0; list-style: none; }
 .hg-list > li { flex: 0 0 calc((100% - (var(--hg-cols) - 1) * var(--hg-gap)) / var(--hg-cols) - .1px); min-width: 0; }
 .hg-card { display: flex; flex-direction: column; height: 100%; -webkit-user-select: none; user-select: none; }
 .hg-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #ffffff1c; border-radius: 12px; background: #1b2932; transition: border-color .3s; }
 .hg-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .hg-card:hover .hg-media, .hg-card:focus-visible .hg-media { border-color: var(--pf-accent); }
 .hg-card:hover .hg-media img { transform: scale(1.05); }
-.hg-soon { position: absolute; left: 5px; top: 5px; padding: 3px 6px; border: 1px solid #ffb02088; border-radius: 20px; background: #0b1419e0; color: #ffe6b3; font: 700 8px/1.2 Arial, sans-serif; }
 .hg-name { flex: 1; margin: 9px 0 8px; font-size: 13px; line-height: 1.2; }
 .hg-play { display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 30px; background: var(--pf-accent); color: #071015; font-size: 12px; font-weight: 800; transition: filter .3s; }
 .hg-card:hover .hg-play, .hg-card:focus-visible .hg-play { filter: brightness(1.15); }
-@media (max-width: 1100px) { .hg-list { --hg-cols: 4; } }
 @media (max-width: 760px) { .hg-list { --hg-cols: 3; --hg-gap: 10px; gap: 18px var(--hg-gap); } .hg-name { font-size: 12px; } }
 
 /* "Rate our games" under the game cards, and the private reviews inbox. */
@@ -435,3 +433,27 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .gi-mail { color: #8ea2a8; font-size: 12px; }
 .gr-done:focus { outline: none; }
 .gi-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.hg-card--soon .hg-play { border: 1px solid var(--pf-accent); background: transparent; color: var(--pf-accent); }
+.pf-soon-note { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--pf-accent); border-radius: 30px; color: var(--pf-accent); font-weight: 700; }
+
+/* Games popup on the home page (components/games-popup.tsx). First a small invite, then every game. */
+.gp { width: min(440px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #ffffff26; border-radius: 22px; background: #17232b; color: var(--text); box-shadow: 0 30px 90px #000a; }
+.gp:focus, .gp:focus-visible { outline: none; }
+.gp--all { width: min(980px, calc(100vw - 32px)); }
+.gp::backdrop { background: #070d11c7; }
+.gp[open] { animation: gp-in .45s cubic-bezier(.16,1,.3,1); }
+.gp[open]::backdrop { animation: gp-fade .3s ease; }
+@keyframes gp-in { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+@keyframes gp-fade { from { opacity: 0; } }
+.gp-close { position: sticky; z-index: 2; top: 10px; float: right; display: grid; place-items: center; width: 44px; height: 44px; margin: 10px 10px -54px 0; border: 1px solid #ffffff33; border-radius: 50%; background: #0b1419e6; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.gp-invite { display: block; width: 100%; padding: 0 0 24px; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.gp-covers { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; overflow: hidden; }
+.gp-covers img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.gp-title { display: block; margin: 24px 20px 8px; font-size: clamp(28px, 7vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.gp-text { display: block; margin: 0 24px 20px; color: #b9c9d0; font-size: 16px; line-height: 1.5; }
+.gp-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; border-radius: 30px; background: #00e5d0; color: #071015; font-weight: 800; }
+.gp-all { padding: 24px clamp(16px, 3vw, 32px) 30px; }
+.gp-all h2 { margin: 4px 56px 22px 0; font-size: clamp(26px, 5vw, 38px); line-height: 1.1; letter-spacing: -.03em; outline: none; }
+@media (max-width: 760px) { .gp-all .hg-list { --hg-cols: 2; } }
+@media (prefers-reduced-motion: reduce) { .gp[open], .gp[open]::backdrop { animation: none; } }

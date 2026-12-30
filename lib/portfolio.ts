@@ -53,6 +53,8 @@ export const KARAKORAM_RUSH_URL = "https://www.viverse.com/DKobqup";
 export const STORMCROWN_URL = "https://www.viverse.com/ELPVrU3";
 export const WEIGHTLESS_KING_URL = "https://www.viverse.com/wRGj6TU";
 export const CHIPKALI_URL = "https://www.viverse.com/9FpEg2a";
+export const PREY_NO_MORE_URL = "https://www.viverse.com/xrvrYCp";
+export const MASJID_NABAWI_URL = "https://www.viverse.com/swx3UBD";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
@@ -209,6 +211,32 @@ const allProjects: PortfolioProject[] = [
     highlights: ["Eight different titans to free", "Ten stages, each ending in a boss", "Simple one finger drag controls", "Free in the browser on phone and PC"],
     services: ["Game design", "3D characters", "Gameplay programming", "Web publishing"], stack: ["WebGL", "JavaScript", "VIVERSE"],
     url: TITAN_BREAK_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    // Private on VIVERSE for now. Change status to "playable" once its page is public.
+    slug: "prey-no-more", name: "Prey No More", tagline: "Be any animal. Rule the jungle.",
+    category: "Games", industry: "Open world gaming", location: "", year: "2026", status: "soon", accent: "#9ccc4f",
+    cover: viverse("2384968d-f734-4b75-80d2-bd0938d32766", "Prey No More cover: a roaring tiger on a jungle road with a hunters' jeep behind it"),
+    gallery: [],
+    summary: "Our own 3D jungle game. Play as any animal, roam free, hunt or hide, and stay away from the poachers on the road.",
+    challenge: "We wanted a jungle where the animals are the heroes and behave the way they do in real life.",
+    approach: "We built a wild jungle where predators and prey react to each other, and poachers drive along the road in jeeps.",
+    highlights: ["Around 35 animals to play as", "Free Roam, Food Chain and Poacher Road modes", "Animals that hunt, hide and fight like real ones", "A giant python in the jungle"],
+    services: ["Game design", "3D environment", "Gameplay programming", "Sound"], stack: ["Three.js", "VIVERSE"],
+    url: PREY_NO_MORE_URL, urlLabel: "Play on VIVERSE",
+  },
+  {
+    // Private on VIVERSE for now. Change status to "playable" once its page is public.
+    slug: "al-masjid-an-nabawi-tour", name: "Al Masjid an Nabawi Tour", tagline: "Walk through the Prophet's Mosque and learn its history.",
+    category: "Games", industry: "Education", location: "", year: "2026", status: "soon", accent: "#6fd3a0",
+    cover: viverse("6013d1b3-4c8e-4a68-88ed-5cf19df34a83", "Al Masjid an Nabawi Tour cover: the Green Dome and the minarets seen from the courtyard at sunset"),
+    gallery: [],
+    summary: "Our own educational 3D tour of Al Masjid an Nabawi in Madinah, for PC, phone and VR.",
+    challenge: "Many people wish to know the mosque better, its places and its history, before they are able to visit.",
+    approach: "We built the mosque in 3D as a calm walking tour. It shows the mosque as it is today and teaches how it was in the time of the Prophet, peace be upon him.",
+    highlights: ["Walk through the mosque and its courtyards", "The mosque today and its early history", "A map to go straight to each place", "Made for learning, with respect"],
+    services: ["Educational design", "3D environment", "Web publishing"], stack: ["Three.js", "WebXR", "VIVERSE"],
+    url: MASJID_NABAWI_URL, urlLabel: "Open on VIVERSE",
   },
   {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
@@ -866,6 +894,7 @@ export const featuredProject = portfolio[0];
 /** Short names of our own games, playable ones first. Used by the home page cards and the review form. */
 export const ourGames = portfolio.filter(project => project.category === "Games" && project.url)
   .sort((a, b) => Number(a.status === "soon") - Number(b.status === "soon"));
-export const gameNames = ourGames.map(game => game.name.split(":")[0]);
+/** Games people can open today. Only these can be reviewed. */
+export const gameNames = ourGames.filter(game => game.status === "playable").map(game => game.name.split(":")[0]);
 
 export function getProject(slug: string) { return portfolio.find(project => project.slug === slug); }

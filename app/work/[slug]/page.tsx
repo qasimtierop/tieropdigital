@@ -61,7 +61,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {project.year === "Live" ? <div><dt className="mono">STATUS</dt><dd>Live website</dd></div> : <div><dt className="mono">YEAR</dt><dd>{project.year}</dd></div>}
       </dl>
       <div className="pf-case-actions">
-        {project.url && <a className="button button-primary" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel ?? "Visit project"} <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>}
+        {project.status === "soon" && <span className="pf-soon-note">Coming soon on VIVERSE</span>}
+        {project.url && project.status !== "soon" && <a className="button button-primary" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel ?? "Visit project"} <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>}
       </div>
     </section>
     {concept && <p className="pf-case-note pf-case-note--top shell">Concept build: an in-house study by the Tierop Digital team showing how we would approach this kind of brief. It is not a client project.</p>}
